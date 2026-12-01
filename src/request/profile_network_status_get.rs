@@ -1,13 +1,13 @@
 use crate::FluentRequest;
 use serde::{Serialize, Deserialize};
 use httpclient::InMemoryResponseExt;
-use crate::model::ProfileNetworkStatusGetUser;
+use crate::model::NetworkStatusGetUser;
 /**You should use this struct via [`PlaidClient::profile_network_status_get`].
 
 On request success, this will return a [`ProfileNetworkStatusGetResponse`].*/
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ProfileNetworkStatusGetRequest {
-    pub user: ProfileNetworkStatusGetUser,
+    pub user: NetworkStatusGetUser,
 }
 impl FluentRequest<'_, ProfileNetworkStatusGetRequest> {}
 impl<'a> ::std::future::IntoFuture
@@ -30,13 +30,12 @@ for FluentRequest<'a, ProfileNetworkStatusGetRequest> {
 impl crate::PlaidClient {
     /**Check a user's Plaid Network status
 
-The `/profile/network_status/get` endpoint can be used to check whether Plaid has a matching profile
-for the user.
+The `/profile/network_status/get` endpoint can be used to check whether Plaid has a matching profile for the user.
 
 See endpoint docs at <https://plaid.com/docs/api/profile/#networkstatusget>.*/
     pub fn profile_network_status_get(
         &self,
-        user: ProfileNetworkStatusGetUser,
+        user: NetworkStatusGetUser,
     ) -> FluentRequest<'_, ProfileNetworkStatusGetRequest> {
         FluentRequest {
             client: self,

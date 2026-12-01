@@ -4,9 +4,12 @@ use super::{CraBankIncomeAccount, CraBankIncomeSource};
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct CraBankIncomeItem {
     ///The Item's accounts that have bank income data.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub accounts: Option<Vec<CraBankIncomeAccount>>,
+    ///This is a V1 (II1) field. For the V2 (II2) equivalent, use the `accounts` field. The Item's accounts that have bank income data.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub bank_income_accounts: Vec<CraBankIncomeAccount>,
-    ///The income sources for this Item. Each entry in the array is a single income source.
+    ///This is a V1 (II1) field. For the V2 (II2) equivalent, use the report-level `income_streams` field. The income sources for this Item. Each entry in the array is a single income source.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub bank_income_sources: Vec<CraBankIncomeSource>,
     ///The unique identifier of the institution associated with the Item.

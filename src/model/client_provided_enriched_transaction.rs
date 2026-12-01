@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-use super::{EnrichTransactionDirection, Enrichments};
+use super::{ClientCustomization, EnrichTransactionDirection, Enrichments};
 ///A client-provided transaction that Plaid has enriched.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ClientProvidedEnrichedTransaction {
@@ -11,10 +11,13 @@ pub struct ClientProvidedEnrichedTransaction {
     pub account_type: Option<String>,
     ///The absolute value of the transaction (>= 0)
     pub amount: f64,
-    ///A unique account id used to group transactions for a given account, as a unique identifier from your application. Personally identifiable information, such as an email address or phone number, should not be used in the client_account_id.
+    ///A unique account id used to group transactions for a given account, as a unique identifier from your application. Personally identifiable information, such as an email address or phone number, should not be used in the `client_account_id`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub client_account_id: Option<String>,
-    ///A unique user id used to group transactions for a given user, as a unique identifier from your application. Personally identifiable information, such as an email address or phone number, should not be used in the client_user_id.
+    ///Custom client fields
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub client_customization: Option<ClientCustomization>,
+    ///A unique user id used to group transactions for a given user, as a unique identifier from your application. Personally identifiable information, such as an email address or phone number, should not be used in the `client_user_id`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub client_user_id: Option<String>,
     ///The raw description of the transaction.

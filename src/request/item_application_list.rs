@@ -32,7 +32,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, ItemApplicationListRequ
     }
 }
 impl crate::PlaidClient {
-    ///List a user’s connected applications
+    ///List a user's connected applications
     pub fn item_application_list(
         &self,
     ) -> FluentRequest<'_, ItemApplicationListRequest> {

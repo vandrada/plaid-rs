@@ -5,9 +5,9 @@ use super::WebhookEnvironmentValues;
 pub struct RecurringNewTransferWebhook {
     ///The Plaid environment the webhook was sent from
     pub environment: WebhookEnvironmentValues,
-    ///Plaid’s unique identifier for a recurring transfer.
+    ///Plaid's unique identifier for a recurring transfer.
     pub recurring_transfer_id: String,
-    ///Plaid’s unique identifier for a transfer.
+    ///Plaid's unique identifier for a transfer.
     pub transfer_id: String,
     ///`RECURRING_NEW_TRANSFER`
     pub webhook_code: String,

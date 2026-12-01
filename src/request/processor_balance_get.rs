@@ -42,7 +42,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, ProcessorBalanceGetRequ
 impl crate::PlaidClient {
     /**Retrieve Balance data
 
-The `/processor/balance/get` endpoint returns the real-time balance for each of an Item's accounts. While other endpoints may return a balance object, only `/processor/balance/get` forces the available and current balance fields to be refreshed rather than cached.
+The `/processor/balance/get` endpoint returns the real-time balance for the account associated with the processor token. While other endpoints may return a balance object, only `/processor/balance/get` forces the available and current balance fields to be refreshed rather than cached.
 
 See endpoint docs at <https://plaid.com/docs/api/processor-partners/#processorbalanceget>.*/
     pub fn processor_balance_get(

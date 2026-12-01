@@ -18,6 +18,7 @@ async fn main() {
             include_personal_finance_category: Some(true),
             include_personal_finance_category_beta: Some(true),
             offset: Some(1),
+            personal_finance_category_version: Some(PersonalFinanceCategoryVersion::V1),
         })
         .await
         .unwrap();

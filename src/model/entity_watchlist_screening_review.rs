@@ -9,7 +9,7 @@ pub struct EntityWatchlistScreeningReview {
     ///A comment submitted by a team member as part of reviewing a watchlist screening.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub comment: Option<String>,
-    ///Hits marked as a true positive after thorough manual review. These hits will never recur or be updated once dismissed. In most cases, confirmed hits indicate that the customer should be rejected.
+    ///Hits marked as a true positive after thorough manual review. These hits will never recur or be updated once confirmed. In most cases, confirmed hits indicate that the customer should be rejected.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub confirmed_hits: Vec<String>,
     ///Hits marked as a false positive after thorough manual review. These hits will never recur or be updated once dismissed.

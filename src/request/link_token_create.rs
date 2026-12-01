@@ -2,10 +2,12 @@ use crate::FluentRequest;
 use serde::{Serialize, Deserialize};
 use httpclient::InMemoryResponseExt;
 use crate::model::{
-    LinkTokenAccountFilters, Products, LinkTokenCreateRequestAuth,
-    LinkTokenCreateRequestBaseReport, LinkTokenCreateCardSwitch, CountryCode,
-    LinkTokenCreateRequestCraOptions, LinkTokenCreateRequestCreditPartnerInsights,
-    LinkTokenCreateRequestDepositSwitch, LinkTokenCreateRequestEmployment,
+    LinkTokenAccountFilters, Products, LinkTokenCreateRequestAppearanceMode,
+    LinkTokenCreateRequestAuth, LinkTokenCreateRequestBaseReport,
+    LinkTokenCreateCardSwitch, LinkTokenCashflowReport, ConsumerReportPermissiblePurpose,
+    CountryCode, LinkTokenCreateRequestCraOptions,
+    LinkTokenCreateRequestCraReportParameter,
+    LinkTokenCreateRequestCreditPartnerInsights, LinkTokenCreateRequestEmployment,
     LinkTokenEuConfig, LinkTokenCreateHostedLink, LinkTokenCreateIdentity,
     LinkTokenCreateRequestIdentityVerification, LinkTokenCreateRequestIncomeVerification,
     LinkTokenCreateInstitutionData, LinkTokenInvestments, LinkTokenInvestmentsAuth,
@@ -24,16 +26,18 @@ pub struct LinkTokenCreateRequest {
     pub account_filters: Option<LinkTokenAccountFilters>,
     pub additional_consented_products: Option<Vec<Products>>,
     pub android_package_name: Option<String>,
+    pub appearance_mode: Option<LinkTokenCreateRequestAppearanceMode>,
     pub auth: Option<LinkTokenCreateRequestAuth>,
     pub base_report: Option<LinkTokenCreateRequestBaseReport>,
     pub card_switch: Option<LinkTokenCreateCardSwitch>,
+    pub cashflow_report: Option<LinkTokenCashflowReport>,
     pub client_name: String,
-    pub consumer_report_permissible_purpose: Option<serde_json::Value>,
+    pub consumer_report_permissible_purpose: Option<ConsumerReportPermissiblePurpose>,
     pub country_codes: Vec<CountryCode>,
     pub cra_enabled: Option<bool>,
     pub cra_options: Option<LinkTokenCreateRequestCraOptions>,
+    pub cra_report_parameter: Option<LinkTokenCreateRequestCraReportParameter>,
     pub credit_partner_insights: Option<LinkTokenCreateRequestCreditPartnerInsights>,
-    pub deposit_switch: Option<LinkTokenCreateRequestDepositSwitch>,
     pub employment: Option<LinkTokenCreateRequestEmployment>,
     pub enable_multi_item_link: Option<bool>,
     pub eu_config: Option<LinkTokenEuConfig>,
@@ -55,18 +59,14 @@ pub struct LinkTokenCreateRequest {
     pub redirect_uri: Option<String>,
     pub required_if_supported_products: Option<Vec<Products>>,
     pub statements: Option<LinkTokenCreateRequestStatements>,
+    pub third_party_user_token: Option<String>,
     pub transactions: Option<LinkTokenTransactions>,
     pub transfer: Option<LinkTokenCreateRequestTransfer>,
     pub update: Option<LinkTokenCreateRequestUpdate>,
-    pub user: LinkTokenCreateRequestUser,
+    pub user: Option<LinkTokenCreateRequestUser>,
+    pub user_id: Option<String>,
     pub user_token: Option<String>,
     pub webhook: Option<String>,
-}
-pub struct LinkTokenCreateRequired<'a> {
-    pub client_name: &'a str,
-    pub country_codes: Vec<CountryCode>,
-    pub language: &'a str,
-    pub user: LinkTokenCreateRequestUser,
 }
 impl FluentRequest<'_, LinkTokenCreateRequest> {
     ///Set the value of the access_token field.
@@ -79,9 +79,7 @@ impl FluentRequest<'_, LinkTokenCreateRequest> {
         mut self,
         access_tokens: impl IntoIterator<Item = impl AsRef<str>>,
     ) -> Self {
-        self
-            .params
-            .access_tokens = Some(
+        self.params.access_tokens = Some(
             access_tokens.into_iter().map(|s| s.as_ref().to_owned()).collect(),
         );
         self
@@ -104,6 +102,14 @@ impl FluentRequest<'_, LinkTokenCreateRequest> {
         self.params.android_package_name = Some(android_package_name.to_owned());
         self
     }
+    ///Set the value of the appearance_mode field.
+    pub fn appearance_mode(
+        mut self,
+        appearance_mode: LinkTokenCreateRequestAppearanceMode,
+    ) -> Self {
+        self.params.appearance_mode = Some(appearance_mode);
+        self
+    }
     ///Set the value of the auth field.
     pub fn auth(mut self, auth: LinkTokenCreateRequestAuth) -> Self {
         self.params.auth = Some(auth);
@@ -119,14 +125,17 @@ impl FluentRequest<'_, LinkTokenCreateRequest> {
         self.params.card_switch = Some(card_switch);
         self
     }
+    ///Set the value of the cashflow_report field.
+    pub fn cashflow_report(mut self, cashflow_report: LinkTokenCashflowReport) -> Self {
+        self.params.cashflow_report = Some(cashflow_report);
+        self
+    }
     ///Set the value of the consumer_report_permissible_purpose field.
     pub fn consumer_report_permissible_purpose(
         mut self,
-        consumer_report_permissible_purpose: serde_json::Value,
+        consumer_report_permissible_purpose: ConsumerReportPermissiblePurpose,
     ) -> Self {
-        self
-            .params
-            .consumer_report_permissible_purpose = Some(
+        self.params.consumer_report_permissible_purpose = Some(
             consumer_report_permissible_purpose,
         );
         self
@@ -141,20 +150,20 @@ impl FluentRequest<'_, LinkTokenCreateRequest> {
         self.params.cra_options = Some(cra_options);
         self
     }
+    ///Set the value of the cra_report_parameter field.
+    pub fn cra_report_parameter(
+        mut self,
+        cra_report_parameter: LinkTokenCreateRequestCraReportParameter,
+    ) -> Self {
+        self.params.cra_report_parameter = Some(cra_report_parameter);
+        self
+    }
     ///Set the value of the credit_partner_insights field.
     pub fn credit_partner_insights(
         mut self,
         credit_partner_insights: LinkTokenCreateRequestCreditPartnerInsights,
     ) -> Self {
         self.params.credit_partner_insights = Some(credit_partner_insights);
-        self
-    }
-    ///Set the value of the deposit_switch field.
-    pub fn deposit_switch(
-        mut self,
-        deposit_switch: LinkTokenCreateRequestDepositSwitch,
-    ) -> Self {
-        self.params.deposit_switch = Some(deposit_switch);
         self
     }
     ///Set the value of the employment field.
@@ -270,14 +279,19 @@ impl FluentRequest<'_, LinkTokenCreateRequest> {
         mut self,
         required_if_supported_products: Vec<Products>,
     ) -> Self {
-        self
-            .params
-            .required_if_supported_products = Some(required_if_supported_products);
+        self.params.required_if_supported_products = Some(
+            required_if_supported_products,
+        );
         self
     }
     ///Set the value of the statements field.
     pub fn statements(mut self, statements: LinkTokenCreateRequestStatements) -> Self {
         self.params.statements = Some(statements);
+        self
+    }
+    ///Set the value of the third_party_user_token field.
+    pub fn third_party_user_token(mut self, third_party_user_token: &str) -> Self {
+        self.params.third_party_user_token = Some(third_party_user_token.to_owned());
         self
     }
     ///Set the value of the transactions field.
@@ -293,6 +307,16 @@ impl FluentRequest<'_, LinkTokenCreateRequest> {
     ///Set the value of the update field.
     pub fn update(mut self, update: LinkTokenCreateRequestUpdate) -> Self {
         self.params.update = Some(update);
+        self
+    }
+    ///Set the value of the user field.
+    pub fn user(mut self, user: LinkTokenCreateRequestUser) -> Self {
+        self.params.user = Some(user);
+        self
+    }
+    ///Set the value of the user_id field.
+    pub fn user_id(mut self, user_id: &str) -> Self {
+        self.params.user_id = Some(user_id.to_owned());
         self
     }
     ///Set the value of the user_token field.
@@ -333,6 +357,9 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, LinkTokenCreateRequest>
             if let Some(ref unwrapped) = self.params.android_package_name {
                 r = r.json(serde_json::json!({ "android_package_name" : unwrapped }));
             }
+            if let Some(ref unwrapped) = self.params.appearance_mode {
+                r = r.json(serde_json::json!({ "appearance_mode" : unwrapped }));
+            }
             if let Some(ref unwrapped) = self.params.auth {
                 r = r.json(serde_json::json!({ "auth" : unwrapped }));
             }
@@ -341,6 +368,9 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, LinkTokenCreateRequest>
             }
             if let Some(ref unwrapped) = self.params.card_switch {
                 r = r.json(serde_json::json!({ "card_switch" : unwrapped }));
+            }
+            if let Some(ref unwrapped) = self.params.cashflow_report {
+                r = r.json(serde_json::json!({ "cashflow_report" : unwrapped }));
             }
             r = r.json(serde_json::json!({ "client_name" : self.params.client_name }));
             if let Some(ref unwrapped) = self.params.consumer_report_permissible_purpose
@@ -362,11 +392,11 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, LinkTokenCreateRequest>
             if let Some(ref unwrapped) = self.params.cra_options {
                 r = r.json(serde_json::json!({ "cra_options" : unwrapped }));
             }
+            if let Some(ref unwrapped) = self.params.cra_report_parameter {
+                r = r.json(serde_json::json!({ "cra_report_parameter" : unwrapped }));
+            }
             if let Some(ref unwrapped) = self.params.credit_partner_insights {
                 r = r.json(serde_json::json!({ "credit_partner_insights" : unwrapped }));
-            }
-            if let Some(ref unwrapped) = self.params.deposit_switch {
-                r = r.json(serde_json::json!({ "deposit_switch" : unwrapped }));
             }
             if let Some(ref unwrapped) = self.params.employment {
                 r = r.json(serde_json::json!({ "employment" : unwrapped }));
@@ -434,6 +464,9 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, LinkTokenCreateRequest>
             if let Some(ref unwrapped) = self.params.statements {
                 r = r.json(serde_json::json!({ "statements" : unwrapped }));
             }
+            if let Some(ref unwrapped) = self.params.third_party_user_token {
+                r = r.json(serde_json::json!({ "third_party_user_token" : unwrapped }));
+            }
             if let Some(ref unwrapped) = self.params.transactions {
                 r = r.json(serde_json::json!({ "transactions" : unwrapped }));
             }
@@ -443,7 +476,12 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, LinkTokenCreateRequest>
             if let Some(ref unwrapped) = self.params.update {
                 r = r.json(serde_json::json!({ "update" : unwrapped }));
             }
-            r = r.json(serde_json::json!({ "user" : self.params.user }));
+            if let Some(ref unwrapped) = self.params.user {
+                r = r.json(serde_json::json!({ "user" : unwrapped }));
+            }
+            if let Some(ref unwrapped) = self.params.user_id {
+                r = r.json(serde_json::json!({ "user_id" : unwrapped }));
+            }
             if let Some(ref unwrapped) = self.params.user_token {
                 r = r.json(serde_json::json!({ "user_token" : unwrapped }));
             }
@@ -466,7 +504,9 @@ A `link_token` generated by `/link/token/create` is also used to initialize othe
 See endpoint docs at <https://plaid.com/docs/api/link/#linktokencreate>.*/
     pub fn link_token_create(
         &self,
-        args: LinkTokenCreateRequired,
+        client_name: &str,
+        country_codes: Vec<CountryCode>,
+        language: &str,
     ) -> FluentRequest<'_, LinkTokenCreateRequest> {
         FluentRequest {
             client: self,
@@ -476,16 +516,18 @@ See endpoint docs at <https://plaid.com/docs/api/link/#linktokencreate>.*/
                 account_filters: None,
                 additional_consented_products: None,
                 android_package_name: None,
+                appearance_mode: None,
                 auth: None,
                 base_report: None,
                 card_switch: None,
-                client_name: args.client_name.to_owned(),
+                cashflow_report: None,
+                client_name: client_name.to_owned(),
                 consumer_report_permissible_purpose: None,
-                country_codes: args.country_codes,
+                country_codes,
                 cra_enabled: None,
                 cra_options: None,
+                cra_report_parameter: None,
                 credit_partner_insights: None,
-                deposit_switch: None,
                 employment: None,
                 enable_multi_item_link: None,
                 eu_config: None,
@@ -498,7 +540,7 @@ See endpoint docs at <https://plaid.com/docs/api/link/#linktokencreate>.*/
                 institution_id: None,
                 investments: None,
                 investments_auth: None,
-                language: args.language.to_owned(),
+                language: language.to_owned(),
                 link_customization_name: None,
                 optional_products: None,
                 payment_configuration: None,
@@ -507,10 +549,12 @@ See endpoint docs at <https://plaid.com/docs/api/link/#linktokencreate>.*/
                 redirect_uri: None,
                 required_if_supported_products: None,
                 statements: None,
+                third_party_user_token: None,
                 transactions: None,
                 transfer: None,
                 update: None,
-                user: args.user,
+                user: None,
+                user_id: None,
                 user_token: None,
                 webhook: None,
             },

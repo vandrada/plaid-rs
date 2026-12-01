@@ -15,7 +15,7 @@ Note: In the case where an expiration date is not present on the document or fai
 
 Note: You can configure whether a `no_match` on `issuing_country` fails the `documentary_verification` by editing your Plaid Template.*/
     pub issuing_country: IssuingCountry,
-    ///A match summary describing the cross comparison between the subject's name, extracted from the document image, and the name they separately provided to identity verification attempt.
+    ///A match summary describing the cross comparison between the subject's name, extracted from the document image, and the name they separately provided to the identity verification attempt.
     pub name: DocumentNameMatchCode,
 }
 impl std::fmt::Display for PhysicalDocumentExtractedDataAnalysis {

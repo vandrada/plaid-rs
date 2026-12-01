@@ -3,7 +3,7 @@ use super::{CreditSessionBankIncomeStatus, LinkSessionSuccessMetadataInstitution
 ///The details of a bank income verification in Link.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct LinkSessionBankIncomeResult {
-    ///An institution object. If the Item was created via Same-Day or Instant micro-deposit verification, will be `null`.
+    ///An institution object. If the Item was created via Same-Day or Instant micro-deposit verification, `name` and `institution_id` will be omitted.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub institution: Option<LinkSessionSuccessMetadataInstitution>,
     ///The Plaid Item ID. The `item_id` is always unique; linking the same account at the same institution twice will result in two Items with different `item_id` values. Like all Plaid identifiers, the `item_id` is case-sensitive.

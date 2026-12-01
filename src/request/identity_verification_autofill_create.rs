@@ -35,7 +35,7 @@ for FluentRequest<'a, IdentityVerificationAutofillCreateRequest> {
 impl crate::PlaidClient {
     /**Create autofill for an Identity Verification
 
-Try to autofill an Identity Verification based of the provided phone number, date of birth and country of residence.
+Try to autofill an Identity Verification based on the provided phone number, date of birth and country of residence.
 
 See endpoint docs at <https://plaid.com/docs/api/products/identity-verification/#identity_verificationautofillcreate>.*/
     pub fn identity_verification_autofill_create(

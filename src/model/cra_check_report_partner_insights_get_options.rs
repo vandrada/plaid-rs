@@ -1,14 +1,11 @@
 use serde::{Serialize, Deserialize};
-use super::{PrismProduct, PrismVersions};
-///Defines configuration options to generate Partner Insights
+use super::PrismVersionsDeprecated;
+///Deprecated, specify `partner_insights.prism_versions` instead.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct CraCheckReportPartnerInsightsGetOptions {
-    ///The specific Prism Data products to return. If none are passed in, then all products will be returned.
+    ///Deprecated, use `partner_insights.prism_versions` instead.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub prism_products: Option<Vec<PrismProduct>>,
-    ///The versions of Prism products to evaluate
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub prism_versions: Option<PrismVersions>,
+    pub prism_versions: Option<PrismVersionsDeprecated>,
 }
 impl std::fmt::Display for CraCheckReportPartnerInsightsGetOptions {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> Result<(), std::fmt::Error> {

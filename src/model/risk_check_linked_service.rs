@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-///An enum indicating the type of a linked service. Note that `adult_sites` refers' to explicit video content, and includes a number of related services.
+///An enum indicating the type of a linked service. Note that `adult_sites` refers to explicit video content, and includes a number of related services.
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub enum RiskCheckLinkedService {
     #[serde(rename = "aboutme")]

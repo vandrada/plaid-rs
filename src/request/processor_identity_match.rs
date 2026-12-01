@@ -46,7 +46,7 @@ impl crate::PlaidClient {
 
 The `/processor/identity/match` endpoint generates a match score, which indicates how well the provided identity data matches the identity information on file with the account holder's financial institution.
 
-Fields within the `balances` object will always be null when retrieved by `/identity/match`. Instead, use the free `/accounts/get` endpoint to request balance cached data, or `/accounts/balance/get` for real-time data.
+Fields within the `balances` object will always be null when retrieved by `/processor/identity/match`. Instead, use the `/processor/balance/get` endpoint to retrieve balance data.
 
 See endpoint docs at <https://plaid.com/docs/api/processor-partners/#processoridentitymatch>.*/
     pub fn processor_identity_match(

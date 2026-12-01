@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-use super::{Activity, LastDataAccessTimes};
+use super::{Activity, ApplicationLastDataAccessTimes};
 ///Describes a historical log of user consent events.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct ItemActivityListResponse {
@@ -11,7 +11,7 @@ pub struct ItemActivityListResponse {
     pub cursor: Option<String>,
     ///An array of objects containing timestamps for the last time each data type was accessed per application.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub last_data_access_times: Vec<LastDataAccessTimes>,
+    pub last_data_access_times: Vec<ApplicationLastDataAccessTimes>,
     ///A unique identifier for the request, which can be used for troubleshooting. This identifier, like all Plaid identifiers, is case sensitive.
     pub request_id: String,
 }

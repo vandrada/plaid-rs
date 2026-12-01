@@ -29,7 +29,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, DashboardUserGetRequest
     }
 }
 impl crate::PlaidClient {
-    /**Retrieve a dashboard user
+    /**Retrieve a Dashboard user
 
 The `/dashboard_user/get` endpoint provides details (such as email address) about a specific Dashboard user based on the `dashboard_user_id` field, which is returned in the `audit_trail` object of certain Monitor and Beacon endpoints. This can be used to identify the specific reviewer who performed a Dashboard action.
 

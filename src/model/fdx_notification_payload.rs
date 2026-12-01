@@ -1,11 +1,11 @@
 use serde::{Serialize, Deserialize};
-use super::{FdxFiAttribute, FdxNotificationPayloadIdType};
+use super::{FdxLifecycleEvent, FdxNotificationPayloadIdType};
 ///Custom key-value pairs payload for a notification
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FdxNotificationPayload {
-    #[serde(rename = "customFields")]
+    ///Details of consent or payment network identifier or other entity's revocation request or other lifecycle status change event
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub custom_fields: Option<Vec<FdxFiAttribute>>,
+    pub event: Option<FdxLifecycleEvent>,
     ///ID for the origination entity related to the notification
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,

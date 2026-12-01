@@ -1,6 +1,6 @@
 use serde::{Serialize, Deserialize};
 use super::SecurityOverride;
-///Specify the list of investments transactions on the account.
+///An investment transaction on the account.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct InvestmentsTransactionsOverride {
     ///Either a valid `iso_currency_code` or `unofficial_currency_code`
@@ -16,14 +16,19 @@ pub struct InvestmentsTransactionsOverride {
     pub price: f64,
     ///The number of units of the security involved in this transaction. Must be positive if the type is a buy and negative if the type is a sell.
     pub quantity: f64,
-    ///Specify the security associated with the holding or investment transaction. When inputting custom security data to the Sandbox, Plaid will perform post-data-retrieval normalization and enrichment. These processes may cause the data returned by the Sandbox to be slightly different from the data you input. An ISO-4217 currency code and a security identifier (`ticker_symbol`, `cusip`, `isin`, or `sedol`) are required.
+    ///Specify the security associated with the holding or investment transaction. When inputting custom security data to the Sandbox, Plaid will perform post-data-retrieval normalization and enrichment. These processes may cause the data returned by the Sandbox to be slightly different from the data you input. An ISO-4217 currency code and a security identifier (`ticker_symbol`, `cusip`, or `isin`) are required.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub security: Option<SecurityOverride>,
     /**The type of the investment transaction. Possible values are:
+
 `buy`: Buying an investment
+
 `sell`: Selling an investment
+
 `cash`: Activity that modifies a cash position
+
 `fee`: A fee on the account
+
 `transfer`: Activity that modifies a position, but not through buy/sell activity e.g. options exercise, portfolio transfer*/
     #[serde(rename = "type")]
     pub type_: String,

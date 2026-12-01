@@ -5,7 +5,7 @@ use super::PlaidErrorType;
 pub struct PlaidError {
     /**In this product, a request can pertain to more than one Item. If an error is returned for such a request, `causes` will return an array of errors containing a breakdown of these errors on the individual Item level, if any can be identified.
 
-`causes` will only be provided for the `error_type` `ASSET_REPORT_ERROR`. `causes` will also not be populated inside an error nested within a `warning` object.*/
+`causes` will be provided for the `error_type` `ASSET_REPORT_ERROR` or `CHECK_REPORT_ERROR`, and for the `USER_ERROR` codes `USER_ITEM_ASSOCIATION_FAILED` and `USER_ITEM_REMOVAL_FAILED`. `causes` will also not be populated inside an error nested within a `warning` object.*/
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub causes: Option<Vec<serde_json::Value>>,
     /**A user-friendly representation of the error code. `null` if the error is not related to user action.
@@ -18,23 +18,32 @@ This may change over time and is not safe for programmatic use.*/
     pub documentation_url: Option<String>,
     ///The particular error code. Safe for programmatic use.
     pub error_code: String,
-    /**The specific reason for the error code. Currently, reasons are only supported OAuth-based item errors; `null` will be returned otherwise. Safe for programmatic use.
+    /**The specific reason for the error code. Currently, reasons are only supported for OAuth-based item errors and expired Sandbox Items; the field is omitted otherwise. Safe for programmatic use.
 
 Possible values:
-`OAUTH_INVALID_TOKEN`: The user’s OAuth connection to this institution has been invalidated.
+
+`OAUTH_INVALID_TOKEN`: The user's OAuth connection to this institution has been invalidated.
 
 `OAUTH_CONSENT_EXPIRED`: The user's access consent for this OAuth connection to this institution has expired.
 
-`OAUTH_REVOKED_TOKEN`: The user’s OAuth connection to this institution is invalid because the user revoked their connection.*/
+`OAUTH_USER_REVOKED`: The user's OAuth connection to this institution is invalid because the user revoked their connection.
+
+`SANDBOX_ITEM_EXPIRED`: The Sandbox Item reached the end of its 30-day lifetime. Sandbox only.*/
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub error_code_reason: Option<String>,
     ///A developer-friendly representation of the error code. This may change over time and is not safe for programmatic use.
     pub error_message: String,
     ///A broad categorization of the error. Safe for programmatic use.
     pub error_type: PlaidErrorType,
+    ///A list of the account subtypes that were extracted but did not match the requested subtypes via the `account_filters` parameter in `/link/token/create`. Currently only populated for `NO_ACCOUNTS` errors from Items with `investments_auth` as an enabled product.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub provided_account_subtypes: Option<Vec<String>>,
     ///A unique ID identifying the request, to be used for troubleshooting purposes. This field will be omitted in errors provided by webhooks.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub request_id: Option<String>,
+    ///A list of the account subtypes that were requested via the `account_filters` parameter in `/link/token/create`. Currently only populated for `NO_ACCOUNTS` errors from Items with `investments_auth` as an enabled product.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub required_account_subtypes: Option<Vec<String>>,
     ///The HTTP status code associated with the error. This will only be returned in the response body when the error information is provided via a webhook.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub status: Option<i64>,

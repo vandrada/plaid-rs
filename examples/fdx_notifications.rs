@@ -8,17 +8,18 @@ async fn main() {
     let category = FdxNotificationCategory::Security;
     let notification_id = "your notification id";
     let notification_payload = FdxNotificationPayload {
-        custom_fields: Some(
-            vec![
-                FdxFiAttribute { name : "your name".to_owned(), value : "your value"
-                .to_owned() }
-            ],
-        ),
+        event: Some(FdxLifecycleEvent {
+            initiator: Some(FdxPartyType::DataAccessPlatform),
+            other_reason: Some("your other reason".to_owned()),
+            reason: Some(FdxUpdateReason::BusinessRule),
+            status: Some(FdxEventStatus::Active),
+            updated_time: Some(chrono::Utc::now()),
+        }),
         id: Some("your id".to_owned()),
         id_type: Some(FdxNotificationPayloadIdType::Account),
     };
     let sent_on = chrono::Utc::now();
-    let type_ = FdxNotificationType::ConsentRevoked;
+    let type_ = FdxNotificationType::AccountTakeover;
     let response = client
         .fdx_notifications(FdxNotificationsRequired {
             category,
@@ -47,6 +48,7 @@ async fn main() {
             registry: Some(FdxPartyRegistry::Fdx),
             type_: FdxPartyType::DataAccessPlatform,
         })
+        .subtype("your subtype")
         .url(FdxHateoasLink {
             action: Some(FdxHateoasLinkAction::Get),
             href: "your href".to_owned(),

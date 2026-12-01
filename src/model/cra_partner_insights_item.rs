@@ -3,7 +3,7 @@ use super::CraPartnerInsightsItemAccount;
 ///The details and metadata for an end user's Item.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct CraPartnerInsightsItem {
-    ///A list of accounts in the item
+    ///A list of accounts in the Item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub accounts: Option<Vec<CraPartnerInsightsItemAccount>>,
     ///The ID for the institution that the user linked.
@@ -12,7 +12,7 @@ pub struct CraPartnerInsightsItem {
     ///The name of the institution the user linked.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub institution_name: Option<String>,
-    ///The identifier for the item.
+    ///The identifier for the Item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub item_id: Option<String>,
 }

@@ -107,7 +107,7 @@ for FluentRequest<'a, ProcessorBankTransferCreateRequest> {
     }
 }
 impl crate::PlaidClient {
-    /**Create a bank transfer as a processor
+    /**(Deprecated) Create a bank transfer as a processor
 
 Use the `/processor/bank_transfer/create` endpoint to initiate a new bank transfer as a processor
 

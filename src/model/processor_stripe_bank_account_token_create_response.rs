@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-///ProcessorStripeBankAccountTokenCreateResponse defines the response schema for `/processor/stripe/bank_account/create`
+///ProcessorStripeBankAccountTokenCreateResponse defines the response schema for `/processor/stripe/bank_account_token/create`
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct ProcessorStripeBankAccountTokenCreateResponse {
     ///A unique identifier for the request, which can be used for troubleshooting. This identifier, like all Plaid identifiers, is case sensitive.

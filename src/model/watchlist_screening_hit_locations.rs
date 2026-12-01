@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-///Location information for the associated individual watchlist hit
+///Location information for the associated watchlist hit
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct WatchlistScreeningHitLocations {
     ///Valid, capitalized, two-letter ISO code representing the country of this object. Must be in ISO 3166-1 alpha-2 form.

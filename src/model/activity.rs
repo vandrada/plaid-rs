@@ -19,7 +19,7 @@ pub struct Activity {
     pub scopes: Option<Scopes>,
     ///Enum representing the state of the action/activity.
     pub state: ActionState,
-    ///This field will map to the application ID that is returned from /item/application/list, or provided to the institution in an oauth redirect.
+    ///This field will map to the application ID that is returned from `/item/application/list`, or provided to the institution in an oauth redirect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub target_application_id: Option<String>,
 }

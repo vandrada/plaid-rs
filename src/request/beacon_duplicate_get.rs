@@ -29,7 +29,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, BeaconDuplicateGetReque
     }
 }
 impl crate::PlaidClient {
-    /**Get a Beacon Duplicate
+    /**(Deprecated) Get a Beacon Duplicate
 
 Returns a Beacon Duplicate for a given Beacon Duplicate id.
 

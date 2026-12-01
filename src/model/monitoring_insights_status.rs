@@ -6,10 +6,4 @@ pub enum MonitoringInsightsStatus {
     Available,
     #[serde(rename = "FAILED")]
     Failed,
-    #[serde(rename = "PENDING")]
-    Pending,
-    #[serde(rename = "UNSUPPORTED")]
-    Unsupported,
-    #[serde(rename = "UNHEALTHY")]
-    Unhealthy,
 }

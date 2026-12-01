@@ -27,7 +27,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, BeaconUserGetRequest> {
     }
 }
 impl crate::PlaidClient {
-    /**Get a Beacon User
+    /**(Deprecated) Get a Beacon User
 
 Fetch a Beacon User.
 

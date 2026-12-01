@@ -2,7 +2,7 @@ use serde::{Serialize, Deserialize};
 ///The resource ID and version number of the template configuring the behavior of a given Identity Verification.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct IdentityVerificationTemplateReference {
-    ///ID of the associated Identity Verification template.
+    ///ID of the associated Identity Verification template. Like all Plaid identifiers, this is case-sensitive.
     pub id: String,
     ///Version of the associated Identity Verification template.
     pub version: i64,

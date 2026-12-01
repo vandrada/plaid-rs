@@ -7,8 +7,15 @@ use crate::model::TransactionsRuleDetails;
 On request success, this will return a [`TransactionsRulesCreateResponse`].*/
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TransactionsRulesCreateRequest {
-    pub access_token: String,
-    pub personal_finance_category: String,
+    pub client_user_id: String,
+    pub pfc_detailed_category: String,
+    pub pfc_primary_category: String,
+    pub rule_details: TransactionsRuleDetails,
+}
+pub struct TransactionsRulesCreateRequired<'a> {
+    pub client_user_id: &'a str,
+    pub pfc_detailed_category: &'a str,
+    pub pfc_primary_category: &'a str,
     pub rule_details: TransactionsRuleDetails,
 }
 impl FluentRequest<'_, TransactionsRulesCreateRequest> {}
@@ -22,12 +29,20 @@ for FluentRequest<'a, TransactionsRulesCreateRequest> {
         Box::pin(async move {
             let url = "/beta/transactions/rules/v1/create";
             let mut r = self.client.client.post(url);
-            r = r.json(serde_json::json!({ "access_token" : self.params.access_token }));
+            r = r
+                .json(
+                    serde_json::json!({ "client_user_id" : self.params.client_user_id }),
+                );
             r = r
                 .json(
                     serde_json::json!(
-                        { "personal_finance_category" : self.params
-                        .personal_finance_category }
+                        { "pfc_detailed_category" : self.params.pfc_detailed_category }
+                    ),
+                );
+            r = r
+                .json(
+                    serde_json::json!(
+                        { "pfc_primary_category" : self.params.pfc_primary_category }
                     ),
                 );
             r = r.json(serde_json::json!({ "rule_details" : self.params.rule_details }));
@@ -40,23 +55,22 @@ for FluentRequest<'a, TransactionsRulesCreateRequest> {
 impl crate::PlaidClient {
     /**Create transaction category rule
 
-The `/transactions/rules/v1/create` endpoint creates transaction categorization rules.
+The `/beta/transactions/rules/v1/create` endpoint creates transaction categorization rules.
 
 Rules will be applied on the Item's transactions returned in `/transactions/get` response.
 
 The product is currently in beta. To request access, contact transactions-feedback@plaid.com.*/
     pub fn transactions_rules_create(
         &self,
-        access_token: &str,
-        personal_finance_category: &str,
-        rule_details: TransactionsRuleDetails,
+        args: TransactionsRulesCreateRequired,
     ) -> FluentRequest<'_, TransactionsRulesCreateRequest> {
         FluentRequest {
             client: self,
             params: TransactionsRulesCreateRequest {
-                access_token: access_token.to_owned(),
-                personal_finance_category: personal_finance_category.to_owned(),
-                rule_details,
+                client_user_id: args.client_user_id.to_owned(),
+                pfc_detailed_category: args.pfc_detailed_category.to_owned(),
+                pfc_primary_category: args.pfc_primary_category.to_owned(),
+                rule_details: args.rule_details,
             },
         }
     }

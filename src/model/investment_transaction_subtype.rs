@@ -26,8 +26,6 @@ pub enum InvestmentTransactionSubtype {
     Exercise,
     #[serde(rename = "expire")]
     Expire,
-    #[serde(rename = "fund fee")]
-    FundFee,
     #[serde(rename = "interest")]
     Interest,
     #[serde(rename = "interest receivable")]
@@ -36,8 +34,6 @@ pub enum InvestmentTransactionSubtype {
     InterestReinvestment,
     #[serde(rename = "legal fee")]
     LegalFee,
-    #[serde(rename = "loan payment")]
-    LoanPayment,
     #[serde(rename = "long-term capital gain")]
     LongTermCapitalGain,
     #[serde(rename = "long-term capital gain reinvestment")]
@@ -60,8 +56,6 @@ pub enum InvestmentTransactionSubtype {
     PendingDebit,
     #[serde(rename = "qualified dividend")]
     QualifiedDividend,
-    #[serde(rename = "rebalance")]
-    Rebalance,
     #[serde(rename = "return of principal")]
     ReturnOfPrincipal,
     #[serde(rename = "request")]

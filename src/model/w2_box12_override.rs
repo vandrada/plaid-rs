@@ -4,7 +4,7 @@ use serde::{Serialize, Deserialize};
 pub struct W2Box12Override {
     ///W2 Box 12 amount.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub amount: Option<String>,
+    pub amount: Option<f64>,
     ///W2 Box 12 code.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub code: Option<String>,

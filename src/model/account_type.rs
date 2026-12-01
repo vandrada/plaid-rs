@@ -7,6 +7,8 @@ use serde::{Serialize, Deserialize};
 
 `loan:` Loan account
 
+`payroll:` Payroll account
+
 `other:` Non-specified account type
 
 See the [Account type schema](https://plaid.com/docs/api/accounts#account-type-schema) for a full listing of account types and corresponding subtypes.*/
@@ -22,6 +24,8 @@ pub enum AccountType {
     Loan,
     #[serde(rename = "brokerage")]
     Brokerage,
+    #[serde(rename = "payroll")]
+    Payroll,
     #[serde(rename = "other")]
     Other,
 }

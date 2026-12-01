@@ -1,6 +1,6 @@
 use serde::{Serialize, Deserialize};
 use super::CraMonitoringInsightsItem;
-///CraMonitoringInsightsGetResponse defines the response schema for `cra/monitoring_insights/get`
+///CraMonitoringInsightsGetResponse defines the response schema for `/cra/monitoring_insights/get`
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct CraMonitoringInsightsGetResponse {
     ///An array of Monitoring Insights Items associated with the user.
@@ -8,6 +8,8 @@ pub struct CraMonitoringInsightsGetResponse {
     pub items: Vec<CraMonitoringInsightsItem>,
     ///A unique identifier for the request, which can be used for troubleshooting. This identifier, like all Plaid identifiers, is case sensitive.
     pub request_id: String,
+    ///A unique ID identifying a User Monitoring Insights Report. Like all Plaid identifiers, this ID is case sensitive.
+    pub user_insights_id: String,
 }
 impl std::fmt::Display for CraMonitoringInsightsGetResponse {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> Result<(), std::fmt::Error> {

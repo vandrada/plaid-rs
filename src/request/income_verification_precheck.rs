@@ -33,9 +33,9 @@ impl FluentRequest<'_, IncomeVerificationPrecheckRequest> {
     }
     ///Set the value of the transactions_access_token field.
     pub fn transactions_access_token(mut self, transactions_access_token: &str) -> Self {
-        self
-            .params
-            .transactions_access_token = Some(transactions_access_token.to_owned());
+        self.params.transactions_access_token = Some(
+            transactions_access_token.to_owned(),
+        );
         self
     }
     ///Set the value of the transactions_access_tokens field.
@@ -43,9 +43,7 @@ impl FluentRequest<'_, IncomeVerificationPrecheckRequest> {
         mut self,
         transactions_access_tokens: impl IntoIterator<Item = impl AsRef<str>>,
     ) -> Self {
-        self
-            .params
-            .transactions_access_tokens = Some(
+        self.params.transactions_access_tokens = Some(
             transactions_access_tokens
                 .into_iter()
                 .map(|s| s.as_ref().to_owned())

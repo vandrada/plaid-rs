@@ -58,7 +58,7 @@ for FluentRequest<'a, PaymentInitiationRecipientCreateRequest> {
 impl crate::PlaidClient {
     /**Create payment recipient
 
-Create a payment recipient for payment initiation.  The recipient must be in Europe, within a country that is a member of the Single Euro Payment Area (SEPA) or a non-Eurozone country [supported](https://plaid.com/global) by Plaid. For a standing order (recurring) payment, the recipient must be in the UK.
+Create a payment recipient for payment initiation.  The recipient must be in Europe, within a country that is a member of the Single Euro Payments Area (SEPA) or a non-Eurozone country [supported](https://support.plaid.com/hc/en-us/articles/27895826947735-What-Plaid-products-are-supported-in-each-country-and-region) by Plaid. For a standing order (recurring) payment, the recipient must be in the UK.
 
 It is recommended to use `bacs` in the UK and `iban` in EU.
 

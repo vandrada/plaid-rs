@@ -7,7 +7,7 @@ pub struct CraCheckReportBaseReportGetResponse {
     pub report: BaseReport,
     ///A unique identifier for the request, which can be used for troubleshooting. This identifier, like all Plaid identifiers, is case sensitive.
     pub request_id: String,
-    ///If the Base Report generation was successful but identity information cannot be returned, this array will contain information about the errors causing identity information to be missing
+    ///This array contains any information about errors or alerts related to the Base Report that did not block generation of the report.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub warnings: Vec<BaseReportWarning>,
 }

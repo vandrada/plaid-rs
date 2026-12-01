@@ -1,14 +1,22 @@
 use crate::FluentRequest;
 use serde::{Serialize, Deserialize};
 use httpclient::InMemoryResponseExt;
+use crate::model::CraUserTier;
 /**You should use this struct via [`PlaidClient::cra_partner_insights_get`].
 
 On request success, this will return a [`CraPartnerInsightsGetResponse`].*/
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CraPartnerInsightsGetRequest {
+    pub user_tier: Option<CraUserTier>,
     pub user_token: String,
 }
-impl FluentRequest<'_, CraPartnerInsightsGetRequest> {}
+impl FluentRequest<'_, CraPartnerInsightsGetRequest> {
+    ///Set the value of the user_tier field.
+    pub fn user_tier(mut self, user_tier: CraUserTier) -> Self {
+        self.params.user_tier = Some(user_tier);
+        self
+    }
+}
 impl<'a> ::std::future::IntoFuture for FluentRequest<'a, CraPartnerInsightsGetRequest> {
     type Output = httpclient::InMemoryResult<
         crate::model::CraPartnerInsightsGetResponse,
@@ -18,6 +26,9 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, CraPartnerInsightsGetRe
         Box::pin(async move {
             let url = "/cra/partner_insights/get";
             let mut r = self.client.client.post(url);
+            if let Some(ref unwrapped) = self.params.user_tier {
+                r = r.json(serde_json::json!({ "user_tier" : unwrapped }));
+            }
             r = r.json(serde_json::json!({ "user_token" : self.params.user_token }));
             r = self.client.authenticate(r);
             let res = r.await?;
@@ -38,6 +49,7 @@ See endpoint docs at <https://plaid.com/docs/api/products/income/#crapartner_ins
         FluentRequest {
             client: self,
             params: CraPartnerInsightsGetRequest {
+                user_tier: None,
                 user_token: user_token.to_owned(),
             },
         }

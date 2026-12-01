@@ -3,7 +3,7 @@ use super::{AssetTransactionDescription, AssetTransactionDetail};
 ///An object representing...
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct AssetTransaction {
-    ///Documentation not found in the MISMO model viewer and not provided by Freddie Mac.
+    ///Documentation not found in the MISMO model viewer and not provided by Freddie Mac. Note that "DESCRIPTON" is an intentional misspelling matching the upstream MISMO field name.
     #[serde(rename = "ASSET_TRANSACTION_DESCRIPTON")]
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub asset_transaction_descripton: Vec<AssetTransactionDescription>,

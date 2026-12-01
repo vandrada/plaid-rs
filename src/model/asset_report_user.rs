@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-///The user object allows you to provide additional information about the user to be appended to the Asset Report. All fields are optional. The `first_name`, `last_name`, and `ssn` fields are required if you would like the Report to be eligible for Fannie Mae’s Day 1 Certainty™ program.
+///The user object allows you to provide additional information about the user to be appended to the Asset Report. All fields are optional. The `first_name`, `last_name`, and `ssn` fields are required if you would like the Report to be eligible for Fannie Mae's Day 1 Certainty™ program.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct AssetReportUser {
     ///An identifier you determine and submit for the user.

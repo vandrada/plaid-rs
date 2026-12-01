@@ -12,6 +12,9 @@ pub struct NewAccountsAvailableWebhook {
     ///The `item_id` of the Item associated with this webhook, warning, or error
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub item_id: Option<String>,
+    ///The Plaid `user_id` of the User associated with this webhook, warning, or error.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_id: Option<String>,
     ///`NEW_ACCOUNTS_AVAILABLE`
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub webhook_code: Option<String>,

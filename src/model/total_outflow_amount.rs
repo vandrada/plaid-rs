@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-///Total amount of credit transactions into the account in the time period of the report. This field will be empty for non-depository accounts. This field only takes into account USD transactions from the account.
+///Total amount of money out of the account in the time period of the report. For non-depository accounts, or accounts with no transactions, `amount` is `0` and both currency codes are `null`. This field only takes into account USD transactions from the account.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct TotalOutflowAmount {
     ///Value of amount with up to 2 decimal places.

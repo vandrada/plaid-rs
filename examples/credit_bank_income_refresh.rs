@@ -10,6 +10,7 @@ async fn main() {
         .options(CreditBankIncomeRefreshRequestOptions {
             days_requested: Some(1),
         })
+        .user_id("your user id")
         .await
         .unwrap();
     println!("{:#?}", response);

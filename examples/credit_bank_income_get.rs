@@ -9,6 +9,7 @@ async fn main() {
         .options(CreditBankIncomeGetRequestOptions {
             count: Some(1),
         })
+        .user_id("your user id")
         .user_token("your user token")
         .await
         .unwrap();

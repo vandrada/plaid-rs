@@ -8,8 +8,7 @@ pub struct IncomeVerificationRiskSignalsStatusWebhook {
     ///The Item ID associated with the verification.
     pub item_id: String,
     ///`RISK_SIGNALS_PROCESSING_COMPLETE`: The income verification fraud detection processing has completed. If the user uploaded multiple documents, this webhook will fire when all documents have finished processing. Call the `/credit/payroll_income/risk_signals/get` endpoint to get all risk signal data.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub risk_signals_status: Option<String>,
+    pub risk_signals_status: String,
     ///The Plaid `user_id` of the User associated with this webhook, warning, or error.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub user_id: Option<String>,

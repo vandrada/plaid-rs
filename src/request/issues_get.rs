@@ -28,7 +28,7 @@ impl crate::PlaidClient {
 
 Retrieve detailed information about a specific `Issue`. This endpoint returns a single `Issue` object.
 
-See endpoint docs at <https://plaid.com/docs/api/products/issues/#issuesget>.*/
+See endpoint docs at <https://plaid.com/docs/none/>.*/
     pub fn issues_get(&self, issue_id: &str) -> FluentRequest<'_, IssuesGetRequest> {
         FluentRequest {
             client: self,

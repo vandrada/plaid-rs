@@ -11,6 +11,7 @@ async fn main() {
         .failure_reason(TransferFailure {
             ach_return_code: Some("your ach return code".to_owned()),
             description: Some("your description".to_owned()),
+            failure_code: Some("your failure code".to_owned()),
         })
         .test_clock_id("your test clock id")
         .webhook("your webhook")

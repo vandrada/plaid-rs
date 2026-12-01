@@ -18,6 +18,7 @@ pub struct PaymentInitiationConsentCreateRequest {
     pub reference: String,
     pub scopes: Option<Vec<PaymentInitiationConsentScope>>,
     pub type_: Option<PaymentInitiationConsentType>,
+    pub user_id: Option<String>,
 }
 impl FluentRequest<'_, PaymentInitiationConsentCreateRequest> {
     ///Set the value of the options field.
@@ -41,6 +42,11 @@ impl FluentRequest<'_, PaymentInitiationConsentCreateRequest> {
     ///Set the value of the type_ field.
     pub fn type_(mut self, type_: PaymentInitiationConsentType) -> Self {
         self.params.type_ = Some(type_);
+        self
+    }
+    ///Set the value of the user_id field.
+    pub fn user_id(mut self, user_id: &str) -> Self {
+        self.params.user_id = Some(user_id.to_owned());
         self
     }
 }
@@ -68,6 +74,9 @@ for FluentRequest<'a, PaymentInitiationConsentCreateRequest> {
             }
             if let Some(ref unwrapped) = self.params.type_ {
                 r = r.json(serde_json::json!({ "type" : unwrapped }));
+            }
+            if let Some(ref unwrapped) = self.params.user_id {
+                r = r.json(serde_json::json!({ "user_id" : unwrapped }));
             }
             r = self.client.authenticate(r);
             let res = r.await?;
@@ -99,6 +108,7 @@ See endpoint docs at <https://plaid.com/docs/api/products/payment-initiation/#pa
                 reference: reference.to_owned(),
                 scopes: None,
                 type_: None,
+                user_id: None,
             },
         }
     }

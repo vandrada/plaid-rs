@@ -11,7 +11,7 @@ pub struct TransferUserInRequest {
     pub email_address: Option<String>,
     ///The user's legal name.
     pub legal_name: String,
-    ///The user's phone number.
+    ///The user's phone number. Phone number input may be validated against valid number ranges; number strings that do not match a real-world phone numbering scheme may cause the request to fail, even in the Sandbox test environment.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub phone_number: Option<String>,
 }

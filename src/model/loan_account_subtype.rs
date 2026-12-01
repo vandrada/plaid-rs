@@ -8,16 +8,22 @@ pub enum LoanAccountSubtype {
     Business,
     #[serde(rename = "commercial")]
     Commercial,
+    #[serde(rename = "commercial line of credit")]
+    CommercialLineOfCredit,
     #[serde(rename = "construction")]
     Construction,
     #[serde(rename = "consumer")]
     Consumer,
     #[serde(rename = "home equity")]
     HomeEquity,
+    #[serde(rename = "home equity loan")]
+    HomeEquityLoan,
     #[serde(rename = "loan")]
     Loan,
     #[serde(rename = "mortgage")]
     Mortgage,
+    #[serde(rename = "overdraft")]
+    Overdraft,
     #[serde(rename = "line of credit")]
     LineOfCredit,
     #[serde(rename = "student")]

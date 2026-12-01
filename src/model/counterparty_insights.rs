@@ -3,10 +3,10 @@ use super::{FinancialInstitutionInsights, MerchantInsights};
 ///Insights around a user's counterparties
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct CounterpartyInsights {
-    ///Insights related to a user’s transactions with other financial institutions, including detected account types.
+    ///Insights related to a user's transactions with other financial institutions, including detected account types.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub financial_institution_insights: Option<Vec<FinancialInstitutionInsights>>,
-    ///Insights about a user’s top merchants, ranked by spend.
+    ///Insights about a user's top merchants, ranked by spend.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub merchant_insights: Option<Vec<MerchantInsights>>,
 }

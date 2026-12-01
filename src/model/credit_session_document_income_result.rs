@@ -7,6 +7,9 @@ pub struct CreditSessionDocumentIncomeResult {
     pub num1099_s_uploaded: i64,
     ///The number of bank statements uploaded by the user.
     pub num_bank_statements_uploaded: i64,
+    ///The number of I-20s uploaded by the user
+    #[serde(rename = "num_i20s_uploaded")]
+    pub num_i20_s_uploaded: i64,
     ///The number of paystubs uploaded by the user.
     pub num_paystubs_uploaded: i64,
     ///The number of w2s uploaded by the user.

@@ -7,6 +7,9 @@ pub struct ItemLoginRepairedWebhook {
     pub environment: WebhookEnvironmentValues,
     ///The `item_id` of the Item associated with this webhook, warning, or error
     pub item_id: String,
+    ///The Plaid `user_id` of the User associated with this webhook, warning, or error.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_id: Option<String>,
     ///`LOGIN_REPAIRED`
     pub webhook_code: String,
     ///`ITEM`

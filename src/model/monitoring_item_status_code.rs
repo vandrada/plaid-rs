@@ -8,8 +8,4 @@ pub enum MonitoringItemStatusCode {
     Failed,
     #[serde(rename = "PENDING")]
     Pending,
-    #[serde(rename = "ITEM_NOT_SUPPORTED")]
-    ItemNotSupported,
-    #[serde(rename = "ITEM_LOGIN_REQUIRED")]
-    ItemLoginRequired,
 }

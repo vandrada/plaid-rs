@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-///Total amount of debit transactions into the account in the last 30 days. This field will be empty for non-depository accounts. This field only takes into account USD transactions from the account.
+///Total amount of money into the account in the last 30 days. For non-depository accounts, or accounts with no transactions, `amount` is `0` and both currency codes are `null`. This field only takes into account USD transactions from the account.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct TotalInflowAmount30D {
     ///Value of amount with up to 2 decimal places.

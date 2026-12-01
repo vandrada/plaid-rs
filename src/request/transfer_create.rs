@@ -147,7 +147,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, TransferCreateRequest> 
 impl crate::PlaidClient {
     /**Create a transfer
 
-Use the `/transfer/create` endpoint to initiate a new transfer. This endpoint is retryable and idempotent; if a transfer with the provided `transfer_id` has already been created, it will return the transfer details without creating a new transfer. A transfer may still be created if a 500 error is returned; to detect this scenario, use [Transfer events](https://plaid.com/docs/transfer/reconciling-transfers/).
+Use the `/transfer/create` endpoint to initiate a new transfer. This endpoint is retryable and idempotent; if a transfer with the provided `authorization_id` has already been created, it will return the transfer details without creating a new transfer. A transfer may still be created if a 500 error is returned; to detect this scenario, use [Transfer events](https://plaid.com/docs/transfer/reconciling-transfers/).
 
 See endpoint docs at <https://plaid.com/docs/api/products/transfer/initiating-transfers/#transfercreate>.*/
     pub fn transfer_create(

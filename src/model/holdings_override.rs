@@ -1,6 +1,6 @@
 use serde::{Serialize, Deserialize};
 use super::SecurityOverride;
-///Specify the holdings on the account.
+///A holding on the account.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct HoldingsOverride {
     ///The total cost basis of the holding (e.g., the total amount spent to acquire all assets currently in the holding).
@@ -15,7 +15,7 @@ pub struct HoldingsOverride {
     pub institution_price_as_of: Option<chrono::NaiveDate>,
     ///The total quantity of the asset held, as reported by the financial institution.
     pub quantity: f64,
-    ///Specify the security associated with the holding or investment transaction. When inputting custom security data to the Sandbox, Plaid will perform post-data-retrieval normalization and enrichment. These processes may cause the data returned by the Sandbox to be slightly different from the data you input. An ISO-4217 currency code and a security identifier (`ticker_symbol`, `cusip`, `isin`, or `sedol`) are required.
+    ///Specify the security associated with the holding or investment transaction. When inputting custom security data to the Sandbox, Plaid will perform post-data-retrieval normalization and enrichment. These processes may cause the data returned by the Sandbox to be slightly different from the data you input. An ISO-4217 currency code and a security identifier (`ticker_symbol`, `cusip`, or `isin`) are required.
     pub security: SecurityOverride,
 }
 impl std::fmt::Display for HoldingsOverride {

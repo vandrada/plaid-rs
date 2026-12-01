@@ -1,10 +1,11 @@
 use serde::{Serialize, Deserialize};
-///Details about about the total monthly income
+///Details about the total monthly income
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct TotalMonthlyIncomeInsights {
     ///The aggregated income for the 30 days prior to subscription date
-    pub baseline_amount: f64,
-    ///The aggregated income of the last 30 days
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub baseline_amount: Option<f64>,
+    ///The sum of the historical average monthly income of each income source currently detected.
     pub current_amount: f64,
 }
 impl std::fmt::Display for TotalMonthlyIncomeInsights {

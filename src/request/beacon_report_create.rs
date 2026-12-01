@@ -42,7 +42,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, BeaconReportCreateReque
     }
 }
 impl crate::PlaidClient {
-    /**Create a Beacon Report
+    /**(Deprecated) Create a Beacon Report
 
 Create a fraud report for a given Beacon User.
 

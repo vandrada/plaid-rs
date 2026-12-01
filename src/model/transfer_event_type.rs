@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-/**The type of event that this transfer represents. Event types with prefix `sweep` represents events for Plaid Ledger sweeps.
+/**The type of event that this transfer represents. Event types with prefix `sweep` represent events for Plaid Ledger sweeps.
 
 `pending`: A new transfer was created; it is in the pending state.
 
@@ -9,15 +9,25 @@ use serde::{Serialize, Deserialize};
 
 `posted`: The transfer has been successfully submitted to the payment network.
 
-`settled`: Credits are available to be withdrawn or debits have been deducted from the Plaid linked account.
+`settled`: The transfer has been successfully completed by the payment network.
 
 `funds_available`: Funds from the transfer have been released from hold and applied to the ledger's available balance. (Only applicable to ACH debits.)
 
+`guaranteed`: The transfer has been fully guaranteed by Plaid.
+
 `returned`: A posted transfer was returned.
+
+`adjustment`: An adjustment was made to the transfer due to rare activity, such as a dishonor. Refer to `event_amount` for the amount adjusted: a positive amount means funds are credited to the ledger, and a negative amount means funds are debited from the ledger. `failure_reason.description` describes the reason for the adjustment.
+
+`guarantee_reimbursed`: Plaid reimbursed the client for the loss on a returned guaranteed transfer. The `event_amount` is the reimbursed amount.
+
+`client_return_recovered`: The client reported recovering the loss on a returned transfer, and Plaid debited the recovered amount from the client's ledger. The `event_amount` is the recovered amount.
+
+`plaid_return_recovered`: Plaid recovered the loss on a returned transfer by successfully reinitiating it. The `event_amount` is the original transfer amount. Plaid credits the client's ledger with the total of the recoveries the client had reported. Client should stop their return recovery effort.
 
 `swept`: The transfer was swept to / from the sweep account.
 
-`swept_settled`: Credits are available to be withdrawn or debits have been deducted from the customer’s business checking account.
+`swept_settled`: Credits are available to be withdrawn or debits have been deducted from the customer's business checking account.
 
 `return_swept`: Due to the transfer being returned, funds were pulled from or pushed back to the sweep account.
 
@@ -30,6 +40,8 @@ use serde::{Serialize, Deserialize};
 `sweep.returned`: A posted ledger sweep was returned.
 
 `sweep.failed`: The ledger sweep failed, no funds were moved.
+
+`sweep.funds_available`: Funds from the ledger sweep have been released from hold and applied to the ledger's available balance. This is only applicable to debits.
 
 `refund.pending`: A new refund was created; it is in the pending state.
 
@@ -60,8 +72,18 @@ pub enum TransferEventType {
     Settled,
     #[serde(rename = "funds_available")]
     FundsAvailable,
+    #[serde(rename = "guaranteed")]
+    Guaranteed,
     #[serde(rename = "returned")]
     Returned,
+    #[serde(rename = "adjustment")]
+    Adjustment,
+    #[serde(rename = "guarantee_reimbursed")]
+    GuaranteeReimbursed,
+    #[serde(rename = "client_return_recovered")]
+    ClientReturnRecovered,
+    #[serde(rename = "plaid_return_recovered")]
+    PlaidReturnRecovered,
     #[serde(rename = "swept")]
     Swept,
     #[serde(rename = "swept_settled")]
@@ -78,6 +100,8 @@ pub enum TransferEventType {
     SweepReturned,
     #[serde(rename = "sweep.failed")]
     SweepFailed,
+    #[serde(rename = "sweep.funds_available")]
+    SweepFundsAvailable,
     #[serde(rename = "refund.pending")]
     RefundPending,
     #[serde(rename = "refund.cancelled")]

@@ -29,9 +29,9 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, BeaconReportGetRequest>
     }
 }
 impl crate::PlaidClient {
-    /**Get a Beacon Report
+    /**(Deprecated) Get a Beacon Report
 
-Returns a Beacon report for a given Beacon report id.
+Returns a Beacon Report for a given Beacon Report ID.
 
 See endpoint docs at <https://plaid.com/docs/api/products/beacon/#beaconreportget>.*/
     pub fn beacon_report_get(

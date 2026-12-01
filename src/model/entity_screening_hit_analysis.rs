@@ -73,7 +73,7 @@ pub struct EntityScreeningHitAnalysis {
 `no_input` indicates that Plaid was unable to perform a check because no information was provided for this field by the end user.*/
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub phone_numbers: Option<MatchSummaryCode>,
-    ///The version of the entity screening's `search_terms` that were compared when the entity screening hit was added. entity screening hits are immutable once they have been reviewed. If changes are detected due to updates to the entity screening's `search_terms`, the associated entity program, or the list's source data prior to review, the entity screening hit will be updated to reflect those changes.
+    ///The version of the entity screening's `search_terms` that were compared when the entity screening hit was added. Entity screening hits are immutable once they have been reviewed. If changes are detected due to updates to the entity screening's `search_terms`, the associated entity program, or the list's source data prior to review, the entity screening hit will be updated to reflect those changes.
     pub search_terms_version: i64,
     /**An enum indicating the match type between data provided by user and data checked against an external data source.
 

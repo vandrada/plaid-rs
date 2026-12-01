@@ -1,8 +1,11 @@
 use serde::{Serialize, Deserialize};
-use super::BaseReportItem;
+use super::{BaseReportItem, BaseReportUserAttributes};
 ///An object representing a Base Report
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct BaseReport {
+    ///Calculated attributes derived from transaction-level data, aggregated across accounts.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub attributes: Option<BaseReportUserAttributes>,
     ///Client-generated identifier, which can be used by lenders to track loan applications.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub client_report_id: Option<String>,
@@ -13,7 +16,7 @@ pub struct BaseReport {
     ///Data returned by Plaid about each of the Items included in the Base Report.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub items: Vec<BaseReportItem>,
-    ///A unique ID identifying an Base Report. Like all Plaid identifiers, this ID is case sensitive.
+    ///A unique ID identifying a Base Report. Like all Plaid identifiers, this ID is case sensitive.
     pub report_id: String,
 }
 impl std::fmt::Display for BaseReport {

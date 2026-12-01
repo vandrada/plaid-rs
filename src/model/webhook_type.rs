@@ -16,4 +16,6 @@ pub enum WebhookType {
     Transactions,
     #[serde(rename = "ASSETS")]
     Assets,
+    #[serde(rename = "IDENTITY")]
+    Identity,
 }

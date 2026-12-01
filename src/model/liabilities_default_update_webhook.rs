@@ -10,7 +10,7 @@ pub struct LiabilitiesDefaultUpdateWebhook {
     pub account_ids_with_new_liabilities: Vec<String>,
     /**An object with keys of `account_id`'s that are mapped to their respective liabilities fields that changed.
 
-Example: `{ "XMBvvyMGQ1UoLbKByoMqH3nXMj84ALSdE5B58": ["past_amount_due"] }`*/
+Example: `{ "XMBvvyMGQ1UoLbKByoMqH3nXMj84ALSdE5B58": ["past_due_amount"] }`*/
     pub account_ids_with_updated_liabilities: LiabilitiesAccountIdsWithUpdatedLiabilities,
     ///The Plaid environment the webhook was sent from
     pub environment: WebhookEnvironmentValues,
@@ -19,6 +19,9 @@ Example: `{ "XMBvvyMGQ1UoLbKByoMqH3nXMj84ALSdE5B58": ["past_amount_due"] }`*/
     pub error: Option<PlaidError>,
     ///The `item_id` of the Item associated with this webhook, warning, or error
     pub item_id: String,
+    ///The Plaid `user_id` of the User associated with this webhook, warning, or error.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_id: Option<String>,
     ///`DEFAULT_UPDATE`
     pub webhook_code: String,
     ///`LIABILITIES`

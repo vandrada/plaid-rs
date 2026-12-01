@@ -1,6 +1,6 @@
 use serde::{Serialize, Deserialize};
-/**Transaction rule's match type. For TRANSACTION_ID field, EXACT_MATCH is available.
-Matches are case sensitive.*/
+/**Transaction rule's match type. For `TRANSACTION_ID` field, `EXACT_MATCH` is available.
+`TRANSACTION_ID` matches are case sensitive; `MERCHANT_NAME` matches are case insensitive.*/
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub enum TransactionsRuleType {
     #[serde(rename = "EXACT_MATCH")]

@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-///UserThirdPartyTokenCreateResponse defines the response schema for `/user/third_party_token/remove`
+///UserThirdPartyTokenRemoveResponse defines the response schema for `/user/third_party_token/remove`
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct UserThirdPartyTokenRemoveResponse {
     ///`true` if the third-party user token was successfully removed.

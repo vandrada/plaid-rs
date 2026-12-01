@@ -1,6 +1,6 @@
 use serde::{Serialize, Deserialize};
 use super::CreditAmountWithCurrency;
-///Average dollar amount of credit or debit transactions out of the account. This field will only be included for depository accounts.
+///The average amount of inflow or outflow transactions on the account in one calendar month. This field will only be included for depository accounts.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct BaseReportAverageFlowInsights {
     /**The end date of this time period.

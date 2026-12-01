@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-///CraMonitoringInsightsUnsubscribeResponse defines the response schema for `cra/monitoring_insights/unsubscribe`
+///CraMonitoringInsightsUnsubscribeResponse defines the response schema for `/cra/monitoring_insights/unsubscribe`
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct CraMonitoringInsightsUnsubscribeResponse {
     ///A unique identifier for the request, which can be used for troubleshooting. This identifier, like all Plaid identifiers, is case sensitive.

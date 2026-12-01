@@ -5,10 +5,10 @@ use super::{TransactionsRuleField, TransactionsRuleType};
 pub struct TransactionsRuleDetails {
     ///Transaction field for which the rule is defined.
     pub field: TransactionsRuleField,
-    ///For TRANSACTION_ID field, provide transaction_id. For NAME field, provide a string pattern.
+    ///For `TRANSACTION_ID` field, provide `transaction_id`. For `MERCHANT_NAME` field, provide a string pattern.
     pub query: String,
-    /**Transaction rule's match type. For TRANSACTION_ID field, EXACT_MATCH is available.
-Matches are case sensitive.*/
+    /**Transaction rule's match type. For `TRANSACTION_ID` field, `EXACT_MATCH` is available.
+`TRANSACTION_ID` matches are case sensitive; `MERCHANT_NAME` matches are case insensitive.*/
     #[serde(rename = "type")]
     pub type_: TransactionsRuleType,
 }

@@ -3,7 +3,7 @@ use serde::{Serialize, Deserialize};
 
 `UNAUTHORISED`: Consent created, but requires user authorisation.
 
-`REJECTED`: Consent authorisation was rejected by the user and/or the bank.
+`REJECTED`: Consent authorisation was rejected by the bank.
 
 `AUTHORISED`: Consent is active and ready to be used.
 

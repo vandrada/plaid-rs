@@ -3,7 +3,7 @@ use super::LinkDeliveryMetadata;
 ///Webhook indicating that the status of the delivery of the Hosted Link session to a user
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct LinkUserDeliveryStatusWebhook {
-    ///Information related to the related to the delivery of the link session to users
+    ///Information related to the delivery of the link session to users
     pub link_delivery_metadata: LinkDeliveryMetadata,
     ///The ID of the Hosted Link session.
     pub link_delivery_session_id: String,

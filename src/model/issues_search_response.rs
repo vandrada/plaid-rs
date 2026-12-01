@@ -3,10 +3,10 @@ use super::Issue;
 ///IssuesSearchResponse defines the response schema for `/issues/search`.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct IssuesSearchResponse {
-    ///A list of issues affecting the Item, session, or request passed in, conforming to the Issues data model. An empty list indicates that no matching issues were found.
+    ///A list of issues affecting the Item, session, or request passed in, conforming to the Issues data model. Omitted if no matching issues were found.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub issues: Option<Vec<Issue>>,
-    ///A unique identifier for the API request.
+    ///A unique identifier for the request, which can be used for troubleshooting. This identifier, like all Plaid identifiers, is case sensitive.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub request_id: Option<String>,
 }

@@ -1,8 +1,10 @@
 use serde::{Serialize, Deserialize};
-///The object contains a risk score and a risk tier that evaluate the transaction return risk because an account is overdrawn or because an ineligible account is used. Common return codes in this category include: "R01", "R02", "R03", "R04", "R06", "R08",  "R09", "R13", "R16", "R17", "R20", "R23". These returns have a turnaround time of 2 banking days.
+///The object contains a risk score and a risk tier that evaluate the transaction return risk because an account is overdrawn or because an ineligible account is used. Common return codes in this category include: "R01", "R02", "R03", "R04", "R06", "R08", "R09", "R13", "R16", "R17", "R20", "R23". These returns have a turnaround time of 2 banking days.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct BankInitiatedReturnRisk {
-    /**In the `bank_initiated_return_risk` object, there are eight risk tiers corresponding to the scores:
+    /**DEPRECATED. Use Signal Rules instead to transform the `score` into a useful action.
+
+In the `bank_initiated_return_risk` object, there are eight risk tiers corresponding to the scores:
   1: Predicted bank-initiated return incidence rate between 0.0% - 0.5%
   2: Predicted bank-initiated return incidence rate between 0.5% - 1.5%
   3: Predicted bank-initiated return incidence rate between 1.5% - 3%

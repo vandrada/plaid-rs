@@ -46,7 +46,7 @@ for FluentRequest<'a, SandboxBankIncomeFireWebhookRequest> {
     }
 }
 impl crate::PlaidClient {
-    /**Manually fire a bank income webhook in sandbox
+    /**(Deprecated) Manually fire a Bank Income webhook in Sandbox
 
 Use the `/sandbox/bank_income/fire_webhook` endpoint to manually trigger a Bank Income webhook in the Sandbox environment.
 

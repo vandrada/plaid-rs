@@ -3,11 +3,19 @@ use serde::{Serialize, Deserialize};
 
 `ACCOUNT_REVIEW_CREDIT`: In connection with a consumer credit transaction for the review or collection of an account pursuant to FCRA Section 604(a)(3)(A).
 
-`WRITTEN_INSTRUCTION_OTHER`: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), such as when an individual agrees to act as a guarantor or assumes personal liability for a consumer, business, or commercial loan.*/
+`ACCOUNT_REVIEW_NON_CREDIT`: For a legitimate business need of the information to review a non-credit account provided primarily for personal, family, or household purposes to determine whether the consumer continues to meet the terms of the account pursuant to FCRA Section 604(a)(3)(F)(ii).
+
+`WRITTEN_INSTRUCTION_OTHER`: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), such as when an individual agrees to act as a guarantor or assumes personal liability for a consumer, business, or commercial loan.
+
+`SECONDARY_INVESTOR`: As a potential investor or servicer, or current insurer, in connection with a valuation of, or an assessment of the credit or prepayment risks associated with, an existing credit obligation pursuant to FCRA Section 604(a)(3)(E).*/
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub enum MonitoringConsumerReportPermissiblePurpose {
     #[serde(rename = "ACCOUNT_REVIEW_CREDIT")]
     AccountReviewCredit,
+    #[serde(rename = "ACCOUNT_REVIEW_NON_CREDIT")]
+    AccountReviewNonCredit,
     #[serde(rename = "WRITTEN_INSTRUCTION_OTHER")]
     WrittenInstructionOther,
+    #[serde(rename = "SECONDARY_INVESTOR")]
+    SecondaryInvestor,
 }

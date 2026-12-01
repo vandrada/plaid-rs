@@ -22,7 +22,7 @@ pub struct W2 {
     ///Information about the employer on the paystub
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub employer: Option<PaystubEmployer>,
-    ///An employee identification number or EIN.
+    ///An employer identification number or EIN.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub employer_id_number: Option<String>,
     ///Federal income tax withheld for the tax year.
@@ -43,13 +43,13 @@ pub struct W2 {
     ///Retirement plan.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub retirement_plan: Option<String>,
-    ///Social security tax withheld for the tax year.
+    ///Social Security tax withheld for the tax year.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub social_security_tax_withheld: Option<String>,
-    ///Tips from social security.
+    ///Tips from Social Security.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub social_security_tips: Option<String>,
-    ///Wages from social security.
+    ///Wages from Social Security.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub social_security_wages: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]

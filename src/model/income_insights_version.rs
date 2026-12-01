@@ -1,0 +1,7 @@
+use serde::{Serialize, Deserialize};
+///The version of Income Insights to generate. `II2` is the only value you can set. If your integration has a default Income Insights version configured (integrations that started on Income Insights V1 keep V1 by default), omit this field to keep receiving that version, and set `II2` only when you are ready to migrate. If no default version is configured for your integration, this field is required and must be `II2`. The version is fixed when Income Insights is generated: if Income Insights is generated from `/link/token/create` or `/cra/check_report/create`, `/cra/check_report/income_insights/get` returns it at the version used in that call.
+#[derive(Debug, Serialize, Deserialize, Clone)]
+pub enum IncomeInsightsVersion {
+    #[serde(rename = "II2")]
+    Ii2,
+}

@@ -1,13 +1,21 @@
 use serde::{Serialize, Deserialize};
-/**The core attributes object contains additional data that can be used to assess the ACH return risk. Examples of data include:
+/**The core attributes object contains additional data that can be used to assess the ACH return risk.
+
+If using a Balance-only ruleset, only `available_balance` and `current_balance` will be returned as core attributes. If using a Signal Transaction Scores ruleset, over 80 core attributes will be returned. Examples of attributes include:
+
+`available_balance` and `current_balance`: The balance in the ACH transaction funding account
 
 `days_since_first_plaid_connection`: The number of days since the first time the Item was connected to an application via Plaid
+
 `plaid_connections_count_7d`: The number of times the Item has been connected to applications via Plaid over the past 7 days
+
 `plaid_connections_count_30d`: The number of times the Item has been connected to applications via Plaid over the past 30 days
+
 `total_plaid_connections_count`: The number of times the Item has been connected to applications via Plaid
+
 `is_savings_or_money_market_account`: Indicates whether the ACH transaction funding account is a savings/money market account
 
-For the full list and detailed documentation of core attributes available, or to request that core attributes not be returned, contact Sales or your Plaid account manager*/
+For the full list and detailed documentation of core attributes available, or to request that core attributes not be returned, contact sales or your Plaid account manager.*/
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct SignalEvaluateCoreAttributes {
     ///The number of times the account's addresses on file have changed over the past 28 days
@@ -24,6 +32,9 @@ pub struct SignalEvaluateCoreAttributes {
     ///Timestamp in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format (YYYY-MM-DDTHH:mm:ssZ) indicating the last time that the balance for the given account has been updated.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub balance_last_updated: Option<chrono::DateTime<chrono::Utc>>,
+    ///Taking `available_or_current_balance` and dividing it by the transaction amount. Useful to say "10% buffer", for example. This is a convenience function to build Signal Rules upon.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub balance_to_transaction_amount_ratio: Option<f64>,
     ///The total number of credit (inflow) transactions over the past 10 days from the account that will be debited
     #[serde(rename = "credit_transactions_count_10d")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -137,10 +148,10 @@ pub struct SignalEvaluateCoreAttributes {
     #[serde(rename = "failed_plaid_non_oauth_authentication_attempts_count_7d")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub failed_plaid_non_oauth_authentication_attempts_count7_d: Option<i64>,
-    ///Indicates if the receiver bank account is closed
+    ///Indicates if the account that will be debited is closed
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub is_account_closed: Option<bool>,
-    ///Indicates if the receiver bank account is either frozen or restricted
+    ///Indicates if the account that will be debited is either frozen or restricted
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub is_account_frozen_or_restricted: Option<bool>,
     ///Indicates if the ACH transaction funding account is a savings/money market account
@@ -174,7 +185,7 @@ pub struct SignalEvaluateCoreAttributes {
     #[serde(rename = "p10_eod_balance_60d")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub p10_eod_balance60_d: Option<f64>,
-    ///The 10th percentile of the end-of-day available balance between day 61 and day 90 over the past 60 days of the account that will be debited
+    ///The 10th percentile of the end-of-day available balance between day 61 and day 90 over the past 90 days of the account that will be debited
     #[serde(rename = "p10_eod_balance_61d_to_90d")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub p10_eod_balance61_d_to90_d: Option<f64>,
@@ -202,7 +213,7 @@ pub struct SignalEvaluateCoreAttributes {
     #[serde(rename = "p50_eod_balance_60d")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub p50_eod_balance60_d: Option<f64>,
-    ///The 50th percentile of the end-of-day available balance between day 61 and day 90 over the past 60 days of the account that will be debited
+    ///The 50th percentile of the end-of-day available balance between day 61 and day 90 over the past 90 days of the account that will be debited
     #[serde(rename = "p50_eod_balance_61d_to_90d")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub p50_eod_balance61_d_to90_d: Option<f64>,
@@ -222,7 +233,7 @@ pub struct SignalEvaluateCoreAttributes {
     #[serde(rename = "p90_eod_balance_60d")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub p90_eod_balance60_d: Option<f64>,
-    ///The 90th percentile of the end-of-day available balance between day 61 and day 90 over the past 60 days of the account that will be debited
+    ///The 90th percentile of the end-of-day available balance between day 61 and day 90 over the past 90 days of the account that will be debited
     #[serde(rename = "p90_eod_balance_61d_to_90d")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub p90_eod_balance61_d_to90_d: Option<f64>,

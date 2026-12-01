@@ -57,9 +57,9 @@ for FluentRequest<'a, TransferLedgerDistributeRequest> {
     }
 }
 impl crate::PlaidClient {
-    /**Move available balance between the ledgers of the platform and one of its originators
+    /**Move available balance between ledgers
 
-Use the `/transfer/ledger/distribute` endpoint to move available balance between the ledgers of the platform and one of its originators.
+Use the `/transfer/ledger/distribute` endpoint to move available balance between ledgers, if you have multiple. If you're a platform, you can move funds between one of your ledgers and one of your customer's ledgers.
 
 See endpoint docs at <https://plaid.com/docs/api/products/transfer/ledger/#transferledgerdistribute>.*/
     pub fn transfer_ledger_distribute(

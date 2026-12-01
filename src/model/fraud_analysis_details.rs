@@ -1,0 +1,55 @@
+use serde::{Serialize, Deserialize};
+use super::{FraudCheckOutcome, FraudCheckOutcomeWithNoData};
+///Details about the fraud analysis performed on the document.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct FraudAnalysisDetails {
+    /**The outcome of the document detail check for correct styling and layout.
+
+`success` - The document passed all authenticity checks.
+
+`failed` - The document did not pass one or more authenticity checks.*/
+    pub detail_check: FraudCheckOutcome,
+    /**The outcome of the image composition check.
+
+`success` - The image is a valid physical document capture.
+
+`failed` - The image appears to be a photograph of a screen or a digital forgery.*/
+    pub image_composition_check: FraudCheckOutcome,
+    /**The outcome of the integrity check for document security elements.
+
+`success` - Data is consistent across all checked security elements.
+
+`failed` - Inconsistencies were detected across one or more security elements.*/
+    pub integrity_check: FraudCheckOutcome,
+    /**The outcome of the issue date validity check.
+
+`success` - The issue date is valid.
+
+`failed` - The issue date is invalid or could not be verified.
+
+`no_data` - The check could not be performed due to insufficient data.*/
+    pub issue_date_check: FraudCheckOutcomeWithNoData,
+    /**The outcome of the portrait details check including photo embedding and face landmark checks.
+
+`success` - The portrait passed all validity checks.
+
+`failed` - The portrait did not pass one or more validity checks.*/
+    pub portrait_details_check: FraudCheckOutcome,
+    /**The outcome of the portrait presence check.
+
+`success` - A portrait was detected.
+
+`failed` - No portrait was detected.*/
+    pub portrait_presence_check: FraudCheckOutcome,
+    /**Whether the submitted document type is supported for fraud analysis.
+
+`success` - The document type is supported.
+
+`failed` - The document type is not supported.*/
+    pub type_supported: FraudCheckOutcome,
+}
+impl std::fmt::Display for FraudAnalysisDetails {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> Result<(), std::fmt::Error> {
+        write!(f, "{}", serde_json::to_string(self).unwrap())
+    }
+}

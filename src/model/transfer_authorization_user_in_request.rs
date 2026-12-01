@@ -1,6 +1,6 @@
 use serde::{Serialize, Deserialize};
 use super::TransferUserAddressInRequest;
-///The legal name and other information for the account holder. The `user.legal_name` field is required. Other fields are not currently used and are present to support planned future functionality.
+///The legal name and other information for the account holder.  If the account has multiple account holders, provide the information for the account holder on whose behalf the authorization is being requested. The `user.legal_name` field is required. Other fields are optional (for `rfp` transfers, `address` is required, including `street`, `city`, `region`, `postal_code`, and `country`), but if provided, they must be validly formatted and may be used in Plaid's risk evaluation.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct TransferAuthorizationUserInRequest {
     ///The address associated with the account holder.

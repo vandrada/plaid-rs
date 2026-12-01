@@ -1,6 +1,6 @@
 use serde::{Serialize, Deserialize};
 use super::WebhookEnvironmentValues;
-///Fired when identity verification has been retried, which can be triggered via the dashboard or the API.
+///Fired when an identity verification has been retried, which can be triggered via the dashboard or the API.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct IdentityVerificationRetriedWebhook {
     ///The Plaid environment the webhook was sent from

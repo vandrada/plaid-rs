@@ -11,6 +11,7 @@ async fn main() {
         .identity_verification_create(gave_consent, is_shareable, template_id)
         .client_user_id("your client user id")
         .is_idempotent(true)
+        .language(IdentityVerificationLanguage(serde_json::json!({})))
         .user(IdentityVerificationCreateRequestUser {
             address: Some(UserAddress {
                 city: Some("your city".to_owned()),
@@ -27,12 +28,14 @@ async fn main() {
                 type_: IdNumberType::ArDni,
                 value: "your value".to_owned(),
             }),
+            ip_address: Some("your ip address".to_owned()),
             name: Some(IdentityVerificationRequestUserName {
                 family_name: "your family name".to_owned(),
                 given_name: "your given name".to_owned(),
             }),
             phone_number: Some("your phone number".to_owned()),
         })
+        .user_id("your user id")
         .await
         .unwrap();
     println!("{:#?}", response);

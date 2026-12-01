@@ -63,7 +63,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, TransferRepaymentListRe
 impl crate::PlaidClient {
     /**Lists historical repayments
 
-The `/transfer/repayment/list` endpoint fetches repayments matching the given filters. Repayments are returned in reverse-chronological order (most recent first) starting at the given `start_time`.
+The `/transfer/repayment/list` endpoint fetches repayments matching the given filters. Repayments are returned in reverse-chronological order (most recent first) starting at the given `start_date`.
 
 See endpoint docs at <https://plaid.com/docs/api/products/transfer/#transferrepaymentlist>.*/
     pub fn transfer_repayment_list(

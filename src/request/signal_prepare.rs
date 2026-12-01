@@ -24,11 +24,13 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, SignalPrepareRequest> {
     }
 }
 impl crate::PlaidClient {
-    /**Opt-in an Item to Signal
+    /**Opt-in an Item to Signal Transaction Scores
 
-When an Item is not initialized with Signal, call `/signal/prepare` to opt-in that Item to the Signal data collection process, developing a Signal score. This should be done on Items where Signal was added in the `additional_consented_products` array but not in the `products`, `optional_products`, or `required_if_supported_products` array. If `/signal/prepare` is skipped on an Item that is not initialized with Signal, the initial call to `/signal/evaluate` on that Item will be less accurate, because Signal will have access to less data for computing the Signal score.
+When an Item is not initialized with `signal`, call `/signal/prepare` to opt-in that Item to the data collection process used to develop a Signal Transaction Score. This should be done on Items where `signal` was added in the `additional_consented_products` array but not in the `products`, `optional_products`, or `required_if_supported_products` array. If `/signal/prepare` is skipped on an Item that is not initialized with `signal`, the initial call to `/signal/evaluate` on that Item will be less accurate, because Plaid will have access to less data for computing the Signal Transaction Score.
 
-If run on an Item that is already initialized with Signal, this endpoint will return a 200 response and will not modify the Item.
+If your integration is purely Balance-only, this endpoint will have no effect, as Balance-only rulesets do not calculate a Signal Transaction Score.
+
+If run on an Item that is already initialized with `signal`, this endpoint will return a 200 response and will not modify the Item.
 
 See endpoint docs at <https://plaid.com/docs/api/products/signal#signalprepare>.*/
     pub fn signal_prepare(

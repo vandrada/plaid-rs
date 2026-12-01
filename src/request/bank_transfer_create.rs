@@ -102,7 +102,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, BankTransferCreateReque
     }
 }
 impl crate::PlaidClient {
-    /**Create a bank transfer
+    /**(Deprecated) Create a bank transfer
 
 Use the `/bank_transfer/create` endpoint to initiate a new bank transfer.
 

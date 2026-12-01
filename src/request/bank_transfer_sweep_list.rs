@@ -61,7 +61,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, BankTransferSweepListRe
     }
 }
 impl crate::PlaidClient {
-    /**List sweeps
+    /**(Deprecated) List sweeps
 
 The `/bank_transfer/sweep/list` endpoint fetches information about the sweeps matching the given filters.
 

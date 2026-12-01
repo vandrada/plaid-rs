@@ -7,10 +7,15 @@ pub struct CreditEmploymentVerification {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub account_id: Option<String>,
     /**The type of employment for the individual.
+
 `"FULL_TIME"`: A full-time employee.
+
 `"PART_TIME"`: A part-time employee.
+
 `"CONTRACTOR"`: An employee typically hired externally through a contracting group.
+
 `"TEMPORARY"`: A temporary employee.
+
 `"OTHER"`: The employee type is not one of the above defined types.*/
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub employee_type: Option<String>,

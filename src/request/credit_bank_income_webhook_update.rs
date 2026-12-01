@@ -7,9 +7,16 @@ On request success, this will return a [`CreditBankIncomeWebhookUpdateResponse`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CreditBankIncomeWebhookUpdateRequest {
     pub enable_webhooks: bool,
+    pub user_id: Option<String>,
     pub user_token: String,
 }
-impl FluentRequest<'_, CreditBankIncomeWebhookUpdateRequest> {}
+impl FluentRequest<'_, CreditBankIncomeWebhookUpdateRequest> {
+    ///Set the value of the user_id field.
+    pub fn user_id(mut self, user_id: &str) -> Self {
+        self.params.user_id = Some(user_id.to_owned());
+        self
+    }
+}
 impl<'a> ::std::future::IntoFuture
 for FluentRequest<'a, CreditBankIncomeWebhookUpdateRequest> {
     type Output = httpclient::InMemoryResult<
@@ -26,6 +33,9 @@ for FluentRequest<'a, CreditBankIncomeWebhookUpdateRequest> {
                         { "enable_webhooks" : self.params.enable_webhooks }
                     ),
                 );
+            if let Some(ref unwrapped) = self.params.user_id {
+                r = r.json(serde_json::json!({ "user_id" : unwrapped }));
+            }
             r = r.json(serde_json::json!({ "user_token" : self.params.user_token }));
             r = self.client.authenticate(r);
             let res = r.await?;
@@ -36,9 +46,7 @@ for FluentRequest<'a, CreditBankIncomeWebhookUpdateRequest> {
 impl crate::PlaidClient {
     /**Subscribe and unsubscribe to proactive notifications for a user's income profile
 
-`/credit/bank_income/webhook/update` allows you to subscribe or unsubscribe a user for income webhook notifications. By default, all users start out unsubscribed.
-
-If a user is subscribed, on significant changes to the user's income profile, you will receive a `BANK_INCOME_REFRESH_UPDATE` webhook, prompting you to refresh bank income data for the user.
+`/credit/bank_income/webhook/update` is deprecated and no longer available; requests return an `INVALID_REQUEST` error with code `NOT_FOUND`.
 
 See endpoint docs at <https://plaid.com/docs/api/products/income/#creditbank_incomewebhookupdate>.*/
     pub fn credit_bank_income_webhook_update(
@@ -50,6 +58,7 @@ See endpoint docs at <https://plaid.com/docs/api/products/income/#creditbank_inc
             client: self,
             params: CreditBankIncomeWebhookUpdateRequest {
                 enable_webhooks,
+                user_id: None,
                 user_token: user_token.to_owned(),
             },
         }

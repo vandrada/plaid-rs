@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-///CreditAuditCopyTokenCreateResponse defines the response schema for `/credit/audit_copy_token/get`
+///CreditAuditCopyTokenCreateResponse defines the response schema for `/credit/audit_copy_token/create`
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct CreditAuditCopyTokenCreateResponse {
     ///A token that can be shared with a third party auditor, which allows them to fetch the Asset Reports attached to the token. This token should be stored securely.

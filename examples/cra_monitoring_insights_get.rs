@@ -5,9 +5,10 @@ use plaid::PlaidClient;
 async fn main() {
     let client = PlaidClient::from_env();
     let consumer_report_permissible_purpose = MonitoringConsumerReportPermissiblePurpose::AccountReviewCredit;
-    let user_token = "your user token";
     let response = client
-        .cra_monitoring_insights_get(consumer_report_permissible_purpose, user_token)
+        .cra_monitoring_insights_get(consumer_report_permissible_purpose)
+        .user_id("your user id")
+        .user_token("your user token")
         .await
         .unwrap();
     println!("{:#?}", response);

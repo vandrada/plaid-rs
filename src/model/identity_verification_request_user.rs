@@ -31,7 +31,7 @@ For more context on this field, see [Input Validation by Country](https://plaid.
     ///A valid email address. Must not have leading or trailing spaces and address must be RFC compliant. For more information, see [RFC 3696](https://datatracker.ietf.org/doc/html/rfc3696).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub email_address: Option<String>,
-    ///ID number submitted by the user, currently used only for the Identity Verification product. If the user has not submitted this data yet, this field will be `null`. Otherwise, both fields are guaranteed to be filled.
+    ///ID number submitted by the user. If the user has not submitted this data yet, this field will be `null`. Otherwise, both fields are guaranteed to be filled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub id_number: Option<UserIdNumber>,
     ///You can use this field to pre-populate the user's legal name; if it is provided here, they will not be prompted to enter their name in the identity verification attempt.

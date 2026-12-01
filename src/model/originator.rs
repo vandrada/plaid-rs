@@ -3,7 +3,7 @@ use super::TransferDiligenceStatus;
 ///Originator and their status.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Originator {
-    ///Originator’s diligence status.
+    ///Originator's diligence status.
     pub transfer_diligence_status: TransferDiligenceStatus,
 }
 impl std::fmt::Display for Originator {

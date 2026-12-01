@@ -7,10 +7,10 @@ pub struct W2StateAndLocalWagesOverride {
     pub employer_state_id_number: Option<String>,
     ///Income tax from the locality.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub local_income_tax: Option<String>,
+    pub local_income_tax: Option<f64>,
     ///Wages and tips from the locality.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub local_wages_tips: Option<String>,
+    pub local_wages_tips: Option<f64>,
     ///Name of the locality.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub locality_name: Option<String>,
@@ -19,10 +19,10 @@ pub struct W2StateAndLocalWagesOverride {
     pub state: Option<String>,
     ///Income tax from the specified state.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub state_income_tax: Option<String>,
+    pub state_income_tax: Option<f64>,
     ///Wages and tips from the specified state.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub state_wages_tips: Option<String>,
+    pub state_wages_tips: Option<f64>,
 }
 impl std::fmt::Display for W2StateAndLocalWagesOverride {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> Result<(), std::fmt::Error> {

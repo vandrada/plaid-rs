@@ -52,11 +52,9 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, IssuesSearchRequest> {
 impl crate::PlaidClient {
     /**Search for an Issue
 
-Search for an issue associated with one of the following identifiers:  `item_id`, `link_session_id` or Link session `request_id`.
-This endpoint returns a list of `Issue` objects, with an empty list indicating that no issues are associated with the
-provided identifier. At least one of the identifiers must be provided to perform the search.
+Search for an issue associated with one of the following identifiers:  `item_id`, `link_session_id` or Link session `request_id`. This endpoint returns a list containing at most one issue. If no issues are associated with the provided identifier, `issues` is omitted. At least one of the identifiers must be provided to perform the search.
 
-See endpoint docs at <https://plaid.com/docs/api/products/issues#issuessearch>.*/
+See endpoint docs at <https://plaid.com/docs/none/>.*/
     pub fn issues_search(&self) -> FluentRequest<'_, IssuesSearchRequest> {
         FluentRequest {
             client: self,

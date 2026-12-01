@@ -10,6 +10,12 @@ pub struct CreditDocumentMetadata {
 
 `US_TAX_W2`: A W-2 wage and tax statement provided by a US employer reflecting wages earned by the employee.
 
+`US_TAX_1099_MISC`: A 1099-MISC tax form reporting miscellaneous income.
+
+`US_TAX_1099_K`: A 1099-K tax form reporting payment card and third-party network transactions.
+
+`US_STUDENT_I20`: A Certificate of Eligibility for Nonimmigrant Student Status (Form I-20) issued by a US school.
+
 `US_MILITARY_ERAS`: An electronic Retirement Account Statement (eRAS) issued by the US military.
 
 `US_MILITARY_LES`: A Leave and Earnings Statement (LES) issued by the US military.
@@ -25,9 +31,11 @@ pub struct CreditDocumentMetadata {
 `UNKNOWN`: Document type could not be determined.*/
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub document_type: Option<String>,
-    /**Signed URL to retrieve the underlying file. For Payroll Income, the file type will always be PDF, and the file may not be available, in which case the field will be `null`. If you would like Plaid to generate a PDF if the original is not available, contact your Account Manager. [Example generated pay stub](https://www.plaid.com/documents/plaid-generated-mock-paystub.pdf).
+    /**Signed URL to retrieve the document(s). The payload will be a .zip file containing the document(s).
 
-For Document Income, this field will not be `null`, and the file type will be the original file type uploaded by the user. For more details on available file types, see the [Document Income](https://www.plaid.com/docs/income/payroll-income) documentation.
+For Payroll Income, the file type of the documents will always be PDF, and the documents may not be available, in which case the field will be `null`. If you would like Plaid to generate a PDF if the original is not available, contact your account manager. [Example generated pay stub](https://plaid.com/documents/plaid-generated-mock-paystub.pdf).
+
+For Document Income, this field will not be `null`, and the file type of the underlying document(s) will be the original file type uploaded by the user. For more details on available file types, see the [Document Income](https://plaid.com/docs/income/document-income) documentation.
 
 This download URL can only be used once and expires after two minutes. To generate a new download URL, call `/credit/payroll_income/get` again.*/
     #[serde(default, skip_serializing_if = "Option::is_none")]

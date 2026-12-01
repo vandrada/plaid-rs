@@ -9,7 +9,7 @@ pub struct CraLoanPaymentHistory {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub balance_remaining: Option<f64>,
     /**The number of days the loan was delinquent at the end of the pay period.
-If specified, should be greater of equal to 0.*/
+If specified, should be greater than or equal to 0.*/
     pub days_past_due: i64,
     ///The payment due date or end date of the payment period. The date should be in ISO 8601 format (YYYY-MM-DD).
     pub due_date: chrono::NaiveDate,

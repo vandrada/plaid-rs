@@ -38,4 +38,8 @@ pub enum CountryCode {
     Pt,
     #[serde(rename = "BE")]
     Be,
+    #[serde(rename = "AT")]
+    At,
+    #[serde(rename = "FI")]
+    Fi,
 }

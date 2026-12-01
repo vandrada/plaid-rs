@@ -14,6 +14,7 @@ pub struct CreditPayrollIncomePrecheckRequest {
     pub employer: Option<IncomeVerificationPrecheckEmployer>,
     pub payroll_institution: Option<IncomeVerificationPrecheckPayrollInstitution>,
     pub us_military_info: Option<IncomeVerificationPrecheckMilitaryInfo>,
+    pub user_id: Option<String>,
     pub user_token: Option<String>,
 }
 impl FluentRequest<'_, CreditPayrollIncomePrecheckRequest> {
@@ -22,9 +23,7 @@ impl FluentRequest<'_, CreditPayrollIncomePrecheckRequest> {
         mut self,
         access_tokens: impl IntoIterator<Item = impl AsRef<str>>,
     ) -> Self {
-        self
-            .params
-            .access_tokens = Some(
+        self.params.access_tokens = Some(
             access_tokens.into_iter().map(|s| s.as_ref().to_owned()).collect(),
         );
         self
@@ -48,6 +47,11 @@ impl FluentRequest<'_, CreditPayrollIncomePrecheckRequest> {
         us_military_info: IncomeVerificationPrecheckMilitaryInfo,
     ) -> Self {
         self.params.us_military_info = Some(us_military_info);
+        self
+    }
+    ///Set the value of the user_id field.
+    pub fn user_id(mut self, user_id: &str) -> Self {
+        self.params.user_id = Some(user_id.to_owned());
         self
     }
     ///Set the value of the user_token field.
@@ -78,6 +82,9 @@ for FluentRequest<'a, CreditPayrollIncomePrecheckRequest> {
             if let Some(ref unwrapped) = self.params.us_military_info {
                 r = r.json(serde_json::json!({ "us_military_info" : unwrapped }));
             }
+            if let Some(ref unwrapped) = self.params.user_id {
+                r = r.json(serde_json::json!({ "user_id" : unwrapped }));
+            }
             if let Some(ref unwrapped) = self.params.user_token {
                 r = r.json(serde_json::json!({ "user_token" : unwrapped }));
             }
@@ -94,7 +101,7 @@ impl crate::PlaidClient {
 
 While all request fields are optional, providing `employer` data will increase the chance of receiving a useful result.
 
-When testing in Sandbox, you can control the results by providing special test values in the `employer` and `access_tokens` fields. `employer_good` and `employer_bad` will result in `HIGH` and `LOW` confidence values, respectively. `employer_multi` will result in a `HIGH` confidence with multiple payroll options. Likewise, `access_good` and `access_bad` will result in `HIGH` and `LOW` confidence values, respectively. Any other value for `employer` and `access_tokens` in Sandbox will result in `UNKNOWN` confidence.
+When testing in Sandbox, you can control the results by providing special test values in the `access_tokens` field. `access_good` and `access_bad` will result in `HIGH` and `LOW` confidence values, respectively. Any other valid Sandbox access token will result in `UNKNOWN` confidence; other strings return an `INVALID_ACCESS_TOKEN` error.
 
 See endpoint docs at <https://plaid.com/docs/api/products/income/#creditpayroll_incomeprecheck>.*/
     pub fn credit_payroll_income_precheck(
@@ -107,6 +114,7 @@ See endpoint docs at <https://plaid.com/docs/api/products/income/#creditpayroll_
                 employer: None,
                 payroll_institution: None,
                 us_military_info: None,
+                user_id: None,
                 user_token: None,
             },
         }

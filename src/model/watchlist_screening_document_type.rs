@@ -11,7 +11,7 @@ use serde::{Serialize, Deserialize};
 
 `other` - Any document not covered by other categories
 
-`passport` - An official passport issue by a government
+`passport` - An official passport issued by a government
 
 `personal_identification` - Any generic personal identification that is not covered by other categories
 

@@ -36,6 +36,8 @@ impl crate::PlaidClient {
 
 Use the `/transfer/metrics/get` endpoint to view your transfer product usage metrics.
 
+In the Sandbox environment, this endpoint returns static placeholder values rather than metrics computed from your Sandbox transfer activity.
+
 See endpoint docs at <https://plaid.com/docs/api/products/transfer/metrics/#transfermetricsget>.*/
     pub fn transfer_metrics_get(&self) -> FluentRequest<'_, TransferMetricsGetRequest> {
         FluentRequest {

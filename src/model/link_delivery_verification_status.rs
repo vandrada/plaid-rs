@@ -14,6 +14,8 @@ pub enum LinkDeliveryVerificationStatus {
     VerificationExpired,
     #[serde(rename = "verification_failed")]
     VerificationFailed,
+    #[serde(rename = "unsent")]
+    Unsent,
     #[serde(rename = "database_matched")]
     DatabaseMatched,
     #[serde(rename = "database_insights_pending")]

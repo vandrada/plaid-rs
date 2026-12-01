@@ -1,11 +1,11 @@
 use serde::{Serialize, Deserialize};
-use super::{AccountBase, InvestmentTransaction, Item, Security};
+use super::{InvestmentAccount, InvestmentTransaction, Item, Security};
 ///InvestmentsTransactionsGetResponse defines the response schema for `/investments/transactions/get`
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct InvestmentsTransactionsGetResponse {
     ///The accounts for which transaction history is being fetched.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub accounts: Vec<AccountBase>,
+    pub accounts: Vec<InvestmentAccount>,
     ///The transactions being fetched
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub investment_transactions: Vec<InvestmentTransaction>,
@@ -19,7 +19,7 @@ pub struct InvestmentsTransactionsGetResponse {
     ///All securities for which there is a corresponding transaction being fetched.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub securities: Vec<Security>,
-    ///The total number of transactions available within the date range specified. If `total_investment_transactions` is larger than the size of the `transactions` array, more transactions are available and can be fetched via manipulating the `offset` parameter.
+    ///The total number of transactions available within the date range specified. If `total_investment_transactions` is larger than the size of the `investment_transactions` array, more transactions are available and can be fetched via manipulating the `offset` parameter.
     pub total_investment_transactions: i64,
 }
 impl std::fmt::Display for InvestmentsTransactionsGetResponse {

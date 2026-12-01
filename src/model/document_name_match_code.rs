@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-///A match summary describing the cross comparison between the subject's name, extracted from the document image, and the name they separately provided to identity verification attempt.
+///A match summary describing the cross comparison between the subject's name, extracted from the document image, and the name they separately provided to the identity verification attempt.
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub enum DocumentNameMatchCode {
     #[serde(rename = "match")]

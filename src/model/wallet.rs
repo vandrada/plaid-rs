@@ -16,7 +16,9 @@ pub struct Wallet {
 
 `ACTIVE`: The wallet is active and ready to send money to and receive money from.
 
-`CLOSED`: The wallet is closed. Any transactions made to or from this wallet will error.*/
+`CLOSED`: The wallet is closed. Transactions to or from this wallet will fail.
+
+`BLOCKED`: The wallet is blocked by the payment provider. Transactions to or from this wallet will fail.*/
     pub status: WalletStatus,
     ///A unique ID identifying the e-wallet
     pub wallet_id: String,

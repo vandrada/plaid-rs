@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-///A map of network attributes, where the key is a string, and the value is a float, int, or boolean.
+///A map of network attributes, where the key is a string, and the value is a float, int, or boolean. For a full list of attributes, contact your account manager.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct NetworkInsightsSchema {}
 impl std::fmt::Display for NetworkInsightsSchema {

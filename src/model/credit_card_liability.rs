@@ -9,6 +9,9 @@ pub struct CreditCardLiability {
     ///The various interest rates that apply to the account. APR information is not provided by all card issuers; if APR data is not available, this array will be empty.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub aprs: Vec<Apr>,
+    ///The credit limit for cash advances on the account.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cash_advance_limit: Option<f64>,
     ///true if a payment is currently overdue. Availability for this field is limited.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub is_overdue: Option<bool>,

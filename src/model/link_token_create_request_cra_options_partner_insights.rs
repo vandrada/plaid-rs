@@ -1,11 +1,11 @@
 use serde::{Serialize, Deserialize};
-use super::{PrismProduct, PrismVersions};
+use super::{CraPartnerInsightsFicoInput, PrismVersions};
 ///Specifies options for initializing Link for use with the Credit Partner Insights product.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct LinkTokenCreateRequestCraOptionsPartnerInsights {
-    ///The specific Prism products to return. If none are passed in, then all products will be returned.
+    ///Configuration for the FICO products used in the Partner Insights product.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub prism_products: Option<Vec<PrismProduct>>,
+    pub fico: Option<CraPartnerInsightsFicoInput>,
     ///The versions of Prism products to evaluate
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub prism_versions: Option<PrismVersions>,

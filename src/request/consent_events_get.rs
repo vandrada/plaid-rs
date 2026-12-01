@@ -26,6 +26,8 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, ConsentEventsGetRequest
 impl crate::PlaidClient {
     /**List a historical log of item consent events
 
+List a historical log of Item consent events. Consent logs are only available for events occurring on or after November 7, 2024. Extremely recent events (occurring within the past 12 hours) may not be available via this endpoint. Up to three years of consent logs will be available via the endpoint.
+
 See endpoint docs at <https://plaid.com/docs/api/consent/#consenteventsget>.*/
     pub fn consent_events_get(
         &self,

@@ -1,11 +1,11 @@
 use serde::{Serialize, Deserialize};
 use super::WebhookEnvironmentValues;
-///Fired when a recurring transfer is cancelled by Plaid.
+///Fired when a recurring transfer is cancelled, either by Plaid or via `/transfer/recurring/cancel`.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RecurringCancelledWebhook {
     ///The Plaid environment the webhook was sent from
     pub environment: WebhookEnvironmentValues,
-    ///Plaid’s unique identifier for a recurring transfer.
+    ///Plaid's unique identifier for a recurring transfer.
     pub recurring_transfer_id: String,
     ///`RECURRING_CANCELLED`
     pub webhook_code: String,

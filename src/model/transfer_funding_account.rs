@@ -2,7 +2,7 @@ use serde::{Serialize, Deserialize};
 ///The originator's funding account, linked with Plaid Link or `/transfer/migrate_account`.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct TransferFundingAccount {
-    ///The access token associated with the Item data is being requested for.
+    ///The access token associated with the Item for which data is being requested.
     pub access_token: String,
     ///The Plaid `account_id` for the newly created Item.
     pub account_id: String,

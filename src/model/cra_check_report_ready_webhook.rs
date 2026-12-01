@@ -1,13 +1,19 @@
 use serde::{Serialize, Deserialize};
-use super::WebhookEnvironmentValues;
-///Fired when the Check Report are ready to be retrieved. Once this webhook has fired, the report will be available to retrieve for 24 hours.
+use super::{Products, WebhookEnvironmentValues};
+///Fired when the Check Report is ready to be retrieved. The report expires 24 hours after it was created.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CraCheckReportReadyWebhook {
     ///The Plaid environment the webhook was sent from
     pub environment: WebhookEnvironmentValues,
-    ///A list of `item_ids` that is included in the Check Report.
+    ///Specifies a list of products that have failed to generate for the report. Additional detail on what caused the failure can be found by calling the product /get endpoint.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub failed_products: Option<Vec<Products>>,
+    ///A list of `item_ids` included in the Check Report. Access to this field is in closed beta.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub item_ids: Option<Vec<String>>,
+    ///Specifies a list of products that have successfully been generated for the report.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub successful_products: Option<Vec<Products>>,
     ///The `user_id` corresponding to the user the webhook has fired for.
     pub user_id: String,
     ///`CHECK_REPORT_READY`

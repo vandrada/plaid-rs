@@ -1,11 +1,17 @@
 use serde::{Serialize, Deserialize};
-use super::{PrismCashScore, PrismFirstDetect, PrismInsights};
+use super::{PrismCashScore, PrismDetect, PrismExtend, PrismFirstDetect, PrismInsights};
 ///The Prism Data insights for the user.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct CraPartnerInsightsPrism {
     ///The data from the CashScore® product returned by Prism Data.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub cash_score: Option<PrismCashScore>,
+    ///The data from the CashScore® Detect product returned by Prism Data.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub detect: Option<PrismDetect>,
+    ///The data from the CashScore® Extend product returned by Prism Data.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub extend: Option<PrismExtend>,
     ///The data from the FirstDetect product returned by Prism Data.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub first_detect: Option<PrismFirstDetect>,

@@ -39,7 +39,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, BeaconUserHistoryListRe
     }
 }
 impl crate::PlaidClient {
-    /**List a Beacon User's history
+    /**(Deprecated) List a Beacon User's history
 
 List all changes to the Beacon User in reverse-chronological order.
 

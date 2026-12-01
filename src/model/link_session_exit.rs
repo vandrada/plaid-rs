@@ -1,6 +1,6 @@
 use serde::{Serialize, Deserialize};
 use super::{LinkSessionExitMetadata, PlaidError};
-///An object representing an [onExit](https://plaid.com/docs/link/web/#onexit) callback from Link.
+///An object representing an [onExit](https://plaid.com/docs/link/web/#onexit) callback from Link. If you are not receiving this field and are instead receiving the deprecated `on_exit` field, contact your account manager to update your integration.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct LinkSessionExit {
     ///Errors are identified by `error_code` and categorized by `error_type`. Use these in preference to HTTP status codes to identify and handle specific errors. HTTP status codes are set and provide the broadest categorization of errors: 4xx codes are for developer- or user-related errors, and 5xx codes are for Plaid-related errors, and the status will be 2xx in non-error cases. An Item with a non-`null` error object will only be part of an API response when calling `/item/get` to view Item status. Otherwise, error fields will be `null` if no error has occurred; if an error has occurred, an error code will be returned instead.

@@ -9,6 +9,7 @@ async fn main() {
         .processor_transactions_recurring_get(processor_token)
         .options(TransactionsRecurringGetRequestOptions {
             include_personal_finance_category: Some(true),
+            personal_finance_category_version: Some(PersonalFinanceCategoryVersion::V1),
         })
         .await
         .unwrap();

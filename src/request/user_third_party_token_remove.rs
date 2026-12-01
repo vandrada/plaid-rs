@@ -34,7 +34,7 @@ for FluentRequest<'a, UserThirdPartyTokenRemoveRequest> {
 impl crate::PlaidClient {
     /**Remove a third-party user token
 
-This endpoint is used to delete a third-party user token. Once removed, the token can longer be used to access data associated with the user.
+This endpoint is used to delete a third-party user token. Once removed, the token can no longer be used to access data associated with the user.
 
 Any subsequent calls to retrieve information using the same third-party user token will result in an error stating the third-party user token does not exist.
 

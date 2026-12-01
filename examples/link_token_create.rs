@@ -1,33 +1,14 @@
 #![allow(unused_imports)]
 use plaid::model::*;
 use plaid::PlaidClient;
-use plaid::request::link_token_create::LinkTokenCreateRequired;
 #[tokio::main]
 async fn main() {
     let client = PlaidClient::from_env();
     let client_name = "your client name";
     let country_codes = vec![CountryCode::Us];
     let language = "your language";
-    let user = LinkTokenCreateRequestUser {
-        address: Some(serde_json::json!({})),
-        client_user_id: "your client user id".to_owned(),
-        date_of_birth: Some(chrono::Utc::now().date_naive()),
-        email_address: Some("your email address".to_owned()),
-        email_address_verified_time: Some(chrono::Utc::now()),
-        id_number: Some(serde_json::json!({})),
-        legal_name: Some("your legal name".to_owned()),
-        name: Some(serde_json::json!({})),
-        phone_number: Some("your phone number".to_owned()),
-        phone_number_verified_time: Some(chrono::Utc::now()),
-        ssn: Some("your ssn".to_owned()),
-    };
     let response = client
-        .link_token_create(LinkTokenCreateRequired {
-            client_name,
-            country_codes,
-            language,
-            user,
-        })
+        .link_token_create(client_name, country_codes, language)
         .access_token("your access token")
         .access_tokens(&["your access tokens"])
         .account_filters(LinkTokenAccountFilters {
@@ -39,6 +20,9 @@ async fn main() {
             depository: Some(DepositoryFilter {
                 account_subtypes: DepositoryAccountSubtypes(
                     vec![DepositoryAccountSubtype::Checking],
+                ),
+                limited_purpose_types: Some(
+                    LimitedPurposeTypes(vec![LimitedPurposeType::RentMortgage]),
                 ),
             }),
             investment: Some(InvestmentFilter {
@@ -55,6 +39,7 @@ async fn main() {
         })
         .additional_consented_products(vec![Products::Assets])
         .android_package_name("your android package name")
+        .appearance_mode(LinkTokenCreateRequestAppearanceMode(serde_json::json!({})))
         .auth(LinkTokenCreateRequestAuth {
             auth_type_select_enabled: Some(true),
             automated_microdeposits_enabled: Some(true),
@@ -74,35 +59,95 @@ async fn main() {
         .card_switch(LinkTokenCreateCardSwitch {
             card_bin: "your card bin".to_owned(),
         })
-        .consumer_report_permissible_purpose(serde_json::json!({}))
+        .cashflow_report(LinkTokenCashflowReport {
+            days_requested: Some(1),
+        })
+        .consumer_report_permissible_purpose(
+            ConsumerReportPermissiblePurpose::AccountReviewCredit,
+        )
         .cra_enabled(true)
         .cra_options(LinkTokenCreateRequestCraOptions {
             base_report: Some(LinkTokenCreateRequestCraOptionsBaseReport {
+                base_report_version: Some(BaseReportVersion(serde_json::json!({}))),
                 client_report_id: Some("your client report id".to_owned()),
+                exclude_transactions: Some(true),
+                gse_options: Some(LinkTokenCreateRequestCraOptionsBaseReportGseOptions {
+                    report_types: vec![GseReportType::Voa],
+                }),
+                home_lending_report_options: Some(CraCheckReportHomeLendingReportOptions {
+                    employment_refresh_options: Some(CraCheckReportCreateEmploymentRefreshOptions {
+                        days_requested: 1,
+                    }),
+                    reports_requested: vec![CraCheckReportVerificationGetReportType::Voa],
+                }),
+                require_identity: Some(true),
             }),
             cashflow_insights: Some(LinkTokenCreateRequestCraOptionsCashflowInsights {
                 attributes_version: Some(CashflowAttributesVersion::V10),
-                plaid_check_score_version: Some(
-                    "your plaid check score version".to_owned(),
-                ),
             }),
+            client_report_id: Some("your client report id".to_owned()),
             days_requested: 1,
             days_required: Some(1),
+            include_investments: Some(true),
+            income_insights: Some(LinkTokenCreateRequestCraOptionsIncomeInsights {
+                income_insights_filter: Some(IncomeInsightsFilter {
+                    excluded_categories: Some(
+                        vec!["your excluded categories".to_owned()],
+                    ),
+                    included_categories: vec!["your included categories".to_owned()],
+                }),
+                income_insights_version: Some(IncomeInsightsVersion::Ii2),
+            }),
+            lend_score: Some(LinkTokenCreateRequestCraOptionsLendScore {
+                lend_score_version: Some(PlaidLendScoreVersion::V20),
+            }),
+            network_insights: Some(LinkTokenCreateRequestCraOptionsNetworkInsights {
+                network_insights_version: Some(NetworkInsightsVersion::Ni1),
+            }),
             partner_insights: Some(LinkTokenCreateRequestCraOptionsPartnerInsights {
-                prism_products: Some(vec![PrismProduct::Insights]),
+                fico: Some(CraPartnerInsightsFicoInput {
+                    fico_lender_id: "your fico lender id".to_owned(),
+                    lender_application_id: "your lender application id".to_owned(),
+                    ultrafico_score_requests: vec![
+                        CraPartnerInsightsUltraFicoScoreRequest { base_fico_score :
+                        CraPartnerInsightsBaseFicoScore { base_fico_score_version :
+                        CraPartnerInsightsBaseFicoScoreVersion::CraPartnerInsightsBaseFicoScoreVersion8,
+                        bureau : CraPartnerInsightsBureau::Equifax,
+                        did_inquiries_adversely_affect_score : Some(true), reason_code1 :
+                        Some("your reason code 1".to_owned()), reason_code2 :
+                        Some("your reason code 2".to_owned()), reason_code3 :
+                        Some("your reason code 3".to_owned()), reason_code4 :
+                        Some("your reason code 4".to_owned()), reason_codes :
+                        Some(vec!["your reason codes".to_owned()]), score : 1 },
+                        fico_scoring_request_id : Some("your fico scoring request id"
+                        .to_owned()), request_correlation_id :
+                        Some("your request correlation id".to_owned()),
+                        ultrafico_score_version :
+                        CraPartnerInsightsUltraFicoScoreVersion::CraPartnerInsightsUltraFicoScoreVersion10
+                        }
+                    ],
+                }),
                 prism_versions: Some(PrismVersions {
                     cashscore: Some(PrismCashScoreVersion(serde_json::json!({}))),
+                    detect: Some(PrismDetectVersion(serde_json::json!({}))),
+                    extend: Some(PrismExtendVersion(serde_json::json!({}))),
                     firstdetect: Some(PrismFirstDetectVersion(serde_json::json!({}))),
                     insights: Some(PrismInsightsVersion(serde_json::json!({}))),
                 }),
             }),
         })
+        .cra_report_parameter(LinkTokenCreateRequestCraReportParameter {
+            client_report_id: Some("your client report id".to_owned()),
+            days_requested: Some(1),
+            days_required: Some(1),
+            decision_stage: CraReportDecisionStage::Prequalification,
+            include_identity_match: Some(true),
+            include_investments: Some(true),
+            products: Some(vec![CraReportProduct(serde_json::json!({}))]),
+            scope: serde_json::json!({}),
+        })
         .credit_partner_insights(LinkTokenCreateRequestCreditPartnerInsights {
             days_requested: Some(1),
-            prism_products: Some(vec![PrismProduct::Insights]),
-        })
-        .deposit_switch(LinkTokenCreateRequestDepositSwitch {
-            deposit_switch_id: "your deposit switch id".to_owned(),
         })
         .employment(LinkTokenCreateRequestEmployment {
             bank_employment: Some(LinkTokenCreateRequestEmploymentBankIncome {
@@ -160,16 +205,19 @@ async fn main() {
             ),
         })
         .institution_data(LinkTokenCreateInstitutionData {
+            institution_id: Some("your institution id".to_owned()),
             routing_number: Some("your routing number".to_owned()),
         })
         .institution_id("your institution id")
         .investments(LinkTokenInvestments {
             allow_manual_entry: Some(true),
             allow_unverified_crypto_wallets: Some(true),
+            async_update: Some(true),
         })
         .investments_auth(LinkTokenInvestmentsAuth {
             manual_entry_enabled: Some(true),
             masked_number_match_enabled: Some(true),
+            rollover401_k_enabled: Some(true),
             stated_account_number_enabled: Some(true),
         })
         .link_customization_name("your link customization name")
@@ -189,6 +237,7 @@ async fn main() {
             end_date: chrono::Utc::now().date_naive(),
             start_date: chrono::Utc::now().date_naive(),
         })
+        .third_party_user_token("your third party user token")
         .transactions(LinkTokenTransactions {
             days_requested: Some(1),
         })
@@ -203,6 +252,20 @@ async fn main() {
             reauthorization_enabled: Some(true),
             user: Some(true),
         })
+        .user(LinkTokenCreateRequestUser {
+            address: Some(serde_json::json!({})),
+            client_user_id: "your client user id".to_owned(),
+            date_of_birth: Some(chrono::Utc::now().date_naive()),
+            email_address: Some("your email address".to_owned()),
+            email_address_verified_time: Some(chrono::Utc::now()),
+            id_number: Some(serde_json::json!({})),
+            legal_name: Some("your legal name".to_owned()),
+            name: Some(serde_json::json!({})),
+            phone_number: Some("your phone number".to_owned()),
+            phone_number_verified_time: Some(chrono::Utc::now()),
+            ssn: Some("your ssn".to_owned()),
+        })
+        .user_id("your user id")
         .user_token("your user token")
         .webhook("your webhook")
         .await

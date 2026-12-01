@@ -17,9 +17,7 @@ impl FluentRequest<'_, BeaconUserUpdateRequest> {
         mut self,
         access_tokens: impl IntoIterator<Item = impl AsRef<str>>,
     ) -> Self {
-        self
-            .params
-            .access_tokens = Some(
+        self.params.access_tokens = Some(
             access_tokens.into_iter().map(|s| s.as_ref().to_owned()).collect(),
         );
         self
@@ -54,7 +52,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, BeaconUserUpdateRequest
     }
 }
 impl crate::PlaidClient {
-    /**Update the identity data of a Beacon User
+    /**(Deprecated) Update the identity data of a Beacon User
 
 Update the identity data for a Beacon User in your Beacon Program or add new accounts to the Beacon User.
 
@@ -64,7 +62,7 @@ Similar to `/beacon/user/create`, several checks are performed immediately when 
 
   - The user's updated PII is also searched against all fraud reports created by your organization across all of your Beacon Programs. If the user's data matches a fraud report that your team created, the user will be returned with a status of `rejected`.
 
-  - Finally, the user's PII is searched against all fraud report shared with the Beacon Network by other companies. If a matching fraud report is found, the user will be returned with a `pending_review` status if your program has enabled automatic flagging based on network fraud.
+  - Finally, the user's PII is searched against all fraud reports shared with the Beacon Network by other companies. If a matching fraud report is found, the user will be returned with a `pending_review` status if your program has enabled automatic flagging based on network fraud.
 
 Plaid maintains a version history for each Beacon User, so the Beacon User's identity data before and after the update is retained as separate versions.
 

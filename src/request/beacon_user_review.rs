@@ -30,7 +30,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, BeaconUserReviewRequest
     }
 }
 impl crate::PlaidClient {
-    /**Review a Beacon User
+    /**(Deprecated) Review a Beacon User
 
 Update the status of a Beacon User.
 
@@ -39,9 +39,9 @@ When updating a Beacon User's status via this endpoint, Plaid validates that the
 1. Whether there are any associated Beacon Reports connected to the Beacon User, and
 2. Whether there are any confirmed Beacon Report Syndications connected to the Beacon User.
 
-When updating a Beacon User's status to "rejected", we enforce that either a Beacon Report has been created for the Beacon User or a Beacon Report Syndication has been confirmed.
-When updating a Beacon User's status to "cleared", we enforce that there are no active Beacon Reports or confirmed Beacon Report Syndications associated with the user. If you previously created a Beacon Report for this user, you must delete it before updating the Beacon User's status to "cleared".
-There are no restrictions on updating a Beacon User's status to "pending_review".
+When updating a Beacon User's status to `rejected`, we enforce that either a Beacon Report has been created for the Beacon User or a Beacon Report Syndication has been confirmed.
+When updating a Beacon User's status to `cleared`, we enforce that there are no active Beacon Reports or confirmed Beacon Report Syndications associated with the user. If you previously created a Beacon Report for this user, you must delete it before updating the Beacon User's status to `cleared`.
+There are no restrictions on updating a Beacon User's status to `pending_review`.
 
 If these conditions are not met, the request will be rejected with an error explaining the issue.
 

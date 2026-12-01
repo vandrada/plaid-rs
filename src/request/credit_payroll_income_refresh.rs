@@ -8,12 +8,23 @@ On request success, this will return a [`CreditPayrollIncomeRefreshResponse`].*/
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CreditPayrollIncomeRefreshRequest {
     pub options: Option<CreditPayrollIncomeRefreshRequestOptions>,
-    pub user_token: String,
+    pub user_id: Option<String>,
+    pub user_token: Option<String>,
 }
 impl FluentRequest<'_, CreditPayrollIncomeRefreshRequest> {
     ///Set the value of the options field.
     pub fn options(mut self, options: CreditPayrollIncomeRefreshRequestOptions) -> Self {
         self.params.options = Some(options);
+        self
+    }
+    ///Set the value of the user_id field.
+    pub fn user_id(mut self, user_id: &str) -> Self {
+        self.params.user_id = Some(user_id.to_owned());
+        self
+    }
+    ///Set the value of the user_token field.
+    pub fn user_token(mut self, user_token: &str) -> Self {
+        self.params.user_token = Some(user_token.to_owned());
         self
     }
 }
@@ -30,7 +41,12 @@ for FluentRequest<'a, CreditPayrollIncomeRefreshRequest> {
             if let Some(ref unwrapped) = self.params.options {
                 r = r.json(serde_json::json!({ "options" : unwrapped }));
             }
-            r = r.json(serde_json::json!({ "user_token" : self.params.user_token }));
+            if let Some(ref unwrapped) = self.params.user_id {
+                r = r.json(serde_json::json!({ "user_id" : unwrapped }));
+            }
+            if let Some(ref unwrapped) = self.params.user_token {
+                r = r.json(serde_json::json!({ "user_token" : unwrapped }));
+            }
             r = self.client.authenticate(r);
             let res = r.await?;
             res.json().map_err(Into::into)
@@ -45,13 +61,13 @@ impl crate::PlaidClient {
 See endpoint docs at <https://plaid.com/docs/api/products/income/#creditpayroll_incomerefresh>.*/
     pub fn credit_payroll_income_refresh(
         &self,
-        user_token: &str,
     ) -> FluentRequest<'_, CreditPayrollIncomeRefreshRequest> {
         FluentRequest {
             client: self,
             params: CreditPayrollIncomeRefreshRequest {
                 options: None,
-                user_token: user_token.to_owned(),
+                user_id: None,
+                user_token: None,
             },
         }
     }

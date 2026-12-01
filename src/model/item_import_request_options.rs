@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-///An optional object to configure `/item/import` request.
+///An optional object to configure `/item/import` request. Retained for the legacy Plaid Exchange integration; not required for Permissions Manager callers.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct ItemImportRequestOptions {
     ///Specifies a webhook URL to associate with an Item. Plaid fires a webhook if credentials fail.

@@ -7,7 +7,7 @@ pub struct DashboardUser {
     pub created_at: chrono::DateTime<chrono::Utc>,
     ///A valid email address. Must not have leading or trailing spaces and address must be RFC compliant. For more information, see [RFC 3696](https://datatracker.ietf.org/doc/html/rfc3696).
     pub email_address: String,
-    ///ID of the associated user. To retrieve the email address or other details of the person corresponding to this id, use `/dashboard_user/get`.
+    ///ID of the associated user. To retrieve the email address or other details of the person corresponding to this ID, use `/dashboard_user/get`.
     pub id: String,
     ///The current status of the user.
     pub status: DashboardUserStatus,

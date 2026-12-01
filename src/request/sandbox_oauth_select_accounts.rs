@@ -32,7 +32,7 @@ for FluentRequest<'a, SandboxOauthSelectAccountsRequest> {
     }
 }
 impl crate::PlaidClient {
-    ///Save the selected accounts when connecting to the Platypus Oauth institution
+    ///Save the selected accounts when connecting to the Platypus OAuth institution
     pub fn sandbox_oauth_select_accounts(
         &self,
         accounts: &[&str],

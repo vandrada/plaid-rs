@@ -9,6 +9,7 @@ On request success, this will return a [`()`].*/
 pub struct CraCheckReportPdfGetRequest {
     pub add_ons: Option<Vec<CraPdfAddOns>>,
     pub third_party_user_token: Option<String>,
+    pub user_id: Option<String>,
     pub user_token: Option<String>,
 }
 impl FluentRequest<'_, CraCheckReportPdfGetRequest> {
@@ -20,6 +21,11 @@ impl FluentRequest<'_, CraCheckReportPdfGetRequest> {
     ///Set the value of the third_party_user_token field.
     pub fn third_party_user_token(mut self, third_party_user_token: &str) -> Self {
         self.params.third_party_user_token = Some(third_party_user_token.to_owned());
+        self
+    }
+    ///Set the value of the user_id field.
+    pub fn user_id(mut self, user_id: &str) -> Self {
+        self.params.user_id = Some(user_id.to_owned());
         self
     }
     ///Set the value of the user_token field.
@@ -41,6 +47,9 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, CraCheckReportPdfGetReq
             if let Some(ref unwrapped) = self.params.third_party_user_token {
                 r = r.json(serde_json::json!({ "third_party_user_token" : unwrapped }));
             }
+            if let Some(ref unwrapped) = self.params.user_id {
+                r = r.json(serde_json::json!({ "user_id" : unwrapped }));
+            }
             if let Some(ref unwrapped) = self.params.user_token {
                 r = r.json(serde_json::json!({ "user_token" : unwrapped }));
             }
@@ -51,11 +60,11 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, CraCheckReportPdfGetReq
     }
 }
 impl crate::PlaidClient {
-    /**Retrieve Consumer Reports as a PDF
+    /**Retrieve a Consumer Report as a PDF
 
-`/cra/check_report/pdf/get` retrieves the most recent Consumer Report in PDF format. By default, the most recent Base Report (if it exists) for the user will be returned. To request that the most recent Income Insights report be included in the PDF as well, use the `add-ons` field.
+`/cra/check_report/pdf/get` retrieves the most recent Consumer Report in PDF format. The most recent Base Report for the user is always included. Use the `add_ons` field to also include the most recent Income Insights, Partner Insights or LendScore report in the PDF.
 
-See endpoint docs at <https://plaid.com/docs/check/api/#cracheck_reportpdfget>.*/
+See endpoint docs at <https://plaid.com/docs/api/products/check-legacy/#cracheck_reportpdfget>.*/
     pub fn cra_check_report_pdf_get(
         &self,
     ) -> FluentRequest<'_, CraCheckReportPdfGetRequest> {
@@ -64,6 +73,7 @@ See endpoint docs at <https://plaid.com/docs/check/api/#cracheck_reportpdfget>.*
             params: CraCheckReportPdfGetRequest {
                 add_ons: None,
                 third_party_user_token: None,
+                user_id: None,
                 user_token: None,
             },
         }

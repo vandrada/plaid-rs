@@ -13,12 +13,13 @@ pub struct TransactionStream {
     /**A hierarchical array of the categories to which this transaction belongs. See [Categories](https://plaid.com/docs/api/products/transactions/#categoriesget).
 
 All implementations are encouraged to use the new `personal_finance_category` instead of `category`. `personal_finance_category` provides more meaningful categorization and greater accuracy.*/
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub category: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub category: Option<Vec<String>>,
     /**The ID of the category to which this transaction belongs. See [Categories](https://plaid.com/docs/api/products/transactions/#categoriesget).
 
 All implementations are encouraged to use the new `personal_finance_category` instead of `category`. `personal_finance_category` provides more meaningful categorization and greater accuracy.*/
-    pub category_id: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub category_id: Option<String>,
     ///A description of the transaction stream.
     pub description: String,
     ///The posted date of the earliest transaction in the stream.
@@ -39,7 +40,7 @@ All implementations are encouraged to use the new `personal_finance_category` in
     pub frequency: RecurringTransactionFrequency,
     ///Indicates whether the transaction stream is still live.
     pub is_active: bool,
-    ///This will be set to `true` if the stream has been modified by request to a `/transactions/recurring/streams` endpoint. It will be `false` for all other streams.
+    ///As the ability to modify transactions streams has been discontinued, this field will always be `false`.
     pub is_user_modified: bool,
     ///Object with data pertaining to an amount on the transaction stream.
     pub last_amount: TransactionStreamAmount,
@@ -53,7 +54,7 @@ All implementations are encouraged to use the new `personal_finance_category` in
     pub merchant_name: Option<String>,
     /**Information describing the intent of the transaction. Most relevant for personal finance use cases, but not limited to such use cases.
 
-See the [`taxonomy CSV file`](https://plaid.com/documents/transactions-personal-finance-category-taxonomy.csv) for a full list of personal finance categories. If you are migrating to personal finance categories from the legacy categories, also refer to the [`migration guide`](https://plaid.com/docs/transactions/pfc-migration/).*/
+See the [taxonomy CSV file](https://plaid.com/documents/pfc-taxonomy-all.csv) for a full list of personal finance categories. If you are migrating to personal finance categories from the legacy categories, also refer to the [migration guide](https://plaid.com/docs/transactions/pfc-migration/).*/
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub personal_finance_category: Option<PersonalFinanceCategory>,
     ///The predicted date of the next payment. This will only be set if the next payment date can be predicted.

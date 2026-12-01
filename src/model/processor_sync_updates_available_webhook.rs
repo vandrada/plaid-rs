@@ -6,9 +6,9 @@ Fired when an Item's transactions change. This can be due to any event resulting
 
 After receipt of this webhook, the new changes can be fetched for the Item from `/processor/transactions/sync`.
 
-Note that to receive this webhook for an Item, `/processor/transactions/sync` must have been called at least once on that Item. This means that, unlike the `INITIAL_UPDATE` and `HISTORICAL_UPDATE` webhooks, it will not fire immediately upon Item creation. If `/transactions/sync` is called on an Item that was *not* initialized with Transactions, the webhook will fire twice: once the first 30 days of transactions data has been fetched, and a second time when all available historical transactions data has been fetched.
+Note that to receive this webhook for an Item, `/processor/transactions/sync` must have been called at least once on that Item. This means that, unlike the `INITIAL_UPDATE` and `HISTORICAL_UPDATE` webhooks, it will not fire immediately upon Item creation. If `/processor/transactions/sync` is called on an Item that was *not* initialized with Transactions, the webhook will fire twice: once the first 30 days of transactions data has been fetched, and a second time when all available historical transactions data has been fetched.
 
-This webhook will typically not fire in the Sandbox environment, due to the lack of dynamic transactions data. To test this webhook in Sandbox, call `/sandbox/item/fire_webhook`.*/
+This webhook will typically not fire in the Sandbox environment, due to the lack of dynamic transactions data.*/
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ProcessorSyncUpdatesAvailableWebhook {
     ///The ID of the account.

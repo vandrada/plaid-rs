@@ -38,7 +38,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, BankTransferEventSyncRe
 impl crate::PlaidClient {
     /**Sync bank transfer events
 
-`/bank_transfer/event/sync` allows you to request up to the next 25 Plaid-initiated bank transfer events that happened after a specific `event_id`. When using Auth with micro-deposit verification enabled, this endpoint can be used to fetch status updates on ACH micro-deposits. For more details, see [micro-deposit events](https://www.plaid.com/docs/auth/coverage/microdeposit-events/).
+`/bank_transfer/event/sync` allows you to request up to the next 25 Plaid-initiated bank transfer events that happened after a specific `event_id`. When using Auth with micro-deposit verification enabled, this endpoint can be used to fetch status updates on ACH micro-deposits. For more details, see [micro-deposit events](https://plaid.com/docs/auth/coverage/microdeposit-events/).
 
 See endpoint docs at <https://plaid.com/docs/api/products/auth/#bank_transfereventsync>.*/
     pub fn bank_transfer_event_sync(

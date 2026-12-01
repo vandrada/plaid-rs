@@ -6,9 +6,9 @@ pub struct CreditPayrollIncomeRefreshResponse {
     pub request_id: String,
     /**The verification refresh status. One of the following:
 
-`"USER_PRESENCE_REQUIRED"` User presence is required to refresh an income verification.
-`"SUCCESSFUL"` The income verification refresh was successful.
-`"NOT_FOUND"` No new data was found after the income verification refresh.*/
+`"VERIFICATION_REFRESH_SUCCESSFUL"` The income verification refresh was successful.
+
+`"VERIFICATION_REFRESH_NOT_FOUND"` No new data was found after the income verification refresh.*/
     pub verification_refresh_status: String,
 }
 impl std::fmt::Display for CreditPayrollIncomeRefreshResponse {

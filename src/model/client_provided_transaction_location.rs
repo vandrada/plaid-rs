@@ -10,13 +10,13 @@ pub struct ClientProvidedTransactionLocation {
     ///The city where the transaction occurred.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub city: Option<String>,
-    ///The country where the transaction occurred.
+    ///The country where the transaction occurred, formatted as an ISO 3166-1 alpha-2 country code ("US" or "CA").
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub country: Option<String>,
     ///The postal code where the transaction occurred.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub postal_code: Option<String>,
-    ///The region or state where the transaction occurred.
+    ///The region or state where the transaction occurred, formatted as the official two-letter US state or Canadian province postal code, e.g. "CT" or "QC".
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub region: Option<String>,
 }

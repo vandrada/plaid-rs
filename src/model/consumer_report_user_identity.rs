@@ -1,11 +1,11 @@
 use serde::{Serialize, Deserialize};
 use super::AddressData;
-///To create a Plaid Check Consumer Report for a user, this field must be present on the user token. If this field is not provided during user token creation, you can add it to the user later by calling `/user/update`. Once the field has been added to the user, you will be able to call `/link/token/create` with a non-empty `consumer_report_permissible_purpose` (which will automatically create a Plaid Check Consumer Report), or call `/cra/check_report/create` for that user.
+/**This field is only used by integrations created before December 10, 2025. All other integrations must use the `identity` object instead. For more details, see [New User APIs](https://plaid.com/docs/api/users/user-apis).
+To create a Plaid Check Consumer Report for a user when using a `user_token`, this field must be present. If this field is not provided during user token creation, you can add it to the user later by calling `/user/update`. Once the field has been added to the user, you will be able to call `/link/token/create` with a non-empty `consumer_report_permissible_purpose` (which will automatically create a Plaid Check Consumer Report), or call `/cra/check_report/create` for that user.*/
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct ConsumerReportUserIdentity {
     /**To be provided in the format "yyyy-mm-dd".
-This field is required for any clients who became Plaid Check customers on or after Oct 1, 2024.
-This field will be required for all Plaid Check customers as of Feb 1, 2025.*/
+This field is required for all Plaid Check customers.*/
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub date_of_birth: Option<chrono::NaiveDate>,
     ///The user's emails
@@ -20,7 +20,12 @@ This field will be required for all Plaid Check customers as of Feb 1, 2025.*/
     pub phone_numbers: Vec<String>,
     ///Data about the components comprising an address.
     pub primary_address: AddressData,
-    ///The last 4 digits of the user's social security number.
+    /**The user's full Social Security number. This field should only be provided by lenders intending to share the resulting consumer report with a Government-Sponsored Enterprise (GSE), such as Fannie Mae or Freddie Mac.
+
+Format: "ddd-dd-dddd"*/
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ssn_full: Option<String>,
+    ///The last 4 digits of the user's Social Security number.
     #[serde(rename = "ssn_last_4")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ssn_last4: Option<String>,

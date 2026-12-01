@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-///The registry containing the party’s registration with name and id
+///The registry containing the party's registration with name and id
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub enum FdxPartyRegistry {
     #[serde(rename = "FDX")]

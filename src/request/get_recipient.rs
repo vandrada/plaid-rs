@@ -37,7 +37,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, GetRecipientRequest> {
 impl crate::PlaidClient {
     /**Get Recipient
 
-Get a specific recipient*/
+Returns metadata for a single recipient (application), identified by `recipientId`.*/
     pub fn get_recipient(
         &self,
         recipient_id: &str,

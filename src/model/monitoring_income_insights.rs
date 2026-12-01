@@ -15,7 +15,7 @@ pub struct MonitoringIncomeInsights {
     pub income_sources: Vec<MonitoringIncomeSource>,
     ///Details about the number of income sources
     pub income_sources_counts: IncomeSourcesCounts,
-    ///Details about about the total monthly income
+    ///Details about the total monthly income
     pub total_monthly_income: TotalMonthlyIncomeInsights,
 }
 impl std::fmt::Display for MonitoringIncomeInsights {

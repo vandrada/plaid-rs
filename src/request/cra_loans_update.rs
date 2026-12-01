@@ -25,7 +25,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, CraLoansUpdateRequest> 
     }
 }
 impl crate::PlaidClient {
-    /**Updates loan data.
+    /**Update loan data
 
 `/cra/loans/update` updates loan information such as the status and payment history.
 

@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-use super::{PayPeriodDetailsPayFrequency, PaystubOverrideDistributionBreakdown};
+use super::PaystubOverrideDistributionBreakdown;
 ///Details about the pay period.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct PaystubOverridePayPeriodDetails {
@@ -20,9 +20,6 @@ pub struct PaystubOverridePayPeriodDetails {
     ///The date on which the paystub was issued, in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format ("yyyy-mm-dd").
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pay_day: Option<chrono::NaiveDate>,
-    ///The frequency at which an individual is paid.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub pay_frequency: Option<PayPeriodDetailsPayFrequency>,
     ///The pay period start date, in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format: "yyyy-mm-dd".
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub start_date: Option<chrono::NaiveDate>,

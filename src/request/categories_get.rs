@@ -24,11 +24,11 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, CategoriesGetRequest> {
     }
 }
 impl crate::PlaidClient {
-    /**Get categories
+    /**(Deprecated) Get legacy categories
 
-Send a request to the `/categories/get` endpoint to get detailed information on categories returned by Plaid. This endpoint does not require authentication.
+Send a request to the `/categories/get` endpoint to get detailed information on legacy categories returned by Plaid. This endpoint does not require authentication.
 
-All implementations are recommended to use the newer `personal_finance_category` taxonomy instead of the older `category` taxonomy supported by this endpoint. The [`personal_finance_category taxonomy` CSV file](https://plaid.com/documents/transactions-personal-finance-category-taxonomy.csv) is available for download and is not accessible via API.
+All implementations are recommended to [use the newer `personal_finance_category` taxonomy](https://plaid.com/docs/transactions/pfc-migration/) instead of the legacy `category` taxonomy supported by this endpoint.
 
 See endpoint docs at <https://plaid.com/docs/api/products/transactions/#categoriesget>.*/
     pub fn categories_get(

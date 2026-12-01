@@ -18,9 +18,7 @@ impl FluentRequest<'_, BeaconUserCreateRequest> {
         mut self,
         access_tokens: impl IntoIterator<Item = impl AsRef<str>>,
     ) -> Self {
-        self
-            .params
-            .access_tokens = Some(
+        self.params.access_tokens = Some(
             access_tokens.into_iter().map(|s| s.as_ref().to_owned()).collect(),
         );
         self
@@ -49,7 +47,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, BeaconUserCreateRequest
     }
 }
 impl crate::PlaidClient {
-    /**Create a Beacon User
+    /**(Deprecated) Create a Beacon User
 
 Create and scan a Beacon User against your Beacon Program, according to your program's settings.
 
@@ -59,7 +57,7 @@ When you submit a new user to `/beacon/user/create`, several checks are performe
 
   - The user's PII is also searched against all fraud reports created by your organization across all of your Beacon Programs. If the user's data matches a fraud report that your team created, the user will be returned with a status of `rejected`.
 
-  - Finally, the user's PII is searched against all fraud report shared with the Beacon Network by other companies. If a matching fraud report is found, the user will be returned with a `pending_review` status if your program has enabled automatic flagging based on network fraud.
+  - Finally, the user's PII is searched against all fraud reports shared with the Beacon Network by other companies. If a matching fraud report is found, the user will be returned with a `pending_review` status if your program has enabled automatic flagging based on network fraud.
 
 See endpoint docs at <https://plaid.com/docs/api/products/beacon/#beaconusercreate>.*/
     pub fn beacon_user_create(

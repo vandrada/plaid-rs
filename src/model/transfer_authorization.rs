@@ -1,7 +1,7 @@
 use serde::{Serialize, Deserialize};
 use super::{
-    TransferAuthorizationDecision, TransferAuthorizationDecisionRationale,
-    TransferAuthorizationGuaranteeDecision,
+    AuthorizationGuaranteeDetails, TransferAuthorizationDecision,
+    TransferAuthorizationDecisionRationale, TransferAuthorizationGuaranteeDecision,
     TransferAuthorizationGuaranteeDecisionRationale, TransferAuthorizationPaymentRisk,
     TransferAuthorizationProposedTransfer,
 };
@@ -12,26 +12,29 @@ pub struct TransferAuthorization {
     pub created: chrono::DateTime<chrono::Utc>,
     /**A decision regarding the proposed transfer.
 
-`approved` – The proposed transfer has received the end user's consent and has been approved for processing by Plaid. The `decision_rationale` field is set if Plaid was unable to fetch the account information. You may proceed with the transfer, but further review is recommended. Refer to the `code` field in the `decision_rationale` object for details.
+`approved` - The proposed transfer has received the end user's consent and has been approved for processing by Plaid. The `decision_rationale` field is set if Plaid was unable to fetch the account information. You may proceed with the transfer, but further review is recommended. Refer to the `code` field in the `decision_rationale` object for details.
 
-`declined` – Plaid reviewed the proposed transfer and declined processing. Refer to the `code` field in the `decision_rationale` object for details.
+`declined` - Plaid reviewed the proposed transfer and declined processing. Refer to the `code` field in the `decision_rationale` object for details.
 
-`user_action_required` – An action is required before Plaid can assess the transfer risk and make a decision. The most common scenario is to update authentication for an Item. To complete the required action, initialize Link by setting `transfer.authorization_id` in the request of `/link/token/create`. After Link flow is completed, you may re-attempt the authorization request.*/
+`user_action_required` - An action is required before Plaid can assess the transfer risk and make a decision. The most common scenario is to update authentication for an Item. To complete the required action, initialize Link by setting `transfer.authorization_id` in the request of `/link/token/create`. After Link flow is completed, you may re-attempt the authorization request.
+
+For `guarantee` requests, `approved` indicates the transfer is eligible for Plaid's guarantee, and `declined` indicates Plaid will not provide guarantee coverage for the transfer. `user_action_required` indicates you should follow the above guidance before re-attempting.*/
     pub decision: TransferAuthorizationDecision,
     ///The rationale for Plaid's decision regarding a proposed transfer. It is always set for `declined` decisions, and may or may not be null for `approved` decisions.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub decision_rationale: Option<TransferAuthorizationDecisionRationale>,
-    ///Indicates whether the transfer is guaranteed by Plaid (Guarantee customers only). This field will contain either `GUARANTEED` or `NOT_GUARANTEED` indicating whether Plaid will guarantee the transfer. If the transfer is not guaranteed, additional information will be provided in the `guarantee_decision_rationale` field. Refer to the `code` field in `guarantee_decision_rationale` for details.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub guarantee_decision: Option<TransferAuthorizationGuaranteeDecision>,
+    pub guarantee_decision: TransferAuthorizationGuaranteeDecision,
     ///The rationale for Plaid's decision to not guarantee a transfer. Will be `null` unless `guarantee_decision` is `NOT_GUARANTEED`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub guarantee_decision_rationale: Option<
         TransferAuthorizationGuaranteeDecisionRationale,
     >,
-    ///Plaid’s unique identifier for a transfer authorization.
+    ///Adaptive guarantee details for a transfer authorization, including the guarantee outcome and settlement schedule. Omitted when no guarantee was attempted.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub guarantee_details: Option<AuthorizationGuaranteeDetails>,
+    ///Plaid's unique identifier for a transfer authorization.
     pub id: String,
-    ///This object includes the scores and risk level. This response is offered as an add-on to /transfer/authorization/create. To request access to these fields please contact your Plaid account manager.
+    ///This object includes the scores and risk level. This response is offered as an add-on to `/transfer/authorization/create`. To request access to these fields, please contact your Plaid account manager.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub payment_risk: Option<TransferAuthorizationPaymentRisk>,
     ///Details regarding the proposed transfer.

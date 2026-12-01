@@ -8,6 +8,7 @@ async fn main() {
     let user_token = "your user token";
     let response = client
         .credit_bank_income_webhook_update(enable_webhooks, user_token)
+        .user_id("your user id")
         .await
         .unwrap();
     println!("{:#?}", response);

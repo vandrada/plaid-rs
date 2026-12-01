@@ -36,15 +36,18 @@ Note: This value may be different from the ID type that the user selects within 
     ///A date extracted from the document in the format YYYY-MM-DD (RFC 3339 Section 5.6).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub date_of_birth: Option<chrono::NaiveDate>,
-    ///A date in the format YYYY-MM-DD (RFC 3339 Section 5.6).
+    ///The expiration date of the document in the format YYYY-MM-DD (RFC 3339 Section 5.6).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub expiration_date: Option<chrono::NaiveDate>,
     ///Alpha-numeric ID number extracted via OCR from the user's document image.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub id_number: Option<String>,
+    ///The issue date of the document in the format YYYY-MM-DD (RFC 3339 Section 5.6).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub issue_date: Option<chrono::NaiveDate>,
     ///Valid, capitalized, two-letter ISO code representing the country of this object. Must be in ISO 3166-1 alpha-2 form.
     pub issuing_country: String,
-    ///An ISO 3166-2 subdivision code. Related terms would be "state", "province", "prefecture", "zone", "subdivision", etc.
+    ///A subdivision code. "Subdivision" is a generic term for "state", "province", "prefecture", "zone", etc. For the list of valid codes, see [country subdivision codes](https://plaid.com/documents/country_subdivision_codes.json). Country prefixes are omitted, since they are inferred from the `country` field.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub issuing_region: Option<String>,
     ///The individual's name extracted from the document.

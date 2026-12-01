@@ -20,6 +20,8 @@ pub enum DepositoryAccountSubtype {
     CashManagement,
     #[serde(rename = "ebt")]
     Ebt,
+    #[serde(rename = "limited purpose checking")]
+    LimitedPurposeChecking,
     #[serde(rename = "all")]
     All,
 }

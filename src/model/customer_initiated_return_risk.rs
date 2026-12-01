@@ -1,8 +1,10 @@
 use serde::{Serialize, Deserialize};
-///The object contains a risk score and a risk tier that evaluate the transaction return risk of an unauthorized debit. Common return codes in this category include: "R05", "R07", "R10", "R11", "R29". These returns typically have a return time frame of up to 60 calendar days. During this period, the customer of financial institutions can dispute a transaction as unauthorized.
+///The object contains a risk score and a risk tier that evaluate the transaction return risk of an unauthorized debit. Common return codes in this category include: "R05", "R07", "R10", "R11", "R29". These returns typically have a return time frame of up to 60 calendar days. During this period, customers of financial institutions can dispute a transaction as unauthorized.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct CustomerInitiatedReturnRisk {
-    /**A tier corresponding to the projected likelihood that the transaction, if initiated, will be subject to a return.
+    /**DEPRECATED. Use Signal Rules instead to transform the `score` into a useful action.
+
+A tier corresponding to the projected likelihood that the transaction, if initiated, will be subject to a return.
 
 In the `customer_initiated_return_risk` object, there are five risk tiers corresponding to the scores:
   1: Predicted customer-initiated return incidence rate between 0.00% - 0.02%

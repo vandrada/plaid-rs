@@ -3,7 +3,7 @@ use super::AssetOwner;
 ///Documentation not found in the MISMO model viewer and not provided by Freddie Mac.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct AssetOwners {
-    ///Multiple Occurances of Account Owners Full Name up to 4.
+    ///A list of up to 4 account owners' full names.
     #[serde(rename = "ASSET_OWNER")]
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub asset_owner: Vec<AssetOwner>,

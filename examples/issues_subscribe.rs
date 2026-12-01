@@ -5,10 +5,7 @@ use plaid::PlaidClient;
 async fn main() {
     let client = PlaidClient::from_env();
     let issue_id = "your issue id";
-    let response = client
-        .issues_subscribe(issue_id)
-        .webhook("your webhook")
-        .await
-        .unwrap();
+    let webhook = "your webhook";
+    let response = client.issues_subscribe(issue_id, webhook).await.unwrap();
     println!("{:#?}", response);
 }

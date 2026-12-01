@@ -6,7 +6,7 @@ pub struct CreditFreddieMacLoan {
     ///Collection of current and previous identifiers for this loan.
     #[serde(rename = "LOAN_IDENTIFIERS")]
     pub loan_identifiers: CreditFreddieMacLoanIdentifiers,
-    ///Type of loan. The value can only be "SubjectLoan"
+    ///Type of loan. The value can only be "SubjectLoan".
     #[serde(rename = "LoanRoleType")]
     pub loan_role_type: String,
 }

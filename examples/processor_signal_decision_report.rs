@@ -16,7 +16,7 @@ async fn main() {
         .amount_instantly_available(1.0)
         .days_funds_on_hold(1)
         .decision_outcome(SignalDecisionOutcome::Approve)
-        .payment_method(SignalPaymentMethod::SameDayAch)
+        .payment_method(SignalPaymentMethod(serde_json::json!({})))
         .await
         .unwrap();
     println!("{:#?}", response);

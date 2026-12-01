@@ -24,7 +24,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, BankTransferSweepGetReq
     }
 }
 impl crate::PlaidClient {
-    /**Retrieve a sweep
+    /**(Deprecated) Retrieve a sweep
 
 The `/bank_transfer/sweep/get` endpoint fetches information about the sweep corresponding to the given `sweep_id`.
 

@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-///PaymentInitiationRecipientCreateResponse defines the response schema for `/payment_initation/recipient/create`
+///PaymentInitiationRecipientCreateResponse defines the response schema for `/payment_initiation/recipient/create`
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct PaymentInitiationRecipientCreateResponse {
     ///A unique ID identifying the recipient

@@ -2,6 +2,9 @@ use serde::{Serialize, Deserialize};
 ///Account and bank identifier number data used to configure the test account. All values are optional.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct Numbers {
+    ///4-digit DTC participant number returned in `numbers.acats[].dtc_numbers` for a brokerage account. If not specified, Sandbox generates one from the `seed`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub acats_dtc_number: Option<String>,
     ///Will be used for the account number.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub account: Option<String>,
@@ -11,7 +14,7 @@ pub struct Numbers {
     ///Must be a valid wire transfer routing number.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ach_wire_routing: Option<String>,
-    ///BACS sort code
+    ///Bacs sort code
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub bacs_sort_code: Option<String>,
     ///EFT branch number. Must be specified alongside `eft_institution`.
@@ -20,10 +23,10 @@ pub struct Numbers {
     ///EFT institution number. Must be specified alongside `eft_branch`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub eft_institution: Option<String>,
-    ///Bank identifier code (BIC). Must be specified alongside `international_iban`.
+    ///Business Identifier Code (BIC). Must be specified alongside `international_iban`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub international_bic: Option<String>,
-    ///International bank account number (IBAN). If no account number is specified via `account`, will also be used as the account number by default. Must be specified alongside `international_bic`.
+    ///International Bank Account Number (IBAN). If no account number is specified via `account`, will also be used as the account number by default. Must be specified alongside `international_bic`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub international_iban: Option<String>,
 }

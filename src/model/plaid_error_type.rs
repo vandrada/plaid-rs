@@ -18,6 +18,8 @@ pub enum PlaidErrorType {
     ItemError,
     #[serde(rename = "ASSET_REPORT_ERROR")]
     AssetReportError,
+    #[serde(rename = "BASE_REPORT_ERROR")]
+    BaseReportError,
     #[serde(rename = "RECAPTCHA_ERROR")]
     RecaptchaError,
     #[serde(rename = "OAUTH_ERROR")]
@@ -34,10 +36,50 @@ pub enum PlaidErrorType {
     SandboxError,
     #[serde(rename = "PARTNER_ERROR")]
     PartnerError,
+    #[serde(rename = "SIGNAL_ERROR")]
+    SignalError,
     #[serde(rename = "TRANSACTIONS_ERROR")]
     TransactionsError,
     #[serde(rename = "TRANSACTION_ERROR")]
     TransactionError,
     #[serde(rename = "TRANSFER_ERROR")]
     TransferError,
+    #[serde(rename = "CHECK_REPORT_ERROR")]
+    CheckReportError,
+    #[serde(rename = "CONSUMER_REPORT_ERROR")]
+    ConsumerReportError,
+    #[serde(rename = "USER_ERROR")]
+    UserError,
+    #[serde(rename = "IDEMPOTENCY_ERROR")]
+    IdempotencyError,
+    #[serde(rename = "ASSETS_ERROR")]
+    AssetsError,
+    #[serde(rename = "CRA_MONITORING_ERROR")]
+    CraMonitoringError,
+    #[serde(rename = "CREDIT_PROFILE_REPORT_ERROR")]
+    CreditProfileReportError,
+    #[serde(rename = "ENCOMPASS_ERROR")]
+    EncompassError,
+    #[serde(rename = "ENRICH_ERROR")]
+    EnrichError,
+    #[serde(rename = "FRAUD_INSIGHTS_ERROR")]
+    FraudInsightsError,
+    #[serde(rename = "FREDDIE_MAC_ERROR")]
+    FreddieMacError,
+    #[serde(rename = "LINK_DELIVERY_ERROR")]
+    LinkDeliveryError,
+    #[serde(rename = "PROFILE_ERROR")]
+    ProfileError,
+    #[serde(rename = "RECURRING_TRANSACTIONS_ERROR")]
+    RecurringTransactionsError,
+    #[serde(rename = "STATEMENTS_ERROR")]
+    StatementsError,
+    #[serde(rename = "TRANSFER_RECURRING_ERROR")]
+    TransferRecurringError,
+    #[serde(rename = "TRANSFER_REFUND_ERROR")]
+    TransferRefundError,
+    #[serde(rename = "CRA_REPORT_ERROR")]
+    CraReportError,
+    #[serde(rename = "CRA_PARTNER_INSIGHTS_ERROR")]
+    CraPartnerInsightsError,
 }

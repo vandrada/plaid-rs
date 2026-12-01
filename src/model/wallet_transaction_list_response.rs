@@ -3,7 +3,7 @@ use super::WalletTransaction;
 ///WalletTransactionListResponse defines the response schema for `/wallet/transaction/list`
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct WalletTransactionListResponse {
-    ///Cursor used for fetching transactions created before the latest transaction provided in this response
+    ///The value that, when used as the optional `cursor` parameter to `/wallet/transaction/list`, will return the corresponding transaction as its first entry.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub next_cursor: Option<String>,
     ///A unique identifier for the request, which can be used for troubleshooting. This identifier, like all Plaid identifiers, is case sensitive.

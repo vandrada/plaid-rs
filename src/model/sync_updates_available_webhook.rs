@@ -17,6 +17,9 @@ pub struct SyncUpdatesAvailableWebhook {
     pub initial_update_complete: bool,
     ///The `item_id` of the Item associated with this webhook, warning, or error
     pub item_id: String,
+    ///The Plaid `user_id` of the User associated with this webhook, warning, or error.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_id: Option<String>,
     ///`SYNC_UPDATES_AVAILABLE`
     pub webhook_code: String,
     ///`TRANSACTIONS`

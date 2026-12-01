@@ -1,6 +1,7 @@
 use serde::{Serialize, Deserialize};
+use super::PersonalFinanceCategoryVersion;
 ///An optional object to be used with the request. If specified, `options` must not be `null`.
-#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TransactionsGetRequestOptions {
     /**A list of `account_ids` to retrieve for the Item
 
@@ -10,7 +11,7 @@ Note: An error will be returned if a provided `account_id` is not associated wit
     ///The number of transactions to fetch.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    /**This field only applies to calls for Items where the Transactions product has not already been initialized (i.e. by specifying `transactions` in the `products`, `optional_products`, or `required_if_consented_products` array when calling `/link/token/create` or by making a previous call to `/transactions/sync` or `/transactions/get`). In those cases, the field controls the maximum number of days of transaction history that Plaid will request from the financial institution. The more transaction history is requested, the longer the historical update poll will take. If no value is specified, 90 days of history will be requested by default. If a value under 30 is provided, a minimum of 30 days of history will be requested.
+    /**This field only applies to calls for Items where the Transactions product has not already been initialized (i.e. by specifying `transactions` in the `products`, `optional_products`, or `required_if_supported_products` array when calling `/link/token/create` or by making a previous call to `/transactions/sync` or `/transactions/get`). In those cases, the field controls the maximum number of days of transaction history that Plaid will request from the financial institution. The more transaction history is requested, the longer the historical update poll will take. If no value is specified, 90 days of history will be requested by default. In Production, if a value under 30 is provided, a minimum of 30 days of history will be requested.
 
 If you are initializing your Items with transactions during the `/link/token/create` call (e.g. by including `transactions` in the `/link/token/create` `products` array), you must use the [`transactions.days_requested`](https://plaid.com/docs/api/link/#link-token-create-request-transactions-days-requested) field in the `/link/token/create` request instead of in the `/transactions/get` request.
 
@@ -34,6 +35,13 @@ Customers using [Recurring Transactions](https://plaid.com/docs/api/products/tra
     ///The number of transactions to skip. The default value is 0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub offset: Option<i64>,
+    /**Indicates which version of the personal finance category taxonomy is being used. [View PFCv2 and PFCv1 taxonomies](https://plaid.com/documents/pfc-taxonomy-all.csv).
+
+If you enabled Transactions or Enrich before December 3, 2025 you will receive the `v1` taxonomy by default and may request `v2` by explicitly setting this field to `v2` in the request.
+
+If you enabled Transactions or Enrich on or after December 3, 2025, you may only receive the `v2` taxonomy.*/
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub personal_finance_category_version: Option<PersonalFinanceCategoryVersion>,
 }
 impl std::fmt::Display for TransactionsGetRequestOptions {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> Result<(), std::fmt::Error> {

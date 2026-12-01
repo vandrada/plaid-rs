@@ -1,7 +1,7 @@
 use serde::{Serialize, Deserialize};
 use super::{
     RiskCheckBehaviorBotDetectedLabel, RiskCheckBehaviorFraudRingDetectedLabel,
-    RiskCheckBehaviorUserInteractionsLabel,
+    RiskCheckBehaviorUserInteractionsLabel, RiskLevelWithNoData,
 };
 ///Result summary object specifying values for `behavior` attributes of risk check, when available.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -22,6 +22,9 @@ pub struct RiskCheckBehavior {
 
 `no_data` indicates there was not enough information available to give an accurate signal.*/
     pub fraud_ring_detected: RiskCheckBehaviorFraudRingDetectedLabel,
+    ///Risk level for the given risk check type, when available.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub risk_level: Option<RiskLevelWithNoData>,
     /**Field describing the overall user interaction signals of a behavior risk check. This value represents how familiar the user is with the personal data they provide, based on a number of signals that are collected during their session.
 
 `genuine` indicates the user has high familiarity with the data they are providing, and that fraud is unlikely.

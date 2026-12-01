@@ -1,6 +1,7 @@
 use serde::{Serialize, Deserialize};
 use super::{
     BankTransferDirection, BankTransferEventType, BankTransferFailure, BankTransferType,
+    ReceiverDetails,
 };
 ///Represents an event in the Bank Transfers API.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -9,7 +10,7 @@ pub struct BankTransferEvent {
     pub account_id: String,
     ///The bank transfer amount.
     pub bank_transfer_amount: String,
-    ///Plaid’s unique identifier for a bank transfer.
+    ///Plaid's unique identifier for a bank transfer.
     pub bank_transfer_id: String,
     ///The currency of the bank transfer amount.
     pub bank_transfer_iso_currency_code: String,
@@ -18,7 +19,7 @@ pub struct BankTransferEvent {
     ///Indicates the direction of the transfer: `outbound` for API-initiated transfers, or `inbound` for payments received by the FBO account.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub direction: Option<BankTransferDirection>,
-    ///Plaid’s unique identifier for this event. IDs are sequential unsigned 64-bit integers.
+    ///Plaid's unique identifier for this event. IDs are sequential unsigned 64-bit integers.
     pub event_id: i64,
     /**The type of event that this bank transfer represents.
 
@@ -38,6 +39,9 @@ pub struct BankTransferEvent {
     ///The ID of the origination account that this balance belongs to.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub origination_account_id: Option<String>,
+    ///Additional details for receiver events. Currently always `null`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub receiver_details: Option<ReceiverDetails>,
     ///The datetime when this event occurred. This will be of the form `2006-01-02T15:04:05Z`.
     pub timestamp: chrono::DateTime<chrono::Utc>,
 }

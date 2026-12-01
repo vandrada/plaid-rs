@@ -8,7 +8,8 @@ On request success, this will return a [`UserThirdPartyTokenCreateResponse`].*/
 pub struct UserThirdPartyTokenCreateRequest {
     pub expiration_time: Option<chrono::DateTime<chrono::Utc>>,
     pub third_party_client_id: String,
-    pub user_token: String,
+    pub user_id: Option<String>,
+    pub user_token: Option<String>,
 }
 impl FluentRequest<'_, UserThirdPartyTokenCreateRequest> {
     ///Set the value of the expiration_time field.
@@ -17,6 +18,16 @@ impl FluentRequest<'_, UserThirdPartyTokenCreateRequest> {
         expiration_time: chrono::DateTime<chrono::Utc>,
     ) -> Self {
         self.params.expiration_time = Some(expiration_time);
+        self
+    }
+    ///Set the value of the user_id field.
+    pub fn user_id(mut self, user_id: &str) -> Self {
+        self.params.user_id = Some(user_id.to_owned());
+        self
+    }
+    ///Set the value of the user_token field.
+    pub fn user_token(mut self, user_token: &str) -> Self {
+        self.params.user_token = Some(user_token.to_owned());
         self
     }
 }
@@ -39,7 +50,12 @@ for FluentRequest<'a, UserThirdPartyTokenCreateRequest> {
                         { "third_party_client_id" : self.params.third_party_client_id }
                     ),
                 );
-            r = r.json(serde_json::json!({ "user_token" : self.params.user_token }));
+            if let Some(ref unwrapped) = self.params.user_id {
+                r = r.json(serde_json::json!({ "user_id" : unwrapped }));
+            }
+            if let Some(ref unwrapped) = self.params.user_token {
+                r = r.json(serde_json::json!({ "user_token" : unwrapped }));
+            }
             r = self.client.authenticate(r);
             let res = r.await?;
             res.json().map_err(Into::into)
@@ -57,14 +73,14 @@ See endpoint docs at <https://plaid.com/docs/api/users/#userthirdpartytokencreat
     pub fn user_third_party_token_create(
         &self,
         third_party_client_id: &str,
-        user_token: &str,
     ) -> FluentRequest<'_, UserThirdPartyTokenCreateRequest> {
         FluentRequest {
             client: self,
             params: UserThirdPartyTokenCreateRequest {
                 expiration_time: None,
                 third_party_client_id: third_party_client_id.to_owned(),
-                user_token: user_token.to_owned(),
+                user_id: None,
+                user_token: None,
             },
         }
     }

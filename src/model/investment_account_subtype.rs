@@ -4,6 +4,8 @@ use serde::{Serialize, Deserialize};
 pub enum InvestmentAccountSubtype {
     #[serde(rename = "529")]
     InvestmentAccountSubtype529,
+    #[serde(rename = "530a")]
+    InvestmentAccountSubtype530A,
     #[serde(rename = "401a")]
     InvestmentAccountSubtype401A,
     #[serde(rename = "401k")]
@@ -20,6 +22,8 @@ pub enum InvestmentAccountSubtype {
     CryptoExchange,
     #[serde(rename = "education savings account")]
     EducationSavingsAccount,
+    #[serde(rename = "fhsa")]
+    Fhsa,
     #[serde(rename = "fixed annuity")]
     FixedAnnuity,
     #[serde(rename = "gic")]
@@ -38,6 +42,8 @@ pub enum InvestmentAccountSubtype {
     Lif,
     #[serde(rename = "life insurance")]
     LifeInsurance,
+    #[serde(rename = "line of credit")]
+    LineOfCredit,
     #[serde(rename = "lira")]
     Lira,
     #[serde(rename = "lrif")]
@@ -58,6 +64,8 @@ pub enum InvestmentAccountSubtype {
     OtherInsurance,
     #[serde(rename = "pension")]
     Pension,
+    #[serde(rename = "prediction market")]
+    PredictionMarket,
     #[serde(rename = "prif")]
     Prif,
     #[serde(rename = "profit sharing plan")]
@@ -76,6 +84,16 @@ pub enum InvestmentAccountSubtype {
     Roth,
     #[serde(rename = "roth 401k")]
     Roth401K,
+    #[serde(rename = "roth 403B")]
+    Roth403B,
+    #[serde(rename = "roth 457b")]
+    Roth457B,
+    #[serde(rename = "roth pension")]
+    RothPension,
+    #[serde(rename = "roth profit sharing plan")]
+    RothProfitSharingPlan,
+    #[serde(rename = "roth thrift savings plan")]
+    RothThriftSavingsPlan,
     #[serde(rename = "rrif")]
     Rrif,
     #[serde(rename = "rrsp")]
@@ -90,6 +108,8 @@ pub enum InvestmentAccountSubtype {
     Sipp,
     #[serde(rename = "stock plan")]
     StockPlan,
+    #[serde(rename = "thrift savings plan")]
+    ThriftSavingsPlan,
     #[serde(rename = "tfsa")]
     Tfsa,
     #[serde(rename = "trust")]

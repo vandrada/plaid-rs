@@ -1,7 +1,9 @@
 use serde::{Serialize, Deserialize};
 use super::{
-    WalletPaymentScheme, WalletTransactionAmount, WalletTransactionCounterparty,
-    WalletTransactionFailureReason, WalletTransactionRelation, WalletTransactionStatus,
+    PlaidError, WalletPaymentScheme, WalletTransactionAmount,
+    WalletTransactionCounterpartyInResponse, WalletTransactionFailureReason,
+    WalletTransactionPayeeVerificationStatus, WalletTransactionRelation,
+    WalletTransactionStatus,
 };
 ///The transaction details
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -9,19 +11,46 @@ pub struct WalletTransaction {
     ///The amount and currency of a transaction
     pub amount: WalletTransactionAmount,
     ///An object representing the e-wallet transaction's counterparty
-    pub counterparty: WalletTransactionCounterparty,
+    pub counterparty: WalletTransactionCounterpartyInResponse,
     ///Timestamp when the transaction was created, in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format.
     pub created_at: chrono::DateTime<chrono::Utc>,
+    ///Errors are identified by `error_code` and categorized by `error_type`. Use these in preference to HTTP status codes to identify and handle specific errors. HTTP status codes are set and provide the broadest categorization of errors: 4xx codes are for developer- or user-related errors, and 5xx codes are for Plaid-related errors, and the status will be 2xx in non-error cases. An Item with a non-`null` error object will only be part of an API response when calling `/item/get` to view Item status. Otherwise, error fields will be `null` if no error has occurred; if an error has occurred, an error code will be returned instead.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub error: Option<PlaidError>,
     /**The error code of a failed transaction. Error codes include:
+
 `EXTERNAL_SYSTEM`: The transaction was declined by an external system.
+
 `EXPIRED`: The transaction request has expired.
+
 `CANCELLED`: The transaction request was rescinded.
+
 `INVALID`: The transaction did not meet certain criteria, such as an inactive account or no valid counterparty, etc.
+
+`ACCOUNT_INVALID`: The transaction could not be processed because the wallet account is invalid or inactive.
+
+`AUTHENTICATION_FAILED`: The transaction could not be processed because authentication with the wallet provider failed.
+
 `UNKNOWN`: The transaction was unsuccessful, but the exact cause is unknown.*/
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub failure_reason: Option<WalletTransactionFailureReason>,
-    ///The date and time of the last time the `status` was updated, in IS0 8601 format
+    ///The date and time of the last time the `status` was updated, in ISO 8601 format
     pub last_status_update: chrono::DateTime<chrono::Utc>,
+    /**Result of payee verification check for EUR and GBP payouts. Payee verification checks whether the payee name provided matches the account holder name at the destination institution.
+
+`FULL_MATCH`: The payee name fully matches the account holder.
+
+`PARTIAL_MATCH`: The payee name partially matches the account holder.
+
+`NO_MATCH`: The payee name does not match the account holder.
+
+`ERROR`: An error occurred during payee verification.
+
+`CHECK_NOT_POSSIBLE`: Payee verification could not be performed.
+
+This field is only populated for applicable EUR and GBP payout transactions and will be `null` for other transaction types.*/
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub payee_verification_status: Option<WalletTransactionPayeeVerificationStatus>,
     ///The payment id that this transaction is associated with, if any. This is present only for transaction types `PIS_PAY_IN` and `REFUND`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub payment_id: Option<String>,
@@ -68,10 +97,16 @@ pub struct WalletTransaction {
 
 `RETURN`: an automated transaction where a debit transaction was reversed and money moved back to originating account.
 
-`RECALL`: a transaction where the sending bank has requested the return of funds due to a fraud claim, technical error, or other issue associated with the payment.*/
+`RECALL`: a transaction where the sending bank has requested the return of funds due to a fraud claim, technical error, or other issue associated with the payment.
+
+`ACCOUNT_FUNDING`: an incoming transfer from an allowlisted account. Not automatically refunded.
+
+`AUTO_REFUND`: an outgoing refund automatically initiated by Plaid in response to an unexpected `BANK_TRANSFER`.
+
+`TRANSFER_OUT`: a transaction that debits an e-wallet and cannot be classified under another category, typically initiated by a non-Plaid flow due to technical errors, FPS timeouts, or other payment-related issues.*/
     #[serde(rename = "type")]
     pub type_: String,
-    ///The EMI (E-Money Institution) wallet that this payment is associated with, if any. This wallet is used as an intermediary account to enable Plaid to reconcile the settlement of funds for Payment Initiation requests.
+    ///The ID of the e-wallet that this transaction is associated with.
     pub wallet_id: String,
 }
 impl std::fmt::Display for WalletTransaction {

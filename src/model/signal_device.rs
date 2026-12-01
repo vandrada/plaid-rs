@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-///Details about the end user's device. When calling `/signal/evaluate` or `/signal/processor/evaluate`, this field is optional, but strongly recommended to increase the accuracy of Signal results.
+///Details about the end user's device. These fields are optional, but strongly recommended to increase the accuracy of results when using Signal Transaction Scores. When using a Balance-only ruleset, these fields are ignored.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct SignalDevice {
     ///The IP address of the device that initiated the transaction

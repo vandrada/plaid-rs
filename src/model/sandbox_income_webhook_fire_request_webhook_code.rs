@@ -4,6 +4,10 @@ use serde::{Serialize, Deserialize};
 pub enum SandboxIncomeWebhookFireRequestWebhookCode {
     #[serde(rename = "INCOME_VERIFICATION")]
     IncomeVerification,
+    #[serde(rename = "USER_INCOME_VERIFICATION")]
+    UserIncomeVerification,
     #[serde(rename = "INCOME_VERIFICATION_RISK_SIGNALS")]
     IncomeVerificationRiskSignals,
+    #[serde(rename = "USER_INCOME_VERIFICATION_RISK_SIGNALS")]
+    UserIncomeVerificationRiskSignals,
 }

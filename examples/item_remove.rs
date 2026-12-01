@@ -5,6 +5,11 @@ use plaid::PlaidClient;
 async fn main() {
     let client = PlaidClient::from_env();
     let access_token = "your access token";
-    let response = client.item_remove(access_token).await.unwrap();
+    let response = client
+        .item_remove(access_token)
+        .reason_code(ItemRemoveReasonCode::FraudFirstParty)
+        .reason_note("your reason note")
+        .await
+        .unwrap();
     println!("{:#?}", response);
 }

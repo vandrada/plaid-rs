@@ -4,10 +4,12 @@ use serde::{Serialize, Deserialize};
 See the [`taxonomy csv file`](https://plaid.com/documents/credit-category-taxonomy.csv) for a full list of credit categories.*/
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct CreditCategory {
-    ///A granular category conveying the transaction's intent. This field can also be used as a unique identifier for the category.
-    pub detailed: String,
-    ///A high level category that communicates the broad category of the transaction.
-    pub primary: String,
+    ///A granular category conveying the transaction's intent. This field can also be used as a unique identifier for the category. Can be `null` when no credit category is available.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub detailed: Option<String>,
+    ///A high level category that communicates the broad category of the transaction. Can be `null` when no credit category is available.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub primary: Option<String>,
 }
 impl std::fmt::Display for CreditCategory {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> Result<(), std::fmt::Error> {

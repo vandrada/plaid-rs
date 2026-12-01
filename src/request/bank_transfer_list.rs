@@ -78,7 +78,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, BankTransferListRequest
     }
 }
 impl crate::PlaidClient {
-    /**List bank transfers
+    /**(Deprecated) List bank transfers
 
 Use the `/bank_transfer/list` endpoint to see a list of all your bank transfers and their statuses. Results are paginated; use the `count` and `offset` query parameters to retrieve the desired bank transfers.
 

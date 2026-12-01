@@ -1,0 +1,21 @@
+use serde::{Serialize, Deserialize};
+use super::{FraudAttributes, TrustIndex};
+///Information about a Protect event including Trust Index score and fraud attributes.
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+pub struct IdvProtectEvent {
+    ///The event ID.
+    pub event_id: String,
+    ///Event fraud attributes as an arbitrary set of key-value pairs. The set of attributes returned varies by model.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fraud_attributes: Option<FraudAttributes>,
+    ///The timestamp of the event, in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format, e.g. `"2017-09-14T14:42:19.350Z"`
+    pub timestamp: chrono::DateTime<chrono::Utc>,
+    ///Represents a calculated Trust Index Score.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub trust_index: Option<TrustIndex>,
+}
+impl std::fmt::Display for IdvProtectEvent {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> Result<(), std::fmt::Error> {
+        write!(f, "{}", serde_json::to_string(self).unwrap())
+    }
+}

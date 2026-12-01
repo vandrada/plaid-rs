@@ -11,15 +11,15 @@ pub struct BankTransfer {
     /**Specifies the use case of the transfer. Required for transfers on an ACH network. For more details, see [ACH SEC codes](https://plaid.com/docs/transfer/creating-transfers/#ach-sec-codes).
 
 Codes supported for credits: `ccd`, `ppd`
-Codes supported for debits: `ccd`, `tel`, `web`
+Codes supported for debits: `ccd`, `ppd`, `tel`, `web`
 
 `"ccd"` - Corporate Credit or Debit - fund transfer between two corporate bank accounts
 
-`"ppd"` - Prearranged Payment or Deposit - the transfer is part of a pre-existing relationship with a consumer, e.g. bill payment
+`"ppd"` - Prearranged Payment or Deposit - The transfer is part of a pre-existing relationship with a consumer. Authorization was obtained in writing either in person or via an electronic document signing, e.g. Docusign, by the consumer. Can be used for credits or debits.
 
-`"tel"` - Telephone-Initiated Entry
+`"web"` - Internet-Initiated Entry. The transfer debits a consumer's bank account. Authorization from the consumer is obtained over the Internet (e.g. a web or mobile application). Can be used for single debits or recurring debits.
 
-`"web"` - Internet-Initiated Entry - debits from a consumer’s account where their authorization is obtained over the Internet*/
+`"tel"` - Telephone-Initiated Entry. The transfer debits a consumer. Debit authorization has been received orally over the telephone via a recorded call.*/
     pub ach_class: AchClass,
     ///The amount of the bank transfer (decimal string with two digits of precision e.g. "10.00").
     pub amount: String,
@@ -38,7 +38,7 @@ Codes supported for debits: `ccd`, `tel`, `web`
     ///The failure reason if the type of this transfer is `"failed"` or `"reversed"`. Null value otherwise.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub failure_reason: Option<BankTransferFailure>,
-    ///Plaid’s unique identifier for a bank transfer.
+    ///Plaid's unique identifier for a bank transfer.
     pub id: String,
     ///The currency of the transfer amount, e.g. "USD"
     pub iso_currency_code: String,
@@ -52,8 +52,9 @@ Maximum value length of 500 characters*/
     pub metadata: Option<BankTransferMetadata>,
     ///The network or rails used for the transfer. Valid options are `ach`, `same-day-ach`, or `wire`.
     pub network: BankTransferNetwork,
-    ///Plaid’s unique identifier for the origination account that was used for this transfer.
-    pub origination_account_id: String,
+    ///Plaid's unique identifier for the origination account that was used for this transfer.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub origination_account_id: Option<String>,
     ///The status of the transfer.
     pub status: BankTransferStatus,
     ///The type of bank transfer. This will be either `debit` or `credit`.  A `debit` indicates a transfer of money into the origination account; a `credit` indicates a transfer of money out of the origination account.

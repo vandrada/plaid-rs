@@ -1,8 +1,18 @@
 use serde::{Serialize, Deserialize};
-use super::{AssetTransactionCategoryType, AssetTransactionType};
+use super::{
+    AssetInvestmentTransactionType, AssetTransactionCategoryType, AssetTransactionType,
+};
 ///Documentation not found in the MISMO model viewer and not provided by Freddie Mac.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct AssetTransactionDetail {
+    ///Asset Investment Transaction Type Enumerated derived by Vendor.
+    #[serde(rename = "AssetInvestmentTransactionType")]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub asset_investment_transaction_type: Option<AssetInvestmentTransactionType>,
+    ///Asset Investment Transaction Type Description.
+    #[serde(rename = "AssetInvestmentTransactionTypeDescription")]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub asset_investment_transaction_type_description: Option<String>,
     ///Asset Transaction Amount.
     #[serde(rename = "AssetTransactionAmount")]
     pub asset_transaction_amount: f64,
@@ -17,6 +27,10 @@ pub struct AssetTransactionDetail {
     #[serde(rename = "AssetTransactionPaidByName")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub asset_transaction_paid_by_name: Option<String>,
+    ///Populate with for whom the transaction is done
+    #[serde(rename = "AssetTransactionPaidToName")]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub asset_transaction_paid_to_name: Option<String>,
     ///Asset Transaction Post Date.
     #[serde(rename = "AssetTransactionPostDate")]
     pub asset_transaction_post_date: chrono::NaiveDate,

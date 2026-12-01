@@ -45,7 +45,9 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, InstitutionsGetByIdRequ
 impl crate::PlaidClient {
     /**Get details of an institution
 
-Returns a JSON response containing details on a specified financial institution currently supported by Plaid.
+Returns a JSON response containing details on a specified financial institution.
+
+Institutions that Plaid does not support for new connections are still returned by this endpoint, so that an `institution_id` stored on an existing Item can still be looked up. These institutions are not returned by `/institutions/get` or `/institutions/search`, and attempting to create a new Item for one of them returns an `INSTITUTION_NO_LONGER_SUPPORTED` error. Use `connection_availability` to tell the two cases apart.
 
 Versioning note: API versions 2019-05-29 and earlier allow use of the `public_key` parameter instead of the `client_id` and `secret` to authenticate to this endpoint. The `public_key` has been deprecated; all customers are encouraged to use `client_id` and `secret` instead.
 

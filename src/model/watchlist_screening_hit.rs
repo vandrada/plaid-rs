@@ -23,28 +23,55 @@ pub struct WatchlistScreeningHit {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub inactive_since: Option<chrono::DateTime<chrono::Utc>>,
     /**Shorthand identifier for a specific screening list for individuals.
+
  `AU_CON`: Australia Department of Foreign Affairs and Trade Consolidated List
+
  `CA_CON`: Government of Canada Consolidated List of Sanctions
+
  `EU_CON`: European External Action Service Consolidated List
+
  `IZ_CIA`: CIA List of Chiefs of State and Cabinet Members
+
  `IZ_IPL`: Interpol Red Notices for Wanted Persons List
+
  `IZ_PEP`: Politically Exposed Persons List
+
  `IZ_UNC`: United Nations Consolidated Sanctions
+
  `IZ_WBK`: World Bank Listing of Ineligible Firms and Individuals
- `UK_HMC`: UK HM Treasury Consolidated List
+
+ `UK_HMC`: Foreign, Commonwealth & Development Office UK Sanctions List
+
  `US_DPL`: Bureau of Industry and Security Denied Persons List
+
  `US_DTC`: US Department of State AECA Debarred
+
  `US_FBI`: US Department of Justice FBI Wanted List
+
  `US_FSE`: US OFAC Foreign Sanctions Evaders
+
  `US_ISN`: US Department of State Nonproliferation Sanctions
+
+ `US_MBS`: US Non-SDN Menu-Based Sanctions
+
  `US_PLC`: US OFAC Palestinian Legislative Council
+
+ `US_SAM`: US System for Award Management Exclusion List
+
  `US_SDN`: US OFAC Specially Designated Nationals List
+
  `US_SSI`: US OFAC Sectoral Sanctions Identifications
+
  `SG_SOF`: Government of Singapore Terrorists and Terrorist Entities
+
  `TR_TWL`: Government of Turkey Terrorist Wanted List
+
  `TR_DFD`: Government of Turkey Domestic Freezing Decisions
+
  `TR_FOR`: Government of Turkey Foreign Freezing Requests
+
  `TR_WMD`: Government of Turkey Weapons of Mass Destruction
+
  `TR_CMB`: Government of Turkey Capital Markets Board*/
     pub list_code: IndividualWatchlistCode,
     ///A universal identifier for a watchlist individual that is stable across searches and updates.
@@ -54,6 +81,13 @@ pub struct WatchlistScreeningHit {
     ///The identifier provided by the source sanction or watchlist. When one is not provided by the source, this is `null`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub source_uid: Option<String>,
+    /**Sub-program designations that may be attached to the watchlist entry by the issuing authority. For OFAC SDN
+entries these are the program codes published in the SDN list (for example `SDGT` for Specially
+Designated Global Terrorists, `SDNTK` for Specially Designated Narcotics Trafficking Kingpins,
+`IRAN`, `RUSSIA-EO14024`). New codes are added by sanctioning authorities without prior notice,
+so callers should treat unknown values as opaque strings rather than enum members.*/
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub sub_programs: Vec<String>,
 }
 impl std::fmt::Display for WatchlistScreeningHit {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> Result<(), std::fmt::Error> {

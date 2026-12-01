@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-///A globally unique and human readable ID type, specific to the country and document category. For more context on this field, see [Hybrid Input Validation](https://plaid.com/docs/identity-verification/hybrid-input-validation).
+///A globally unique and human readable ID type, specific to the country and document category. For more context on this field, see [Input Validation Rules](https://plaid.com/docs/identity-verification/hybrid-input-validation/#id-numbers).
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub enum IdNumberType {
     #[serde(rename = "ar_dni")]
@@ -30,6 +30,8 @@ pub enum IdNumberType {
     HkHkid,
     #[serde(rename = "in_pan")]
     InPan,
+    #[serde(rename = "in_epic")]
+    InEpic,
     #[serde(rename = "it_cf")]
     ItCf,
     #[serde(rename = "jo_civil_id")]

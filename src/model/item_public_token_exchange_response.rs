@@ -2,7 +2,7 @@ use serde::{Serialize, Deserialize};
 ///ItemPublicTokenExchangeResponse defines the response schema for `/item/public_token/exchange`
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct ItemPublicTokenExchangeResponse {
-    ///The access token associated with the Item data is being requested for.
+    ///The access token associated with the Item for which data is being requested.
     pub access_token: String,
     ///The `item_id` value of the Item associated with the returned `access_token`
     pub item_id: String,

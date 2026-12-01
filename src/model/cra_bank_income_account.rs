@@ -1,18 +1,21 @@
 use serde::{Serialize, Deserialize};
 use super::{
-    CraBankIncomeAccountMetadata, CreditBankIncomeAccountType, DepositoryAccountSubtype,
-    Owner,
+    ConsumerDispute, CraBankIncomeAccountMetadata, CreditBankIncomeAccountType,
+    DepositoryAccountSubtype, Owner,
 };
 ///The Item's bank accounts that have the selected data.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CraBankIncomeAccount {
-    /**Plaid’s unique identifier for the account. This value will not change unless Plaid can't reconcile the account with the data returned by the financial institution. This may occur, for example, when the name of the account changes. If this happens a new `account_id` will be assigned to the account.
+    /**Plaid's unique identifier for the account. This value will not change unless Plaid can't reconcile the account with the data returned by the financial institution. This may occur, for example, when the name of the account changes. If this happens a new `account_id` will be assigned to the account.
 
 If an account with a specific `account_id` disappears instead of changing, the account is likely closed. Closed accounts are not returned by the Plaid API.
 
 Like all Plaid identifiers, the `account_id` is case sensitive.*/
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub account_id: Option<String>,
+    ///The valid dispute statements previously submitted by the consumer for this account.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub consumer_disputes: Vec<ConsumerDispute>,
     /**The last 2-4 alphanumeric characters of an account's official account number.
 Note that the mask may be non-unique between an Item's accounts, and it may also not match the mask that the bank displays to the user.*/
     #[serde(default, skip_serializing_if = "Option::is_none")]

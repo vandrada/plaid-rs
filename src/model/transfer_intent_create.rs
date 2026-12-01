@@ -12,22 +12,22 @@ pub struct TransferIntentCreate {
     /**Specifies the use case of the transfer. Required for transfers on an ACH network. For more details, see [ACH SEC codes](https://plaid.com/docs/transfer/creating-transfers/#ach-sec-codes).
 
 Codes supported for credits: `ccd`, `ppd`
-Codes supported for debits: `ccd`, `tel`, `web`
+Codes supported for debits: `ccd`, `ppd`, `tel`, `web`
 
 `"ccd"` - Corporate Credit or Debit - fund transfer between two corporate bank accounts
 
-`"ppd"` - Prearranged Payment or Deposit - the transfer is part of a pre-existing relationship with a consumer, e.g. bill payment
+`"ppd"` - Prearranged Payment or Deposit - The transfer is part of a pre-existing relationship with a consumer. Authorization was obtained in writing either in person or via an electronic document signing, e.g. Docusign, by the consumer. Can be used for credits or debits.
 
-`"tel"` - Telephone-Initiated Entry
+`"web"` - Internet-Initiated Entry. The transfer debits a consumer's bank account. Authorization from the consumer is obtained over the Internet (e.g. a web or mobile application). Can be used for single debits or recurring debits.
 
-`"web"` - Internet-Initiated Entry - debits from a consumer’s account where their authorization is obtained over the Internet*/
+`"tel"` - Telephone-Initiated Entry. The transfer debits a consumer. Debit authorization has been received orally over the telephone via a recorded call.*/
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ach_class: Option<AchClass>,
-    ///The amount of the transfer (decimal string with two digits of precision e.g. "10.00"). When calling `/transfer/authorization/create`, specify the maximum amount to authorize. When calling `/transfer/create`, specify the exact amount of the transfer, up to a maximum of the amount authorized. If this field is left blank when calling `/transfer/create`, the maximum amount authorized in the `authorization_id` will be sent.
+    ///The amount of the transfer (decimal string with two digits of precision e.g. "10.00"). When calling `/transfer/authorization/create`, specify the maximum amount to authorize. When calling `/transfer/create`, specify the exact amount of the transfer, up to a maximum of the amount authorized. If this field is left blank when calling `/transfer/create`, the maximum amount authorized in the `authorization_id` will be sent. If the authorization's `guarantee_details.outcome` is `PARTIAL_INSTANT_ONLY`, this field is required when calling `/transfer/create`.
     pub amount: String,
     ///The datetime the transfer was created. This will be of the form `2006-01-02T15:04:05Z`.
     pub created: chrono::DateTime<chrono::Utc>,
-    ///A description for the underlying transfer. Maximum of 8 characters.
+    ///A description for the underlying transfer. Maximum of 15 characters.
     pub description: String,
     ///The id of the funding account to use, available in the Plaid Dashboard. This determines which of your business checking accounts will be credited or debited.
     pub funding_account_id: String,
@@ -51,14 +51,14 @@ Maximum value length of 500 characters*/
     pub mode: TransferIntentCreateMode,
     /**The network or rails used for the transfer. Defaults to `same-day-ach`.
 
-For transfers submitted using `ach`, the next-day cutoff is 8:30 PM Eastern Time.
+For transfers submitted using `ach`, the Standard ACH cutoff is 8:30 PM Eastern Time.
 
-For transfers submitted using `same-day-ach`, the same-day cutoff is 3:30 PM Eastern Time. If the transfer is submitted after this cutoff but before the next-day cutoff, it will be sent over next-day rails and will not incur same-day charges.
+For transfers submitted using `same-day-ach`, the Same Day ACH cutoff is 3:00 PM Eastern Time. It is recommended to send the request 15 minutes prior to the cutoff to ensure that it will be processed in time for submission before the cutoff. If the transfer is processed after this cutoff but before the Standard ACH cutoff, it will be sent over Standard ACH rails and will not incur same-day charges.
 
 For transfers submitted using `rtp`, in the case that the account being credited does not support RTP, the transfer will be sent over ACH as long as an `ach_class` is provided in the request. If RTP isn't supported by the account and no `ach_class` is provided, the transfer will fail to be submitted.*/
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub network: Option<TransferIntentCreateNetwork>,
-    ///Plaid’s unique identifier for the origination account for the intent. If not provided, the default account will be used.
+    ///Plaid's unique identifier for the origination account for the intent. If not provided, the default account will be used.
     pub origination_account_id: String,
     ///When `true`, the transfer requires a `GUARANTEED` decision by Plaid to proceed (Guarantee customers only).
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -66,7 +66,9 @@ For transfers submitted using `rtp`, in the case that the account being credited
     /**The status of the transfer intent.
 
 `PENDING`: The transfer intent is pending.
+
 `SUCCEEDED`: The transfer intent was successfully created.
+
 `FAILED`: The transfer intent was unable to be created.*/
     pub status: TransferIntentStatus,
     ///The legal name and other information for the account holder.

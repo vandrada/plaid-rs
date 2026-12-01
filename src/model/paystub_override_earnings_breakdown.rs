@@ -21,7 +21,7 @@ pub struct PaystubOverrideEarningsBreakdown {
     ///Hourly rate applicable for this earning.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rate: Option<f64>,
-    ///The year-to-date amount of the deduction.
+    ///The year-to-date amount of the line item.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ytd_amount: Option<f64>,
 }

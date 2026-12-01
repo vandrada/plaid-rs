@@ -2,7 +2,7 @@ use serde::{Serialize, Deserialize};
 ///The transactions data for the end user's income source(s).
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct CreditBankIncomeTransaction {
-    /**The settled value of the transaction, denominated in the transactions's currency as stated in `iso_currency_code` or `unofficial_currency_code`.
+    /**The settled value of the transaction, denominated in the transaction's currency as stated in `iso_currency_code` or `unofficial_currency_code`.
 Positive values when money moves out of the account; negative values when money moves in.
 For example, credit card purchases are positive; credit card payment, direct deposits, and refunds are negative.*/
     #[serde(default, skip_serializing_if = "Option::is_none")]

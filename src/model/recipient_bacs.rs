@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-///An object containing a BACS account number and sort code. If an IBAN is not provided or if you need to accept domestic GBP-denominated payments, BACS data is required.
+///An object containing a Bacs account number and sort code. If an IBAN is not provided or if you need to accept domestic GBP-denominated payments, Bacs data is required.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct RecipientBacs {
     ///The account number of the account. Maximum of 10 characters.

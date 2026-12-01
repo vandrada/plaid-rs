@@ -26,7 +26,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, ItemCreatePublicTokenRe
     }
 }
 impl crate::PlaidClient {
-    /**Create public token
+    /**(Deprecated) Create public token
 
 Note: As of July 2020, the `/item/public_token/create` endpoint is deprecated. Instead, use `/link/token/create` with an `access_token` to create a Link token for use with [update mode](https://plaid.com/docs/link/update-mode).
 

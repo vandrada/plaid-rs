@@ -1,10 +1,15 @@
 use serde::{Serialize, Deserialize};
 /**The attributes object contains data that can be used to assess account risk. Examples of data include:
+
 `days_since_first_plaid_connection`: The number of days since the first time the Item was connected to an application via Plaid
+
 `plaid_connections_count_7d`: The number of times the Item has been connected to applications via Plaid over the past 7 days
+
 `plaid_connections_count_30d`: The number of times the Item has been connected to applications via Plaid over the past 30 days
+
 `total_plaid_connections_count`: The number of times the Item has been connected to applications via Plaid
-For the full list and detailed documentation of core attributes available, or to request that core attributes not be returned, contact Sales or your Plaid account manager*/
+
+For the full list and detailed documentation of core attributes available, or to request that core attributes not be returned, contact sales or your Plaid account manager*/
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct BeaconAccountRiskAttributes {
     ///The number of times the account's addresses on file have changed over the past 28 days
@@ -110,7 +115,7 @@ pub struct BeaconAccountRiskAttributes {
     #[serde(rename = "plaid_non_oauth_authentication_attempts_count_7d")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub plaid_non_oauth_authentication_attempts_count7_d: Option<i64>,
-    ///The total number of times the item has been connected to applications via Plaid
+    ///The total number of times the Item has been connected to applications via Plaid
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub total_plaid_connections_count: Option<i64>,
 }

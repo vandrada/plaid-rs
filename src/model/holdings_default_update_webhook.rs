@@ -14,6 +14,9 @@ pub struct HoldingsDefaultUpdateWebhook {
     pub new_holdings: f64,
     ///The number of updated holdings reported since the last time this webhook was fired.
     pub updated_holdings: f64,
+    ///The Plaid `user_id` of the User associated with this webhook, warning, or error.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_id: Option<String>,
     ///`DEFAULT_UPDATE`
     pub webhook_code: String,
     ///`HOLDINGS`

@@ -3,12 +3,12 @@ use super::Scopes;
 ///Describes the connected application for a particular end user.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct ConnectedApplication {
-    ///This field will map to the application ID that is returned from /item/application/list, or provided to the institution in an oauth redirect.
+    ///This field will map to the application ID that is returned from `/item/application/list`, or provided to the institution in an oauth redirect.
     pub application_id: String,
     ///The URL for the application's website
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub application_url: Option<String>,
-    ///The date this application was linked in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) (YYYY-MM-DD) format in UTC.
+    ///The date and time this application was linked, in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format in UTC (e.g. `"2020-01-01T00:00:00Z"`). Note that older, legacy integrations instead receive this value as a date only, in `YYYY-MM-DD` format (e.g. `"2020-01-01"`).
     pub created_at: chrono::DateTime<chrono::Utc>,
     ///A human-readable name of the application for display purposes
     #[serde(default, skip_serializing_if = "Option::is_none")]

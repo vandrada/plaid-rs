@@ -1,7 +1,7 @@
 use serde::{Serialize, Deserialize};
 use super::Institution;
 ///InstitutionsGetByIdResponse defines the response schema for `/institutions/get_by_id`
-#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct InstitutionsGetByIdResponse {
     ///Details relating to a specific financial institution
     pub institution: Institution,

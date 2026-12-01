@@ -1,11 +1,9 @@
 use serde::{Serialize, Deserialize};
-/**Describes the reason you are generating a Consumer Report for this user.
+/**Describes the reason you are generating a Consumer Report for this user. When calling `/link/token/create`, this field is required when using Plaid Check (CRA) products; invalid if not using Plaid Check (CRA) products.
 
 `ACCOUNT_REVIEW_CREDIT`: In connection with a consumer credit transaction for the review or collection of an account pursuant to FCRA Section 604(a)(3)(A).
 
-`ACCOUNT_REVIEW_NON_CREDIT`: For a legitimate business need of the information to review a non-credit account provided primarily for personal, family, or household purposes to determine whether the consumer continues to meet the terms of the account pursuant to FCRA Section 604(a)(3)(F)(2).
-
-`EMPLOYMENT`: For employment purposes pursuant to FCRA 604(a)(3)(B), including hiring, retention and promotion purposes.
+`ACCOUNT_REVIEW_NON_CREDIT`: For a legitimate business need of the information to review a non-credit account provided primarily for personal, family, or household purposes to determine whether the consumer continues to meet the terms of the account pursuant to FCRA Section 604(a)(3)(F)(ii).
 
 `EXTENSION_OF_CREDIT`: In connection with a credit transaction initiated by and involving the consumer pursuant to FCRA Section 604(a)(3)(A).
 
@@ -13,17 +11,21 @@ use serde::{Serialize, Deserialize};
 
 `LEGITIMATE_BUSINESS_NEED_OTHER`: For a legitimate business need in connection with a business transaction made primarily for personal, family, or household initiated by the consumer pursuant to FCRA Section 604(a)(3)(F)(i).
 
-`WRITTEN_INSTRUCTION_PREQUALIFICATION`: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), to evaluate an application’s profile to make an offer to the consumer.
+`WRITTEN_INSTRUCTION_PREQUALIFICATION`: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), to evaluate an application's profile to make an offer to the consumer.
 
-`WRITTEN_INSTRUCTION_OTHER`: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), such as when an individual agrees to act as a guarantor or assumes personal liability for a consumer, business, or commercial loan.*/
+`WRITTEN_INSTRUCTION_OTHER`: In accordance with the written instructions of the consumer pursuant to FCRA Section 604(a)(2), such as when an individual agrees to act as a guarantor or assumes personal liability for a consumer, business, or commercial loan.
+
+`ELIGIBILITY_FOR_GOVT_BENEFITS`:  In connection with an eligibility determination for a government benefit where the entity is required to consider an applicant's financial status pursuant to FCRA Section 604(a)(3)(D).
+
+`INSURANCE_UNDERWRITING`: In connection with the underwriting of insurance involving the consumer pursuant to FCRA Section 604(a)(3)(C).
+
+`SECONDARY_INVESTOR`: As a potential investor or servicer, or current insurer, in connection with a valuation of, or an assessment of the credit or prepayment risks associated with, an existing credit obligation pursuant to FCRA Section 604(a)(3)(E).*/
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub enum ConsumerReportPermissiblePurpose {
     #[serde(rename = "ACCOUNT_REVIEW_CREDIT")]
     AccountReviewCredit,
     #[serde(rename = "ACCOUNT_REVIEW_NON_CREDIT")]
     AccountReviewNonCredit,
-    #[serde(rename = "EMPLOYMENT")]
-    Employment,
     #[serde(rename = "EXTENSION_OF_CREDIT")]
     ExtensionOfCredit,
     #[serde(rename = "LEGITIMATE_BUSINESS_NEED_TENANT_SCREENING")]
@@ -34,4 +36,10 @@ pub enum ConsumerReportPermissiblePurpose {
     WrittenInstructionPrequalification,
     #[serde(rename = "WRITTEN_INSTRUCTION_OTHER")]
     WrittenInstructionOther,
+    #[serde(rename = "ELIGIBILITY_FOR_GOVT_BENEFITS")]
+    EligibilityForGovtBenefits,
+    #[serde(rename = "INSURANCE_UNDERWRITING")]
+    InsuranceUnderwriting,
+    #[serde(rename = "SECONDARY_INVESTOR")]
+    SecondaryInvestor,
 }

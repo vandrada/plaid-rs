@@ -7,12 +7,12 @@ pub struct TransferRefund {
     pub amount: String,
     ///The datetime when this refund was created. This will be of the form `2006-01-02T15:04:05Z`
     pub created: chrono::DateTime<chrono::Utc>,
-    ///The failure reason if the event type for a refund is `"failed"` or `"returned"`. Null value otherwise.
+    ///The failure reason if the status for a refund is `"failed"` or `"returned"`. Null value otherwise.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub failure_reason: Option<TransferRefundFailure>,
-    ///Plaid’s unique identifier for a refund.
+    ///Plaid's unique identifier for a refund.
     pub id: String,
-    ///Plaid’s unique identifier for a Plaid Ledger Balance.
+    ///Plaid's unique identifier for a Plaid Ledger Balance.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ledger_id: Option<String>,
     /**The trace identifier for the transfer based on its network. This will only be set after the transfer has posted.
@@ -25,10 +25,15 @@ For `wire` transfers, this is the IMAD (Input Message Accountability Data) numbe
     /**The status of the refund.
 
 `pending`: A new refund was created; it is in the pending state.
+
 `posted`: The refund has been successfully submitted to the payment network.
+
 `settled`: Credits have been refunded to the Plaid linked account.
+
 `cancelled`: The refund was cancelled by the client.
+
 `failed`: The refund has failed.
+
 `returned`: The refund was returned.*/
     pub status: TransferRefundStatus,
     ///The ID of the transfer to refund.

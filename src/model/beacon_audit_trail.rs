@@ -3,7 +3,7 @@ use super::BeaconAuditTrailSource;
 ///Information about the last change made to the parent object specifying what caused the change as well as when it occurred.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct BeaconAuditTrail {
-    ///ID of the associated user. To retrieve the email address or other details of the person corresponding to this id, use `/dashboard_user/get`.
+    ///ID of the associated user. To retrieve the email address or other details of the person corresponding to this ID, use `/dashboard_user/get`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dashboard_user_id: Option<String>,
     /**A type indicating what caused a resource to be changed or updated.

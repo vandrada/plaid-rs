@@ -28,6 +28,7 @@ async fn main() {
             }),
             webhook: Some("your webhook".to_owned()),
         })
+        .user_id("your user id")
         .user_token("your user token")
         .await
         .unwrap();

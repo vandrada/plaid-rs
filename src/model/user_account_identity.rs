@@ -9,9 +9,7 @@ pub struct UserAccountIdentity {
     ///The user's date of birth.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub date_of_birth: Option<String>,
-    /**The user's email address.
-
-Note: email is currently not returned for users, and is an upcoming addition that will be live in early 2025.*/
+    ///The user's email address.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub email: Option<String>,
     ///The user's first name and last name.
@@ -20,10 +18,10 @@ Note: email is currently not returned for users, and is an upcoming addition tha
     ///The user's phone number in [E.164](https://en.wikipedia.org/wiki/E.164) format
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub phone_number: Option<String>,
-    ///The user's social security number.
+    ///The user's Social Security number.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ssn: Option<String>,
-    ///The last 4 digits of the user's social security number.
+    ///The last 4 digits of the user's Social Security number.
     #[serde(rename = "ssn_last_4")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ssn_last4: Option<String>,

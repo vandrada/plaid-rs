@@ -41,9 +41,9 @@ for FluentRequest<'a, TransferPlatformRequirementSubmitRequest> {
     }
 }
 impl crate::PlaidClient {
-    /**Submit onboarding requirements for Scaled Platform originators
+    /**Submit additional onboarding information on behalf of an originator
 
-The `/transfer/platform/requirement/submit` endpoint allows platforms to submit onboarding requirements for an originator as part of the Scaled Platform Transfer offering.
+Use the `/transfer/platform/requirement/submit` endpoint to submit additional onboarding information that is needed by Plaid to approve or decline the originator. See [Requirement type schema documentation](https://docs.google.com/document/d/1NEQkTD0sVK50iAQi6xHigrexDUxZ4QxXqSEfV_FFTiU/) for a list of requirement types and possible values.
 
 See endpoint docs at <https://plaid.com/docs/api/products/transfer/platform-payments/#transferplatformrequirementsubmit>.*/
     pub fn transfer_platform_requirement_submit(

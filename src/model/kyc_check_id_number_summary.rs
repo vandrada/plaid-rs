@@ -1,8 +1,16 @@
 use serde::{Serialize, Deserialize};
-use super::MatchSummaryCode;
+use super::{KycCheckSsaAnalysis, MatchSummaryCode};
 ///Result summary object specifying how the `id_number` field matched.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct KycCheckIdNumberSummary {
+    /**Results from a Social Security Administration (SSA) electronic Consent Based Social Security Number Verification (eCBSV) check.
+Null for non-US verifications or when no SSA check ran.
+
+SSA `match` and `no_match` override the proprietary result in `kyc_check.id_number.summary`.
+`is_deceased: true` sets that summary to `no_match`, regardless of the SSA match result.
+If SSA returns `no_data` without a deceased result, the summary keeps the proprietary result.*/
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ssa_verification: Option<KycCheckSsaAnalysis>,
     /**An enum indicating the match type between data provided by user and data checked against an external data source.
 
 

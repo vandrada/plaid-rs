@@ -1,8 +1,16 @@
 use serde::{Serialize, Deserialize};
-use super::{CraPartnerInsightsItem, CraPartnerInsightsPrism};
+use super::{
+    CraPartnerInsightsFicoResults, CraPartnerInsightsItem, CraPartnerInsightsPrism,
+};
 ///The Partner Insights report of the bank data for an end user.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct CraPartnerInsights {
+    ///Client-generated identifier, which can be used by lenders to track loan applications.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub client_report_id: Option<String>,
+    ///The calculated UltraFICO® scores returned as part of the Partner Insights report.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fico: Option<CraPartnerInsightsFicoResults>,
     ///The time when the Partner Insights report was generated.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub generated_time: Option<chrono::DateTime<chrono::Utc>>,

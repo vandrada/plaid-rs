@@ -3,13 +3,13 @@ use super::CreditPayStubAddress;
 ///An object representing a recipient used in both 1099-K and 1099-MISC tax documents.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct Credit1099Recipient {
-    ///Account number number of recipient.
+    ///Account number of recipient.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub account_number: Option<String>,
     ///Address on the pay stub.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub address: Option<CreditPayStubAddress>,
-    ///Checked if FACTA is a filing requirement.
+    ///Checked if FATCA is a filing requirement.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub facta_filing_requirement: Option<String>,
     ///Name of recipient.

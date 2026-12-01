@@ -18,4 +18,8 @@ pub enum CreditSessionBankIncomeStatus {
     NoDepositsFound,
     #[serde(rename = "USER_REPORTED_NO_INCOME")]
     UserReportedNoIncome,
+    #[serde(rename = "STARTED")]
+    Started,
+    #[serde(rename = "INTERNAL_ERROR")]
+    InternalError,
 }

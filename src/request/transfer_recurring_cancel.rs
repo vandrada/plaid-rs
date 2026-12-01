@@ -34,7 +34,7 @@ for FluentRequest<'a, TransferRecurringCancelRequest> {
 impl crate::PlaidClient {
     /**Cancel a recurring transfer.
 
-Use the `/transfer/recurring/cancel` endpoint to cancel a recurring transfer.  Scheduled transfer that hasn't been submitted to bank will be cancelled.
+Use the `/transfer/recurring/cancel` endpoint to cancel a recurring transfer.  A scheduled transfer that hasn't been submitted to the bank will be cancelled.
 
 See endpoint docs at <https://plaid.com/docs/api/products/transfer/recurring-transfers/#transferrecurringcancel>.*/
     pub fn transfer_recurring_cancel(

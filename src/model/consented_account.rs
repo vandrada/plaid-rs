@@ -3,7 +3,7 @@ use super::{AccountSubtype, AccountType};
 ///A financial institution account.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ConsentedAccount {
-    ///Plaid’s unique identifier for the account. Like all Plaid identifiers, the `account_id` is case sensitive.
+    ///Plaid's unique identifier for the account. Like all Plaid identifiers, the `account_id` is case sensitive.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub account_id: Option<String>,
     ///The last 2-4 alphanumeric characters of an account's official account number
@@ -25,6 +25,8 @@ pub struct ConsentedAccount {
 `depository:` Depository account
 
 `loan:` Loan account
+
+`payroll:` Payroll account
 
 `other:` Non-specified account type
 

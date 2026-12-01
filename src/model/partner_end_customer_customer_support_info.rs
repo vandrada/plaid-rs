@@ -1,9 +1,10 @@
 use serde::{Serialize, Deserialize};
-///This information is public. Users of your app will see this information when managing connections between your app and their bank accounts in Plaid Portal. Defaults to partner's customer support info if omitted.
+///This information is public. Users of your app will see this information when managing connections between your app and their bank accounts in Plaid Portal. Defaults to partner's customer support info if omitted. This field is mandatory for partners whose Plaid accounts were created after November 26, 2024 and will be mandatory for all partners by the 1033 compliance deadline.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct PartnerEndCustomerCustomerSupportInfo {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub contact_url: Option<String>,
+    ///This field is mandatory for partners whose Plaid accounts were created after November 26, 2024 and will be mandatory for all partners by the 1033 compliance deadline.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub email: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]

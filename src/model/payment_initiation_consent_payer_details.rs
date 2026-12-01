@@ -15,7 +15,7 @@ pub struct PaymentInitiationConsentPayerDetails {
     pub emails: Option<Vec<String>>,
     ///The name of the payer as it appears in their bank account
     pub name: String,
-    ///The counterparty's bank account numbers. Exactly one of IBAN or BACS data is required.
+    ///The payer's bank account numbers. Exactly one of IBAN or Bacs data is required.
     pub numbers: PaymentInitiationConsentPayerNumbers,
     ///The payer's phone numbers in E.164 format: +{countrycode}{number}
     #[serde(default, skip_serializing_if = "Option::is_none")]

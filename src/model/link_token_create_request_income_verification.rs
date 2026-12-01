@@ -7,7 +7,7 @@ use super::{
 ///Specifies options for initializing Link for use with the Income product. This field is required if `income_verification` is included in the `products` array.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct LinkTokenCreateRequestIncomeVerification {
-    /**An array of access tokens corresponding to Items that a user has previously connected with. Data from these institutions will be cross-referenced with document data received during the Document Income flow to help verify that the uploaded documents are accurate. If the `transactions` product was not initialized for these Items during link, it will be initialized after this Link session.
+    /**An array of access tokens corresponding to Items that a user has previously connected with. Data from these institutions will be cross-referenced with document data received during the Document Income flow to help verify that the uploaded documents are accurate. If the `transactions` product was not initialized for these Items during Link, it will be initialized after this Link session.
 
 This field should only be used with the `payroll` income source type.*/
     #[serde(default, skip_serializing_if = "Option::is_none")]

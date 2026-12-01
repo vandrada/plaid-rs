@@ -16,7 +16,7 @@ pub struct IdentityVerificationRetryRequestStepsObject {
     pub documentary_verification: bool,
     ///A boolean field specifying whether the new session should require or skip the `kyc_check` (Data Source Verification) step.
     pub kyc_check: bool,
-    ///A boolean field specifying whether the new session should require or skip the `selfie_check` step.
+    ///A boolean field specifying whether the new session should require or skip the `selfie_check` step. If a previous session has already passed the `selfie_check` step, the new selfie check will be a Selfie Reauthentication check, in which the selfie is tested for liveness and for consistency with the previous selfie.
     pub selfie_check: bool,
     ///A boolean field specifying whether the new session should require or skip the `verify_sms` step.
     pub verify_sms: bool,

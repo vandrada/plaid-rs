@@ -36,7 +36,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, TransferEventSyncReques
 impl crate::PlaidClient {
     /**Sync transfer events
 
-`/transfer/event/sync` allows you to request up to the next 25 transfer events that happened after a specific `event_id`. Use the `/transfer/event/sync` endpoint to guarantee you have seen all transfer events.
+`/transfer/event/sync` allows you to request up to the next 500 transfer events that happened after a specific `event_id`. Use the `/transfer/event/sync` endpoint to guarantee you have seen all transfer events.
 
 See endpoint docs at <https://plaid.com/docs/api/products/transfer/reading-transfers/#transfereventsync>.*/
     pub fn transfer_event_sync(

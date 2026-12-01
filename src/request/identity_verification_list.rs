@@ -6,14 +6,25 @@ use httpclient::InMemoryResponseExt;
 On request success, this will return a [`IdentityVerificationListResponse`].*/
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct IdentityVerificationListRequest {
-    pub client_user_id: String,
+    pub client_user_id: Option<String>,
     pub cursor: Option<String>,
     pub template_id: String,
+    pub user_id: Option<String>,
 }
 impl FluentRequest<'_, IdentityVerificationListRequest> {
+    ///Set the value of the client_user_id field.
+    pub fn client_user_id(mut self, client_user_id: &str) -> Self {
+        self.params.client_user_id = Some(client_user_id.to_owned());
+        self
+    }
     ///Set the value of the cursor field.
     pub fn cursor(mut self, cursor: &str) -> Self {
         self.params.cursor = Some(cursor.to_owned());
+        self
+    }
+    ///Set the value of the user_id field.
+    pub fn user_id(mut self, user_id: &str) -> Self {
+        self.params.user_id = Some(user_id.to_owned());
         self
     }
 }
@@ -27,14 +38,16 @@ for FluentRequest<'a, IdentityVerificationListRequest> {
         Box::pin(async move {
             let url = "/identity_verification/list";
             let mut r = self.client.client.post(url);
-            r = r
-                .json(
-                    serde_json::json!({ "client_user_id" : self.params.client_user_id }),
-                );
+            if let Some(ref unwrapped) = self.params.client_user_id {
+                r = r.json(serde_json::json!({ "client_user_id" : unwrapped }));
+            }
             if let Some(ref unwrapped) = self.params.cursor {
                 r = r.json(serde_json::json!({ "cursor" : unwrapped }));
             }
             r = r.json(serde_json::json!({ "template_id" : self.params.template_id }));
+            if let Some(ref unwrapped) = self.params.user_id {
+                r = r.json(serde_json::json!({ "user_id" : unwrapped }));
+            }
             r = self.client.authenticate(r);
             let res = r.await?;
             res.json().map_err(Into::into)
@@ -49,15 +62,15 @@ Filter and list Identity Verifications created by your account
 See endpoint docs at <https://plaid.com/docs/api/products/identity-verification/#identity_verificationlist>.*/
     pub fn identity_verification_list(
         &self,
-        client_user_id: &str,
         template_id: &str,
     ) -> FluentRequest<'_, IdentityVerificationListRequest> {
         FluentRequest {
             client: self,
             params: IdentityVerificationListRequest {
-                client_user_id: client_user_id.to_owned(),
+                client_user_id: None,
                 cursor: None,
                 template_id: template_id.to_owned(),
+                user_id: None,
             },
         }
     }

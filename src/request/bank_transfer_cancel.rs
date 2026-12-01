@@ -29,7 +29,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, BankTransferCancelReque
     }
 }
 impl crate::PlaidClient {
-    /**Cancel a bank transfer
+    /**(Deprecated) Cancel a bank transfer
 
 Use the `/bank_transfer/cancel` endpoint to cancel a bank transfer.  A transfer is eligible for cancelation if the `cancellable` property returned by `/bank_transfer/get` is `true`.
 

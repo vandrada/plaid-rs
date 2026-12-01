@@ -89,9 +89,7 @@ impl FluentRequest<'_, PartnerCustomerCreateRequest> {
         mut self,
         redirect_uris: impl IntoIterator<Item = impl AsRef<str>>,
     ) -> Self {
-        self
-            .params
-            .redirect_uris = Some(
+        self.params.redirect_uris = Some(
             redirect_uris.into_iter().map(|s| s.as_ref().to_owned()).collect(),
         );
         self

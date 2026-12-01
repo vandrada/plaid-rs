@@ -1,6 +1,6 @@
 use serde::{Serialize, Deserialize};
 use super::TransferRepaymentReturn;
-///Defines the response schema for `/transfer/repayments/return/list`
+///Defines the response schema for `/transfer/repayment/return/list`
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct TransferRepaymentReturnListResponse {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]

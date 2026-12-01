@@ -8,7 +8,7 @@ pub struct Scopes {
     ///Allow access to newly opened accounts as they are opened. If unset, defaults to `true`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_accounts: Option<bool>,
-    ///The product access being requested. Used to or disallow product access across all accounts. If unset, defaults to all products allowed.
+    ///The product access being requested. Used to allow or disallow product access across all accounts. If unset, defaults to all products allowed.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub product_access: Option<ProductAccess>,
 }

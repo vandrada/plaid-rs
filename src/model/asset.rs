@@ -3,7 +3,7 @@ use super::{AssetDetail, AssetHolder, AssetOwners, AssetTransactions, Validation
 ///Documentation not found in the MISMO model viewer and not provided by Freddie Mac.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Asset {
-    ///Details about an asset.
+    ///Details about an asset. In CRA reports, holdings-derived balances, `AssetRetirementIndicator`, and `AssetEmployerSponsoredIndicator` may be omitted when recent investment data was unavailable at report generation. The account's current and available balances remain included.
     #[serde(rename = "ASSET_DETAIL")]
     pub asset_detail: AssetDetail,
     ///Documentation not found in the MISMO model viewer and not provided by Freddie Mac.

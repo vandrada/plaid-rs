@@ -16,12 +16,14 @@ async fn main() {
         Some(ClientProvidedTransactionLocation { address : Some("your address"
         .to_owned()), city : Some("your city".to_owned()), country : Some("your country"
         .to_owned()), postal_code : Some("your postal code".to_owned()), region :
-        Some("your region".to_owned()) }), mcc : Some("your mcc".to_owned()) }
+        Some("your region".to_owned()) }), mcc : Some("your mcc".to_owned()), user_id :
+        Some("your user id".to_owned()) }
     ];
     let response = client
         .transactions_enrich(account_type, transactions)
         .options(TransactionsEnrichRequestOptions {
             include_legacy_category: Some(true),
+            personal_finance_category_version: Some(PersonalFinanceCategoryVersion::V1),
         })
         .await
         .unwrap();

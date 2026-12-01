@@ -1,8 +1,10 @@
 use serde::{Serialize, Deserialize};
-use super::TransferCapabilitiesGetRtp;
-///Contains the RTP network and types supported by the linked Item's institution.
+use super::{TransferCapabilitiesGetRfP, TransferCapabilitiesGetRtp};
+///Contains the RTP and RfP network and types supported by the linked Item's institution.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct InstitutionSupportedNetworks {
+    ///Contains the supported service types in RfP
+    pub rfp: TransferCapabilitiesGetRfP,
     ///Contains the supported service types in RTP
     pub rtp: TransferCapabilitiesGetRtp,
 }

@@ -1,11 +1,11 @@
 use serde::{Serialize, Deserialize};
-use super::{AccountBase, Holding, Item, Security};
+use super::{Holding, InvestmentAccount, Item, Security};
 ///InvestmentsHoldingsGetResponse defines the response schema for `/investments/holdings/get`
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct InvestmentsHoldingsGetResponse {
     ///The accounts associated with the Item
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub accounts: Vec<AccountBase>,
+    pub accounts: Vec<InvestmentAccount>,
     ///The holdings belonging to investment accounts associated with the Item. Details of the securities in the holdings are provided in the `securities` field.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub holdings: Vec<Holding>,

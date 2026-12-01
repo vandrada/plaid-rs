@@ -25,7 +25,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, CraLoansUnregisterReque
     }
 }
 impl crate::PlaidClient {
-    /**Unregister a list of loans.
+    /**Unregister a list of loans
 
 `/cra/loans/unregister` indicates the loans have reached a final status and no further updates are expected.
 

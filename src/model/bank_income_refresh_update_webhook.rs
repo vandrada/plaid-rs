@@ -1,6 +1,6 @@
 use serde::{Serialize, Deserialize};
 use super::WebhookEnvironmentValues;
-///Fired when a change to the user's income is detected. You should call `/credit/bank_income/refresh` to get updated income data for the user. To receive this webhook, subscribe in the [Dashboard](https://dashboard.plaid.com/developers/webhooks).
+///Fired when a change to the user's income is detected. To obtain refreshed Bank Income data, send the user through Link's update mode so they can confirm their income sources, or migrate to CRA Income Insights and call `/cra/check_report/create` for a backend refresh. To receive this webhook, subscribe in the [Dashboard](https://dashboard.plaid.com/developers/webhooks).
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct BankIncomeRefreshUpdateWebhook {
     ///The Plaid environment the webhook was sent from

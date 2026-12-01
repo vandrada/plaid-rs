@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-///The number of credits or debits out of the account. This field will only be included for depository accounts.
+///The number of inflow or outflow transactions on the account in one calendar month. This field will only be included for depository accounts.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct BaseReportNumberFlowInsights {
     ///The number of credits or debits out of the account for this time period.

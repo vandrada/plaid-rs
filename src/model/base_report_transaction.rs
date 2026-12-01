@@ -1,5 +1,7 @@
 use serde::{Serialize, Deserialize};
-use super::{BaseReportTransactionType, CreditCategory, Location};
+use super::{
+    BaseReportTransactionType, CreditCategory, Location, PersonalFinanceCategory,
+};
 ///A transaction on the Base Report
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct BaseReportTransaction {
@@ -26,23 +28,29 @@ See the [`taxonomy csv file`](https://plaid.com/documents/credit-category-taxono
     pub credit_category: Option<CreditCategory>,
     ///For pending transactions, the date that the transaction occurred; for posted transactions, the date that the transaction posted. Both dates are returned in an [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format ( `YYYY-MM-DD` ).
     pub date: chrono::NaiveDate,
-    ///The date on which the transaction took place, in IS0 8601 format.
+    ///The date on which the transaction took place, in ISO 8601 format.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub date_transacted: Option<String>,
     ///The ISO-4217 currency code of the transaction. Always `null` if `unofficial_currency_code` is non-null.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub iso_currency_code: Option<String>,
-    ///A representation of where a transaction took place
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub location: Option<Location>,
     ///The merchant name, as enriched by Plaid from the `name` field. This is typically a more human-readable version of the merchant counterparty in the transaction. For some bank transactions (such as checks or account transfers) where there is no meaningful merchant name, this value will be `null`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub merchant_name: Option<String>,
+    /**The merchant name or transaction description.
+
+Note: This is a legacy field that is not actively maintained. Use `merchant_name` instead for the merchant name.*/
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
     ///The string returned by the financial institution to describe the transaction.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub original_description: Option<String>,
     ///When `true`, identifies the transaction as pending or unsettled. Pending transaction details (name, type, amount, category ID) may change before they are settled.
     pub pending: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub personal_finance_category: Option<PersonalFinanceCategory>,
     ///The unique ID of the transaction. Like all Plaid identifiers, the `transaction_id` is case sensitive.
     pub transaction_id: String,
     /**`digital:` transactions that took place online.

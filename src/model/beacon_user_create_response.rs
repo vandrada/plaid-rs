@@ -5,7 +5,7 @@ use super::{BeaconAuditTrail, BeaconUserData, BeaconUserStatus};
 pub struct BeaconUserCreateResponse {
     ///Information about the last change made to the parent object specifying what caused the change as well as when it occurred.
     pub audit_trail: BeaconAuditTrail,
-    ///A unique ID that identifies the end user in your system. This ID can also be used to associate user-specific data from other Plaid products. Financial Account Matching requires this field and the `/link/token/create` `client_user_id` to be consistent. Personally identifiable information, such as an email address or phone number, should not be used in the `client_user_id`.
+    ///A unique ID that identifies the end user in your system. Either a `user_id` or the `client_user_id` must be provided. This ID can also be used to associate user-specific data from other Plaid products. Financial Account Matching requires this field and the `/link/token/create` `client_user_id` to be consistent. Personally identifiable information, such as an email address or phone number, should not be used in the `client_user_id`.
     pub client_user_id: String,
     ///An ISO8601 formatted timestamp.
     pub created_at: chrono::DateTime<chrono::Utc>,

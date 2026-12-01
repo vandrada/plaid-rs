@@ -17,9 +17,7 @@ impl FluentRequest<'_, AssetReportCreateRequest> {
         mut self,
         access_tokens: impl IntoIterator<Item = impl AsRef<str>>,
     ) -> Self {
-        self
-            .params
-            .access_tokens = Some(
+        self.params.access_tokens = Some(
             access_tokens.into_iter().map(|s| s.as_ref().to_owned()).collect(),
         );
         self

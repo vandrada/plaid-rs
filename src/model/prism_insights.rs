@@ -6,10 +6,13 @@ pub struct PrismInsights {
     ///The error returned by Prism for this product.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub error_reason: Option<String>,
-    ///The Insights Result object is a map of cash flow attributes, where the key is a string, and the value is a float or string.
+    ///The version of Prism Data's insights model used.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub model_version: Option<String>,
+    ///The Insights Result object is a map of cash flow attributes, where the key is a string, and the value is a float or string. For a full list of all ~2,000 attributes, contact your account manager. The attributes may vary depending on the Prism version used.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub result: Option<PrismInsightsResult>,
-    ///The version of Prism Data's insights model used.
+    ///The version of Prism Data's insights model used. This field is deprecated in favor of `model_version`.
     pub version: i64,
 }
 impl std::fmt::Display for PrismInsights {

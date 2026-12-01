@@ -2,7 +2,7 @@ use serde::{Serialize, Deserialize};
 ///Documentation not found in the MISMO model viewer and not provided by Freddie Mac.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct Status {
-    ///Satus Code.
+    ///Status Code.
     #[serde(rename = "StatusCode")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub status_code: Option<String>,

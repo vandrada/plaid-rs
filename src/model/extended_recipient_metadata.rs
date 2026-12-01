@@ -3,14 +3,14 @@ use super::FdxRecipientMetadata;
 ///Plaid and FDX-defined recipient metadata fields
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct ExtendedRecipientMetadata {
-    ///Recipient metadata fields that are defined by FDX
+    ///Recipient metadata fields that are defined by FDX.
     #[serde(flatten)]
     pub fdx_recipient_metadata: FdxRecipientMetadata,
-    ///The category that the recipient falls under
+    ///The category the recipient (application) falls under
     pub category: String,
-    ///The number of Data Partner consumers that are connected to the recipient for the specific Data Partner
+    ///The number of your customers connected to this recipient (application)
     pub connection_count: i64,
-    ///The date at which the recipient gained production access to Plaid
+    ///The date the recipient (application) gained production access to Plaid
     pub joined_date: chrono::NaiveDate,
 }
 impl std::fmt::Display for ExtendedRecipientMetadata {

@@ -5,7 +5,7 @@ use super::TransactionsCategoryRule;
 pub struct TransactionsRulesListResponse {
     ///A unique identifier for the request, which can be used for troubleshooting. This identifier, like all Plaid identifiers, is case sensitive.
     pub request_id: String,
-    ///A list of the Item's transaction rules
+    ///A list of the user's transaction rules
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub rules: Vec<TransactionsCategoryRule>,
 }

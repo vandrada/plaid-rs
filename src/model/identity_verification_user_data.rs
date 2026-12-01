@@ -18,10 +18,10 @@ Addresses from Hong Kong will not include postal code*/
     ///A valid email address. Must not have leading or trailing spaces and address must be RFC compliant. For more information, see [RFC 3696](https://datatracker.ietf.org/doc/html/rfc3696).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub email_address: Option<String>,
-    ///ID number submitted by the user, currently used only for the Identity Verification product. If the user has not submitted this data yet, this field will be `null`. Otherwise, both fields are guaranteed to be filled.
+    ///ID number submitted by the user. If the user has not submitted this data yet, this field will be `null`. Otherwise, both fields are guaranteed to be filled.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub id_number: Option<UserIdNumber>,
-    ///An IPv4 or IPV6 address.
+    ///An IPv4 or IPv6 address.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ip_address: Option<String>,
     ///The full name provided by the user. If the user has not submitted their name, this field will be null. Otherwise, both fields are guaranteed to be filled.

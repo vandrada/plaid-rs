@@ -28,8 +28,6 @@ pub enum Products {
     IdentityVerification,
     #[serde(rename = "transactions")]
     Transactions,
-    #[serde(rename = "transactions_refresh")]
-    TransactionsRefresh,
     #[serde(rename = "credit_details")]
     CreditDetails,
     #[serde(rename = "income")]
@@ -44,6 +42,8 @@ pub enum Products {
     Employment,
     #[serde(rename = "recurring_transactions")]
     RecurringTransactions,
+    #[serde(rename = "transactions_refresh")]
+    TransactionsRefresh,
     #[serde(rename = "signal")]
     Signal,
     #[serde(rename = "statements")]
@@ -64,8 +64,28 @@ pub enum Products {
     CraNetworkInsights,
     #[serde(rename = "cra_cashflow_insights")]
     CraCashflowInsights,
+    #[serde(rename = "cra_monitoring")]
+    CraMonitoring,
+    #[serde(rename = "cra_lend_score")]
+    CraLendScore,
+    #[serde(rename = "cra_plaid_credit_score")]
+    CraPlaidCreditScore,
+    #[serde(rename = "cra_qualify")]
+    CraQualify,
+    #[serde(rename = "cra_home_lending")]
+    CraHomeLending,
+    #[serde(rename = "cra_lend_score_complete")]
+    CraLendScoreComplete,
+    #[serde(rename = "cra_income_complete")]
+    CraIncomeComplete,
+    #[serde(rename = "cra_home_lending_voa")]
+    CraHomeLendingVoa,
     #[serde(rename = "layer")]
     Layer,
     #[serde(rename = "pay_by_bank")]
     PayByBank,
+    #[serde(rename = "protect_linked_bank")]
+    ProtectLinkedBank,
+    #[serde(rename = "protect_transactions")]
+    ProtectTransactions,
 }

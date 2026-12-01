@@ -11,10 +11,10 @@ pub struct ClientProvidedTransaction {
     pub account_type: Option<String>,
     ///The absolute value of the transaction (>= 0). When testing Enrich, note that `amount` data should be realistic. Unrealistic or inaccurate `amount` data may result in reduced quality output.
     pub amount: f64,
-    ///A unique account id used to group transactions for a given account, as a unique identifier from your application. Personally identifiable information, such as an email address or phone number, should not be used in the client_account_id.
+    ///A unique account id used to group transactions for a given account, as a unique identifier from your application. Personally identifiable information, such as an email address or phone number, should not be used in the `client_account_id`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub client_account_id: Option<String>,
-    ///A unique user id used to group transactions for a given user, as a unique identifier from your application. Personally identifiable information, such as an email address or phone number, should not be used in the client_user_id.
+    ///A unique user id used to group transactions for a given user, as a unique identifier from your application. Personally identifiable information, such as an email address or phone number, should not be used in the `client_user_id`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub client_user_id: Option<String>,
     ///The date the transaction posted, in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) (YYYY-MM-DD) format.
@@ -40,6 +40,9 @@ Use this field to pass in structured location information you may have about you
     ///Merchant category codes (MCCs) are four-digit numbers that describe a merchant's primary business activities.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub mcc: Option<String>,
+    ///The Plaid generated ID that identifies the end user for whom you would like to enrich transactions.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_id: Option<String>,
 }
 impl std::fmt::Display for ClientProvidedTransaction {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> Result<(), std::fmt::Error> {

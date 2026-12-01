@@ -1,11 +1,14 @@
 use serde::{Serialize, Deserialize};
 use super::{
-    SelfieAnalysisDocumentComparison, SelfieAnalysisFacialAnalysis,
+    SelfieAgeCheck, SelfieAnalysisDocumentComparison, SelfieAnalysisFacialAnalysis,
     SelfieAnalysisLivenessCheck,
 };
 ///High level descriptions of how the associated selfie was processed. If a selfie fails verification, the details in the `analysis` object should help clarify why the selfie was rejected.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SelfieAnalysis {
+    ///Age-estimation results from the selfie capture. This field is `null` when an age range could not be estimated from the selfie capture.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub age_check: Option<SelfieAgeCheck>,
     ///Information about the comparison between the selfie and the document (if documentary verification also ran).
     pub document_comparison: SelfieAnalysisDocumentComparison,
     ///Analysis of the facial features of the selfie when compared to the face in the uploaded document, if one is present.

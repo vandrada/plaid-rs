@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-///CreditPayrollIncomeParsingConfigUpdateResponse defines the response schema for `/credit/payroll_income/documents/update`.
+///CreditPayrollIncomeParsingConfigUpdateResponse defines the response schema for `/credit/payroll_income/parsing_config/update`.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct CreditPayrollIncomeParsingConfigUpdateResponse {
     ///A unique identifier for the request, which can be used for troubleshooting. This identifier, like all Plaid identifiers, is case sensitive.

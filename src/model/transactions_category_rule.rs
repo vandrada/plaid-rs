@@ -9,17 +9,23 @@ pub struct TransactionsCategoryRule {
     ///A unique identifier of the rule created
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
-    ///A unique identifier of the Item the rule was created for.
+    /**A personal finance detailed category.
+See the [taxonomy csv file](https://plaid.com/documents/pfc-taxonomy-all.csv) for a full list of personal finance categories.*/
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub item_id: Option<String>,
-    /**Personal finance category unique identifier.
-
-In the personal finance category taxonomy, this field is represented by the detailed category field.*/
+    pub pfc_detailed_category: Option<String>,
+    /**A personal finance primary category.
+See the [taxonomy csv file](https://plaid.com/documents/pfc-taxonomy-all.csv) for a full list of personal finance categories.*/
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub personal_finance_category: Option<String>,
+    pub pfc_primary_category: Option<String>,
     ///A representation of transactions rule details.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rule_details: Option<TransactionsRuleDetails>,
+    ///Date and time when a rule was last updated in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format ( `YYYY-MM-DDTHH:mm:ssZ` ).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub updated_at: Option<chrono::DateTime<chrono::Utc>>,
+    ///The Plaid-generated unique identifier for the end user this rule belongs to.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_id: Option<String>,
 }
 impl std::fmt::Display for TransactionsCategoryRule {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> Result<(), std::fmt::Error> {

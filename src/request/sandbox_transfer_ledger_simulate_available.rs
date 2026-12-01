@@ -7,6 +7,7 @@ On request success, this will return a [`SandboxTransferLedgerSimulateAvailableR
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SandboxTransferLedgerSimulateAvailableRequest {
     pub ledger_id: Option<String>,
+    pub originator_client_id: Option<String>,
     pub test_clock_id: Option<String>,
     pub webhook: Option<String>,
 }
@@ -14,6 +15,11 @@ impl FluentRequest<'_, SandboxTransferLedgerSimulateAvailableRequest> {
     ///Set the value of the ledger_id field.
     pub fn ledger_id(mut self, ledger_id: &str) -> Self {
         self.params.ledger_id = Some(ledger_id.to_owned());
+        self
+    }
+    ///Set the value of the originator_client_id field.
+    pub fn originator_client_id(mut self, originator_client_id: &str) -> Self {
+        self.params.originator_client_id = Some(originator_client_id.to_owned());
         self
     }
     ///Set the value of the test_clock_id field.
@@ -40,6 +46,9 @@ for FluentRequest<'a, SandboxTransferLedgerSimulateAvailableRequest> {
             if let Some(ref unwrapped) = self.params.ledger_id {
                 r = r.json(serde_json::json!({ "ledger_id" : unwrapped }));
             }
+            if let Some(ref unwrapped) = self.params.originator_client_id {
+                r = r.json(serde_json::json!({ "originator_client_id" : unwrapped }));
+            }
             if let Some(ref unwrapped) = self.params.test_clock_id {
                 r = r.json(serde_json::json!({ "test_clock_id" : unwrapped }));
             }
@@ -65,6 +74,7 @@ See endpoint docs at <https://plaid.com/docs/api/sandbox/#sandboxtransferledgers
             client: self,
             params: SandboxTransferLedgerSimulateAvailableRequest {
                 ledger_id: None,
+                originator_client_id: None,
                 test_clock_id: None,
                 webhook: None,
             },

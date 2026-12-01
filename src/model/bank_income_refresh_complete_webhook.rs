@@ -1,6 +1,6 @@
 use serde::{Serialize, Deserialize};
 use super::{BankIncomeRefreshCompleteResult, WebhookEnvironmentValues};
-///Fired when a refreshed bank income report has finished generating or failed to generate, triggered by calling `/credit/bank_income/refresh`. To get this webhook, subscribe via the [Dashboard](https://dashboard.plaid.com/developers/webhooks).
+///Fired when a refreshed bank income report has finished generating or failed to generate. To obtain refreshed Bank Income data, send the user through Link's update mode, or migrate to CRA Income Insights and call `/cra/check_report/create` for a backend refresh. To get this webhook, subscribe via the [Dashboard](https://dashboard.plaid.com/developers/webhooks).
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct BankIncomeRefreshCompleteWebhook {
     ///The Plaid environment the webhook was sent from

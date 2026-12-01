@@ -6,7 +6,11 @@ async fn main() {
     let client = PlaidClient::from_env();
     let response = client
         .cra_check_report_network_insights_get()
+        .options(CraCheckReportNetworkInsightsGetOptions {
+            network_insights_version: Some(NetworkInsightsVersion::Ni1),
+        })
         .third_party_user_token("your third party user token")
+        .user_id("your user id")
         .user_token("your user token")
         .await
         .unwrap();

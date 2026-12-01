@@ -3,10 +3,10 @@ use super::Issue;
 ///IssuesGetResponse defines the response schema for `/issues/get`.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct IssuesGetResponse {
-    ///Information on an issue encountered with financial institutions interactions with financial institutions during Linking.
+    ///Information on an issue encountered with financial institution interactions during Linking.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub issue: Option<Issue>,
-    ///A unique identifier for the API request.
+    ///A unique identifier for the request, which can be used for troubleshooting. This identifier, like all Plaid identifiers, is case sensitive.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub request_id: Option<String>,
 }

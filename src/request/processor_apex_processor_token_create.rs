@@ -27,7 +27,7 @@ for FluentRequest<'a, ProcessorApexProcessorTokenCreateRequest> {
     }
 }
 impl crate::PlaidClient {
-    /**Create Apex bank account token
+    /**Create Apex processor token
 
 Used to create a token suitable for sending to Apex to enable Plaid-Apex integrations.
 

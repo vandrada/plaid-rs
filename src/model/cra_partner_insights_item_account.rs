@@ -3,7 +3,7 @@ use super::{
     CraPartnerInsightsItemAccountMetadata, CreditBankIncomeAccountType,
     DepositoryAccountSubtype, Owner,
 };
-///Account data corresponding to the item from which Partner Insights were generated from
+///Account data corresponding to the Item from which Partner Insights were generated.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CraPartnerInsightsItemAccount {
     /**Plaid's unique identifier for the account. This value will not change unless Plaid can't reconcile the account with the data returned by the financial institution. This may occur, for example, when the name of the account changes. If this happens a new `account_id` will be assigned to the account.
@@ -14,8 +14,7 @@ Like all Plaid identifiers, the `account_id` is case sensitive.*/
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub account_id: Option<String>,
     /**The last 2-4 alphanumeric characters of an account's official account number.
-Note that the mask may be non-unique between an Item's accounts, and it may also
-not match the mask that the bank displays to the user.*/
+Note that the mask may be non-unique between an Item's accounts, and it may also not match the mask that the bank displays to the user.*/
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub mask: Option<String>,
     ///An object containing metadata about the extracted account.

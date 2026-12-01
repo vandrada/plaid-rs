@@ -25,7 +25,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, CraLoansRegisterRequest
     }
 }
 impl crate::PlaidClient {
-    /**Register a list of loans to their applicants.
+    /**Register a list of loans to their applicants
 
 `/cra/loans/register` registers a list of loans to their applicants.
 

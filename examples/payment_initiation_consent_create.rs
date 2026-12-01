@@ -53,6 +53,7 @@ async fn main() {
         })
         .scopes(vec![PaymentInitiationConsentScope::MeToMe])
         .type_(PaymentInitiationConsentType::Sweeping)
+        .user_id("your user id")
         .await
         .unwrap();
     println!("{:#?}", response);

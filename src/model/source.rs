@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-///A type indicating whether a dashboard user, an API-based user, or Plaid last touched this object.
+///A type indicating who or what last touched this object. `dashboard`, `link`, and `api` indicate the originating surface; `system` indicates Plaid. `retro` indicates a screening created retroactively via a bulk screening creation.
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub enum Source {
     #[serde(rename = "dashboard")]
@@ -10,4 +10,6 @@ pub enum Source {
     Api,
     #[serde(rename = "system")]
     System,
+    #[serde(rename = "retro")]
+    Retro,
 }

@@ -120,7 +120,7 @@ for FluentRequest<'a, TransferRecurringCreateRequest> {
 impl crate::PlaidClient {
     /**Create a recurring transfer
 
-Use the `/transfer/recurring/create` endpoint to initiate a new recurring transfer. This capability is not currently supported for Transfer UI or Platform Payments (beta) customers.
+Use the `/transfer/recurring/create` endpoint to initiate a new recurring transfer. This capability is not currently supported for Transfer UI or Transfer for Platforms (beta) customers.
 
 See endpoint docs at <https://plaid.com/docs/api/products/transfer/recurring-transfers/#transferrecurringcreate>.*/
     pub fn transfer_recurring_create(

@@ -10,12 +10,18 @@ pub struct SandboxPublicTokenCreateRequest {
     pub initial_products: Vec<Products>,
     pub institution_id: String,
     pub options: Option<SandboxPublicTokenCreateRequestOptions>,
+    pub user_id: Option<String>,
     pub user_token: Option<String>,
 }
 impl FluentRequest<'_, SandboxPublicTokenCreateRequest> {
     ///Set the value of the options field.
     pub fn options(mut self, options: SandboxPublicTokenCreateRequestOptions) -> Self {
         self.params.options = Some(options);
+        self
+    }
+    ///Set the value of the user_id field.
+    pub fn user_id(mut self, user_id: &str) -> Self {
+        self.params.user_id = Some(user_id.to_owned());
         self
     }
     ///Set the value of the user_token field.
@@ -47,6 +53,9 @@ for FluentRequest<'a, SandboxPublicTokenCreateRequest> {
             if let Some(ref unwrapped) = self.params.options {
                 r = r.json(serde_json::json!({ "options" : unwrapped }));
             }
+            if let Some(ref unwrapped) = self.params.user_id {
+                r = r.json(serde_json::json!({ "user_id" : unwrapped }));
+            }
             if let Some(ref unwrapped) = self.params.user_token {
                 r = r.json(serde_json::json!({ "user_token" : unwrapped }));
             }
@@ -73,6 +82,7 @@ See endpoint docs at <https://plaid.com/docs/api/sandbox/#sandboxpublic_tokencre
                 initial_products,
                 institution_id: institution_id.to_owned(),
                 options: None,
+                user_id: None,
                 user_token: None,
             },
         }

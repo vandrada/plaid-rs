@@ -5,7 +5,9 @@ use serde::{Serialize, Deserialize};
 
 `ACTIVE`: The wallet is active and ready to send money to and receive money from.
 
-`CLOSED`: The wallet is closed. Any transactions made to or from this wallet will error.*/
+`CLOSED`: The wallet is closed. Transactions to or from this wallet will fail.
+
+`BLOCKED`: The wallet is blocked by the payment provider. Transactions to or from this wallet will fail.*/
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub enum WalletStatus {
     #[serde(rename = "UNKNOWN")]
@@ -14,4 +16,6 @@ pub enum WalletStatus {
     Active,
     #[serde(rename = "CLOSED")]
     Closed,
+    #[serde(rename = "BLOCKED")]
+    Blocked,
 }

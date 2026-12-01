@@ -1,8 +1,11 @@
 use serde::{Serialize, Deserialize};
-use super::ProxyType;
+use super::{ProxyType, RiskLevel};
 ///Result summary object specifying values for `device` attributes of risk check.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RiskCheckDevice {
+    ///List of factors, when available, that contribute towards the risk level of the given risk check type.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub factors: Option<Vec<String>>,
     /**An enum indicating whether a network proxy is present and if so what type it is.
 
 `none_detected` indicates the user is not on a detectable proxy network.
@@ -22,6 +25,9 @@ pub struct RiskCheckDevice {
     ///UTC offset of the timezone associated with the IP address.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ip_timezone_offset: Option<String>,
+    ///Risk level for the given risk check type.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub risk_level: Option<RiskLevel>,
 }
 impl std::fmt::Display for RiskCheckDevice {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> Result<(), std::fmt::Error> {

@@ -13,6 +13,7 @@ pub struct SignalDecisionReportRequest {
     pub decision_outcome: Option<SignalDecisionOutcome>,
     pub initiated: bool,
     pub payment_method: Option<SignalPaymentMethod>,
+    pub submitted_at: Option<chrono::DateTime<chrono::Utc>>,
 }
 impl FluentRequest<'_, SignalDecisionReportRequest> {
     ///Set the value of the amount_instantly_available field.
@@ -36,6 +37,11 @@ impl FluentRequest<'_, SignalDecisionReportRequest> {
     ///Set the value of the payment_method field.
     pub fn payment_method(mut self, payment_method: SignalPaymentMethod) -> Self {
         self.params.payment_method = Some(payment_method);
+        self
+    }
+    ///Set the value of the submitted_at field.
+    pub fn submitted_at(mut self, submitted_at: chrono::DateTime<chrono::Utc>) -> Self {
+        self.params.submitted_at = Some(submitted_at);
         self
     }
 }
@@ -68,6 +74,9 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, SignalDecisionReportReq
             if let Some(ref unwrapped) = self.params.payment_method {
                 r = r.json(serde_json::json!({ "payment_method" : unwrapped }));
             }
+            if let Some(ref unwrapped) = self.params.submitted_at {
+                r = r.json(serde_json::json!({ "submitted_at" : unwrapped }));
+            }
             r = self.client.authenticate(r);
             let res = r.await?;
             res.json().map_err(Into::into)
@@ -77,7 +86,11 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, SignalDecisionReportReq
 impl crate::PlaidClient {
     /**Report whether you initiated an ACH transaction
 
-After calling `/signal/evaluate`, call `/signal/decision/report` to report whether the transaction was initiated.
+After you call `/signal/evaluate`, Plaid will normally infer the outcome from your Signal Rules. However, if you are not using Signal Rules, if the Signal Rules outcome was `REVIEW`, or if you take a different action than the one determined by the Signal Rules, you will need to call `/signal/decision/report`. This helps improve Signal Transaction Score accuracy for your account and is necessary for proper functioning of the rule performance and rule tuning capabilities in the Dashboard. If your effective decision changes after calling `/signal/decision/report` (for example, you indicated that you accepted a transaction, but later on, your payment processor rejected it, so it was never initiated), call `/signal/decision/report` again for the transaction to correct Plaid's records.
+
+If you are using Plaid Transfer as your payment processor, you also do not need to call `/signal/decision/report`, as Plaid can infer outcomes from your Transfer activity.
+
+If using a Balance-only ruleset, this endpoint will not impact scores (Balance does not use scores), but is necessary to view accurate transaction outcomes and tune rule logic in the Dashboard.
 
 See endpoint docs at <https://plaid.com/docs/api/products/signal#signaldecisionreport>.*/
     pub fn signal_decision_report(
@@ -94,6 +107,7 @@ See endpoint docs at <https://plaid.com/docs/api/products/signal#signaldecisionr
                 decision_outcome: None,
                 initiated,
                 payment_method: None,
+                submitted_at: None,
             },
         }
     }

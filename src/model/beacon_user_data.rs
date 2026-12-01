@@ -23,7 +23,7 @@ Addresses from Hong Kong will not include a postal code*/
     ///The ID number associated with a Beacon User.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub id_number: Option<BeaconUserIdNumber>,
-    ///An IPv4 or IPV6 address.
+    ///An IPv4 or IPv6 address.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ip_address: Option<String>,
     ///The full name for a given Beacon User.

@@ -6,9 +6,9 @@ pub struct TransferMetricsGetResponse {
     ///Details regarding authorization usage.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub authorization_usage: Option<TransferMetricsGetAuthorizationUsage>,
-    ///Sum of dollar amount of credit transfers in last 24 hours (decimal string with two digits of precision e.g. "10.00").
+    ///Sum of dollar amount of credit transfers created so far in the current day, Eastern Time (decimal string with two digits of precision e.g. "10.00").
     pub daily_credit_transfer_volume: String,
-    ///Sum of dollar amount of debit transfers in last 24 hours (decimal string with two digits of precision e.g. "10.00").
+    ///Sum of dollar amount of debit transfers created so far in the current day, Eastern Time (decimal string with two digits of precision e.g. "10.00").
     pub daily_debit_transfer_volume: String,
     ///The currency of the dollar amount, e.g. "USD".
     pub iso_currency_code: String,

@@ -6,9 +6,15 @@ use httpclient::InMemoryResponseExt;
 On request success, this will return a [`CreditPayrollIncomeRiskSignalsGetResponse`].*/
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CreditPayrollIncomeRiskSignalsGetRequest {
+    pub user_id: Option<String>,
     pub user_token: Option<String>,
 }
 impl FluentRequest<'_, CreditPayrollIncomeRiskSignalsGetRequest> {
+    ///Set the value of the user_id field.
+    pub fn user_id(mut self, user_id: &str) -> Self {
+        self.params.user_id = Some(user_id.to_owned());
+        self
+    }
     ///Set the value of the user_token field.
     pub fn user_token(mut self, user_token: &str) -> Self {
         self.params.user_token = Some(user_token.to_owned());
@@ -25,6 +31,9 @@ for FluentRequest<'a, CreditPayrollIncomeRiskSignalsGetRequest> {
         Box::pin(async move {
             let url = "/credit/payroll_income/risk_signals/get";
             let mut r = self.client.client.post(url);
+            if let Some(ref unwrapped) = self.params.user_id {
+                r = r.json(serde_json::json!({ "user_id" : unwrapped }));
+            }
             if let Some(ref unwrapped) = self.params.user_token {
                 r = r.json(serde_json::json!({ "user_token" : unwrapped }));
             }
@@ -50,6 +59,7 @@ See endpoint docs at <https://plaid.com/docs/api/products/income/#creditpayroll_
         FluentRequest {
             client: self,
             params: CreditPayrollIncomeRiskSignalsGetRequest {
+                user_id: None,
                 user_token: None,
             },
         }

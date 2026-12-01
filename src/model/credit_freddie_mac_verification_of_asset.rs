@@ -6,7 +6,7 @@ use super::{
 ///Documentation not found in the MISMO model viewer and not provided by Freddie Mac.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CreditFreddieMacVerificationOfAsset {
-    ///Information about an report identifier and a report name.
+    ///Information about a report identifier and a report name.
     #[serde(rename = "REPORTING_INFORMATION")]
     pub reporting_information: CreditFreddieMacReportingInformation,
     ///A collection of details related to a fulfillment service or product in terms of request, process and result.

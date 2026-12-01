@@ -3,7 +3,8 @@ use serde::{Serialize, Deserialize};
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct IncomeSourcesCounts {
     ///The number of income sources detected at the subscription date
-    pub baseline_count: f64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub baseline_count: Option<f64>,
     ///The number of income sources currently detected
     pub current_count: f64,
 }

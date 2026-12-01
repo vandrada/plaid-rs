@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-///Insights into a user’s top merchants.
+///Insights into a user's top merchants.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct MerchantInsights {
     ///A unique, stable, Plaid-generated id that maps to the merchant.

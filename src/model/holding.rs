@@ -1,4 +1,5 @@
 use serde::{Serialize, Deserialize};
+use super::HoldingTaxLot;
 ///A securities holding at an institution.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct Holding {
@@ -8,7 +9,8 @@ pub struct Holding {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub cost_basis: Option<f64>,
     ///The last price given by the institution for this security.
-    pub institution_price: f64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub institution_price: Option<f64>,
     ///The date at which `institution_price` was current.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub institution_price_as_of: Option<chrono::NaiveDate>,
@@ -18,17 +20,22 @@ This field is returned for select financial institutions and comes as provided b
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub institution_price_datetime: Option<chrono::DateTime<chrono::Utc>>,
     ///The value of the holding, as reported by the institution.
-    pub institution_value: f64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub institution_value: Option<f64>,
     ///The ISO-4217 currency code of the holding. Always `null` if `unofficial_currency_code` is non-`null`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub iso_currency_code: Option<String>,
     ///The total quantity of the asset held, as reported by the financial institution. If the security is an option, `quantity` will reflect the total number of options (typically the number of contracts multiplied by 100), not the number of contracts.
-    pub quantity: f64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub quantity: Option<f64>,
     ///The Plaid `security_id` associated with the holding. Security data is not specific to a user's account; any user who held the same security at the same financial institution at the same time would have identical security data. The `security_id` for the same security will typically be the same across different institutions, but this is not guaranteed. The `security_id` does not typically change, but may change if inherent details of the security change due to a corporate action, for example, in the event of a ticker symbol change or CUSIP change.
     pub security_id: String,
+    ///Per-lot acquisition data for this holding. An empty array indicates that lot-level data is unavailable for this response.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub tax_lots: Vec<HoldingTaxLot>,
     /**The unofficial currency code associated with the holding. Always `null` if `iso_currency_code` is non-`null`. Unofficial currency codes are used for currencies that do not have official ISO currency codes, such as cryptocurrencies and the currencies of certain countries.
 
-See the [currency code schema](https://plaid.com/docs/api/accounts#currency-code-schema) for a full listing of supported `iso_currency_code`s.*/
+See the [currency code schema](https://plaid.com/docs/api/accounts#currency-code-schema) for a full listing of supported `unofficial_currency_code`s.*/
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub unofficial_currency_code: Option<String>,
     ///The total quantity of vested assets held, as reported by the financial institution. Vested assets are only associated with [equities](https://plaid.com/docs/api/products/investments/#investments-holdings-get-response-securities-type).

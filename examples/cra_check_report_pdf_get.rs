@@ -8,6 +8,7 @@ async fn main() {
         .cra_check_report_pdf_get()
         .add_ons(vec![CraPdfAddOns::CraIncomeInsights])
         .third_party_user_token("your third party user token")
+        .user_id("your user id")
         .user_token("your user token")
         .await
         .unwrap();

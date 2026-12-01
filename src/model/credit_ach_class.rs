@@ -3,9 +3,9 @@ use serde::{Serialize, Deserialize};
 
 `"ccd"` - Corporate Credit or Debit - fund transfer between two corporate bank accounts
 
-`"ppd"` - Prearranged Payment or Deposit - the transfer is part of a pre-existing relationship with a consumer, eg. bill payment
+`"ppd"` - Prearranged Payment or Deposit - The transfer is part of a pre-existing relationship with a consumer. Authorization was obtained in writing either in person or via an electronic document signing, e.g. Docusign, by the consumer. Can be used for credits or debits.
 
-`"web"` - A credit Entry initiated by or on behalf of a holder of a Consumer Account that is intended for a Consumer Account of a Receiver*/
+`"web"` - Internet-Initiated Entry. The transfer debits a consumer's bank account. Authorization from the consumer is obtained over the Internet (e.g. a web or mobile application). Can be used for single debits or recurring debits.*/
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub enum CreditAchClass {
     #[serde(rename = "ccd")]

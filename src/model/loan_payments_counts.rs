@@ -3,7 +3,8 @@ use serde::{Serialize, Deserialize};
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct LoanPaymentsCounts {
     ///The number of loan payments made in the 30 days before the subscription date
-    pub baseline_count: f64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub baseline_count: Option<f64>,
     ///The current number of loan payments made in the last 30 days
     pub current_count: f64,
 }

@@ -9,6 +9,8 @@ The `report` field in the response contains a subset of information from the ori
 pub struct BeaconReportSyndication {
     ///Analysis of which fields matched between the originally reported Beacon User and the Beacon User that the report was syndicated to.
     pub analysis: BeaconReportSyndicationAnalysis,
+    ///ID of the associated Beacon User.
+    pub beacon_user_id: String,
     ///ID of the associated Beacon Report Syndication.
     pub id: String,
     /**A subset of information from a Beacon Report that has been syndicated to a matching Beacon User in your program.

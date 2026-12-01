@@ -6,9 +6,21 @@ use httpclient::InMemoryResponseExt;
 On request success, this will return a [`()`].*/
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CreditBankIncomePdfGetRequest {
-    pub user_token: String,
+    pub user_id: Option<String>,
+    pub user_token: Option<String>,
 }
-impl FluentRequest<'_, CreditBankIncomePdfGetRequest> {}
+impl FluentRequest<'_, CreditBankIncomePdfGetRequest> {
+    ///Set the value of the user_id field.
+    pub fn user_id(mut self, user_id: &str) -> Self {
+        self.params.user_id = Some(user_id.to_owned());
+        self
+    }
+    ///Set the value of the user_token field.
+    pub fn user_token(mut self, user_token: &str) -> Self {
+        self.params.user_token = Some(user_token.to_owned());
+        self
+    }
+}
 impl<'a> ::std::future::IntoFuture for FluentRequest<'a, CreditBankIncomePdfGetRequest> {
     type Output = httpclient::InMemoryResult<()>;
     type IntoFuture = ::futures::future::BoxFuture<'a, Self::Output>;
@@ -16,7 +28,12 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, CreditBankIncomePdfGetR
         Box::pin(async move {
             let url = "/credit/bank_income/pdf/get";
             let mut r = self.client.client.post(url);
-            r = r.json(serde_json::json!({ "user_token" : self.params.user_token }));
+            if let Some(ref unwrapped) = self.params.user_id {
+                r = r.json(serde_json::json!({ "user_id" : unwrapped }));
+            }
+            if let Some(ref unwrapped) = self.params.user_token {
+                r = r.json(serde_json::json!({ "user_token" : unwrapped }));
+            }
             r = self.client.authenticate(r);
             let res = r.await?;
             res.json().map_err(Into::into)
@@ -31,12 +48,12 @@ impl crate::PlaidClient {
 See endpoint docs at <https://plaid.com/docs/api/products/income/#creditbank_incomepdfget>.*/
     pub fn credit_bank_income_pdf_get(
         &self,
-        user_token: &str,
     ) -> FluentRequest<'_, CreditBankIncomePdfGetRequest> {
         FluentRequest {
             client: self,
             params: CreditBankIncomePdfGetRequest {
-                user_token: user_token.to_owned(),
+                user_id: None,
+                user_token: None,
             },
         }
     }

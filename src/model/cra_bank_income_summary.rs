@@ -1,6 +1,6 @@
 use serde::{Serialize, Deserialize};
 use super::{CraBankIncomeHistoricalSummary, CreditAmountWithCurrency};
-///Summary for income across all income sources and items (max history of 730 days).
+///This is a V1 (II1) schema. For the V2 (II2) equivalent, use `CraIncomeInsightsUserSummary`. Summary for income across all income sources and items (max history of 730 days).
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct CraBankIncomeSummary {
     /**The latest date in which all income sources identified by Plaid appear in the user's account.
@@ -13,16 +13,16 @@ The date will be returned in an ISO 8601 format (YYYY-MM-DD).*/
     ///The predicted average monthly income amount for the income source(s).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub forecasted_average_monthly_income: Option<Vec<CreditAmountWithCurrency>>,
-    ///An estimate of the annual gross income based on the historical net amount and income category for the income source(s).
+    ///An estimate of the annual gross income for the income source, calculated by multiplying the `historical_average_monthly_gross_income` by 12.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub historical_annual_gross_income: Option<Vec<CreditAmountWithCurrency>>,
-    ///The annual income amount estimated based on the historical data for the income source(s).
+    ///An estimate of the annual net income for the income source, calculated by multiplying the `historical_average_monthly_income` by 12.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub historical_annual_income: Option<Vec<CreditAmountWithCurrency>>,
-    ///An estimate of the average gross monthly income based on the historical net amount and income category for the income source(s).
+    ///An estimate of the average gross monthly income based on the historical net amount and income category for the income source(s). The average monthly income is calculated based on the lifetime of the income stream, rather than the entire historical period included in the scope of the report.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub historical_average_monthly_gross_income: Option<Vec<CreditAmountWithCurrency>>,
-    ///The average monthly income amount estimated based on the historical data for the income source(s).
+    ///The average monthly income amount estimated based on the historical data for the income source(s). The average monthly income is calculated based on the lifetime of the income stream, rather than the entire historical period included in the scope of the report.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub historical_average_monthly_income: Option<Vec<CreditAmountWithCurrency>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]

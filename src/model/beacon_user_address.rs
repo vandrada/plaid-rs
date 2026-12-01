@@ -8,14 +8,14 @@ Addresses from the United Kingdom will not include a region
 Addresses from Hong Kong will not include a postal code*/
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct BeaconUserAddress {
-    ///City from the end user's address. A string with at least one non-whitespace alphabetical character, with a max length of 100 characters."
+    ///City from the address. A string with at least one non-whitespace alphabetical character, with a max length of 100 characters.
     pub city: String,
     ///Valid, capitalized, two-letter ISO code representing the country of this object. Must be in ISO 3166-1 alpha-2 form.
     pub country: String,
     ///The postal code for the associated address. Between 2 and 10 alphanumeric characters. For US-based addresses this must be 5 numeric digits.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub postal_code: Option<String>,
-    ///An ISO 3166-2 subdivision code. Related terms would be "state", "province", "prefecture", "zone", "subdivision", etc.
+    ///A subdivision code. "Subdivision" is a generic term for "state", "province", "prefecture", "zone", etc. For the list of valid codes, see [country subdivision codes](https://plaid.com/documents/country_subdivision_codes.json). Country prefixes are omitted, since they are inferred from the `country` field.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub region: Option<String>,
     ///The primary street portion of an address. If an address is provided, this field will always be filled. A string with at least one non-whitespace alphabetical character, with a max length of 80 characters.

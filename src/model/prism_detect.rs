@@ -1,0 +1,25 @@
+use serde::{Serialize, Deserialize};
+use super::PrismCashScoreMetadata;
+///The data from the CashScore® Detect product returned by Prism Data.
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+pub struct PrismDetect {
+    ///The error returned by Prism for this product.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub error_reason: Option<String>,
+    ///An object containing metadata about the provided transactions.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<PrismCashScoreMetadata>,
+    ///The version of Prism Data's CashScore® Detect model used.
+    pub model_version: String,
+    ///The reasons for an individual having risk according to the CashScore® Detect score.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reason_codes: Option<Vec<String>>,
+    ///The score returned by Prism Data. Ranges from 1-999, with higher score indicating lower risk.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub score: Option<i64>,
+}
+impl std::fmt::Display for PrismDetect {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> Result<(), std::fmt::Error> {
+        write!(f, "{}", serde_json::to_string(self).unwrap())
+    }
+}

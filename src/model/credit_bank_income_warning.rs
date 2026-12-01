@@ -9,10 +9,15 @@ pub struct CreditBankIncomeWarning {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub cause: Option<CreditBankIncomeCause>,
     /**The warning code identifies a specific kind of warning.
+
 `IDENTITY_UNAVAILABLE`: Unable to extract identity for the Item
+
 `TRANSACTIONS_UNAVAILABLE`: Unable to extract transactions for the Item
+
 `ITEM_UNAPPROVED`: User exited flow before giving permission to share data for the Item
+
 `REPORT_DELETED`: Report deleted due to customer or consumer request
+
 `DATA_UNAVAILABLE`: No relevant data was found for the Item*/
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub warning_code: Option<CreditBankIncomeWarningCode>,

@@ -1,13 +1,13 @@
 use serde::{Serialize, Deserialize};
 use super::{CraBankIncomeCompleteResult, WebhookEnvironmentValues};
-///Fired when a bank income report has finished generating or failed to generate, triggered by calling `/cra/bank_income/get`.
+///Fired when a bank income report has finished generating or failed to generate, triggered by calling `/credit/bank_income/get`.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CraBankIncomeCompleteWebhook {
     ///The Plaid environment the webhook was sent from
     pub environment: WebhookEnvironmentValues,
     /**The result of the bank income report generation
 
-`SUCCESS`: The bank income report was successfully generated and can be retrieved via `/cra/bank_income/get`.
+`SUCCESS`: The bank income report was successfully generated and can be retrieved via `/credit/bank_income/get`.
 
 `FAILURE`: The bank income report failed to be generated*/
     #[serde(default, skip_serializing_if = "Option::is_none")]

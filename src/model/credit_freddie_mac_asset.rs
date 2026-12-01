@@ -1,17 +1,21 @@
 use serde::{Serialize, Deserialize};
 use super::{
-    AssetDetail, AssetHolder, AssetOwners, CreditFreddieMacAssetTransactions,
-    ValidationSources,
+    AssetDetail, AssetHolder, AssetHoldings, AssetOwners,
+    CreditFreddieMacAssetTransactions, ValidationSources,
 };
 ///Documentation not found in the MISMO model viewer and not provided by Freddie Mac.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CreditFreddieMacAsset {
-    ///Details about an asset.
+    ///Details about an asset. In CRA reports, holdings-derived balances, `AssetRetirementIndicator`, and `AssetEmployerSponsoredIndicator` may be omitted when recent investment data was unavailable at report generation. The account's current and available balances remain included.
     #[serde(rename = "ASSET_DETAIL")]
     pub asset_detail: AssetDetail,
     ///Documentation not found in the MISMO model viewer and not provided by Freddie Mac.
     #[serde(rename = "ASSET_HOLDER")]
     pub asset_holder: AssetHolder,
+    ///Documentation not found in the MISMO model viewer and not provided by Freddie Mac.
+    #[serde(rename = "ASSET_HOLDINGS")]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub asset_holdings: Option<AssetHoldings>,
     ///Documentation not found in the MISMO model viewer and not provided by Freddie Mac.
     #[serde(rename = "ASSET_OWNERS")]
     pub asset_owners: AssetOwners,

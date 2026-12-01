@@ -30,7 +30,7 @@ See the [`taxonomy csv file`](https://plaid.com/documents/credit-category-taxono
     pub credit_category: Option<CreditCategory>,
     ///For pending transactions, the date that the transaction occurred; for posted transactions, the date that the transaction posted. Both dates are returned in an [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format ( `YYYY-MM-DD` ).
     pub date: chrono::NaiveDate,
-    ///The date on which the transaction took place, in IS0 8601 format.
+    ///The date on which the transaction took place, in ISO 8601 format.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub date_transacted: Option<String>,
     ///A unique identifier for an income source.
@@ -39,13 +39,12 @@ See the [`taxonomy csv file`](https://plaid.com/documents/credit-category-taxono
     ///The ISO-4217 currency code of the transaction. Always `null` if `unofficial_currency_code` is non-null.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub iso_currency_code: Option<String>,
-    ///A representation of where a transaction took place
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub location: Option<Location>,
-    ///The merchant name, as enriched by Plaid from the `name` field. This is typically a more human-readable version of the merchant counterparty in the transaction. For some bank transactions (such as checks or account transfers) where there is no meaningful merchant name, this value will be `null`.
+    ///The merchant name, as enriched by Plaid. This is typically a more human-readable version of the merchant counterparty in the transaction. For some bank transactions (such as checks or account transfers) where there is no meaningful merchant name, this value will be `null`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub merchant_name: Option<String>,
-    /**The merchant name or transaction description.
+    /**The merchant name or transaction description. This is a legacy field that is no longer maintained. For merchant name, use the `merchant_name` field. For description, use the `original_description` field.
 
 This field will only appear in an Asset Report with Insights.*/
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -53,9 +52,6 @@ This field will only appear in an Asset Report with Insights.*/
     ///The string returned by the financial institution to describe the transaction.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub original_description: Option<String>,
-    /**Transaction information specific to inter-bank transfers. If the transaction was not an inter-bank transfer, all fields will be `null`.
-
-If the `transactions` object was returned by a Transactions endpoint such as `/transactions/sync` or `/transactions/get`, the `payment_meta` key will always appear, but no data elements are guaranteed. If the `transactions` object was returned by an Assets endpoint such as `/asset_report/get/` or `/asset_report/pdf/get`, this field will only appear in an Asset Report with Insights.*/
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub payment_meta: Option<PaymentMeta>,
     ///When `true`, identifies the transaction as pending or unsettled. Pending transaction details (name, type, amount, category ID) may change before they are settled.
@@ -65,13 +61,6 @@ If the `transactions` object was returned by a Transactions endpoint such as `/t
     pub pending_transaction_id: Option<String>,
     ///The unique ID of the transaction. Like all Plaid identifiers, the `transaction_id` is case sensitive.
     pub transaction_id: String,
-    /**`digital:` transactions that took place online.
-
-`place:` transactions that were made at a physical location.
-
-`special:` transactions that relate to banks, e.g. fees or deposits.
-
-`unresolved:` transactions that do not fit into the other three types.*/
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub transaction_type: Option<AssetReportTransactionType>,
     /**The unofficial currency code associated with the transaction. Always `null` if `iso_currency_code` is non-`null`. Unofficial currency codes are used for currencies that do not have official ISO currency codes, such as cryptocurrencies and the currencies of certain countries.

@@ -1,0 +1,13 @@
+use serde::{Serialize, Deserialize};
+/**Whether Plaid supports creating new Items for the institution.
+
+`SUPPORTED`: Plaid supports new connections to the institution. Whether a given connection succeeds can still depend on your integration and account: some institutions require completing [OAuth registration](https://plaid.com/docs/link/oauth/#complete-the-registration-requirements-in-the-compliance-center) before they can be used, the institution may not support every product requested in `/link/token/create`, and your Plaid account must be in good standing.
+
+`NOT_SUPPORTED`: Plaid does not support new connections to the institution. Existing Items may continue to work. Attempting to create a new Item for the institution returns an `INSTITUTION_NO_LONGER_SUPPORTED` error. Institutions with this value are returned only by `/institutions/get_by_id`.*/
+#[derive(Debug, Serialize, Deserialize, Clone)]
+pub enum InstitutionConnectionAvailability {
+    #[serde(rename = "SUPPORTED")]
+    Supported,
+    #[serde(rename = "NOT_SUPPORTED")]
+    NotSupported,
+}

@@ -3,7 +3,7 @@ use super::BeaconMatchSummaryCode;
 ///Analysis of whether this account matched between the originally reported Beacon User and the Beacon User that the report syndicated to.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct BeaconSyndicatedReportDepositoryAccountMatchAnalysis {
-    ///The last 2-4 numeric characters of this account’s account number.
+    ///The last 2-4 numeric characters of this account's account number.
     pub account_mask: String,
     /**An enum indicating the match type between two Beacon Users.
 

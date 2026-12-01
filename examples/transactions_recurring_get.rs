@@ -10,6 +10,7 @@ async fn main() {
         .account_ids(&["your account ids"])
         .options(TransactionsRecurringGetRequestOptions {
             include_personal_finance_category: Some(true),
+            personal_finance_category_version: Some(PersonalFinanceCategoryVersion::V1),
         })
         .await
         .unwrap();

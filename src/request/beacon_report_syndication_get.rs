@@ -33,7 +33,7 @@ for FluentRequest<'a, BeaconReportSyndicationGetRequest> {
     }
 }
 impl crate::PlaidClient {
-    /**Get a Beacon Report Syndication
+    /**(Deprecated) Get a Beacon Report Syndication
 
 Returns a Beacon Report Syndication for a given Beacon Report Syndication id.
 

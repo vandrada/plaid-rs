@@ -29,16 +29,16 @@ pub struct LinkEventMetadata {
     ///The query used to search for institutions. Emitted by: `SEARCH_INSTITUTION`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub institution_search_query: Option<String>,
-    ///The reason this institution was matched, which will be either `returning_user` or `routing_number`. Emitted by: `MATCHED_SELECT_INSTITUTION`.
+    ///The reason this institution was matched. This will be either `returning_user` or `routing_number` if emitted by `MATCHED_SELECT_INSTITUTION`. Otherwise, this will be `SAVED_INSTITUTION` or `AUTO_SELECT_SAVED_INSTITUTION` if emitted by `SELECT_INSTITUTION`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub match_reason: Option<String>,
     ///If set, the user has encountered one of the following MFA types: code, device, questions, selections. Emitted by: `SUBMIT_MFA` and `TRANSITION_VIEW` when `view_name` is `MFA`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub mfa_type: Option<String>,
-    ///The request ID for the last request made by Link. This can be shared with Plaid Support to expedite investigation. Emitted by: all events.
+    ///The request ID for the last request made by Link. This can be shared with Plaid support to expedite investigation. Emitted by: all events.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub request_id: Option<String>,
-    ///The routing number submitted by user at the micro-deposits routing number pane. Emitted by `SUBMIT_ROUTING_NUMBER`.
+    ///The routing number submitted by the user at the micro-deposits routing number pane. Emitted by `SUBMIT_ROUTING_NUMBER`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub routing_number: Option<String>,
     ///Either the verification method for a matched institution selected by the user or the Auth Type Select flow type selected by the user. If selection is used to describe selected verification method, then possible values are `phoneotp` or `password`;  if selection is used to describe the selected Auth Type Select flow, then possible values are `flow_type_manual` or `flow_type_instant`. Emitted by: `MATCHED_SELECT_VERIFY_METHOD` and `SELECT_AUTH_TYPE`.

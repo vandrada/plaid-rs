@@ -21,7 +21,7 @@ pub struct FdxParty {
     #[serde(rename = "registeredEntityName")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub registered_entity_name: Option<String>,
-    ///The registry containing the party’s registration with name and id
+    ///The registry containing the party's registration with name and id
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub registry: Option<FdxPartyRegistry>,
     ///Identifies the type of a party

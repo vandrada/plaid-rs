@@ -34,7 +34,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, BankTransferBalanceGetR
     }
 }
 impl crate::PlaidClient {
-    /**Get balance of your Bank Transfer account
+    /**(Deprecated) Get balance of your Bank Transfer account
 
 Use the `/bank_transfer/balance/get` endpoint to see the available balance in your bank transfer account. Debit transfers increase this balance once their status is posted. Credit transfers decrease this balance when they are created.
 

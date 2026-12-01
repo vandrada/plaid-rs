@@ -12,7 +12,7 @@ For `investment`-type accounts (or `brokerage`-type accounts for API versions 20
 
 Note that not all institutions calculate the `available`  balance. In the event that `available` balance is unavailable, Plaid will return an `available` balance value of `null`.
 
-Available balance may be cached and is not guaranteed to be up-to-date in realtime unless the value was returned by `/accounts/balance/get`.
+Available balance may be cached and is not guaranteed to be up-to-date in real-time unless the value was returned by `/accounts/balance/get`.
 
 If `current` is `null` this field is guaranteed not to be `null`.*/
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -25,7 +25,7 @@ For `loan`-type accounts, the current balance is the principal remaining on the 
 
 For `investment`-type accounts (or `brokerage`-type accounts for API versions 2018-05-22 and earlier), the current balance is the total value of assets as presented by the institution.
 
-Note that balance information may be cached unless the value was returned by `/accounts/balance/get`; if the Item is enabled for Transactions, the balance will be at least as recent as the most recent Transaction update. If you require realtime balance information, use the `available` balance as provided by `/accounts/balance/get`.
+Note that balance information may be cached unless the value was returned by `/accounts/balance/get`; if the Item is enabled for Transactions, the balance will be at least as recent as the most recent Transaction update. If you require real-time balance information, use the `available` balance as provided by `/accounts/balance/get`.
 
 When returned by `/accounts/balance/get`, this field may be `null`. When this happens, `available` is guaranteed not to be `null`.*/
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -37,7 +37,7 @@ When returned by `/accounts/balance/get`, this field may be `null`. When this ha
 
 This field is only used and expected when the institution is `ins_128026` (Capital One) and the Item contains one or more accounts with a non-depository account type, in which case a value must be provided or an `INVALID_REQUEST` error with the code of `INVALID_FIELD` will be returned. For Capital One depository accounts as well as all other account types on all other institutions, this field is ignored. See [account type schema](https://plaid.com/docs/api/accounts/#account-type-schema) for a full list of account types.
 
-If the balance that is pulled is older than the given timestamp for Items with this field required, an `INVALID_REQUEST` error with the code of `LAST_UPDATED_DATETIME_OUT_OF_RANGE` will be returned with the most recent timestamp for the requested account contained in the response.*/
+If the balance that is pulled is older than the given timestamp for Items with this field required, an `INVALID_RESULT` error with the code of `LAST_UPDATED_DATETIME_OUT_OF_RANGE` will be returned with the most recent timestamp for the requested account contained in the response.*/
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub last_updated_datetime: Option<chrono::DateTime<chrono::Utc>>,
     /**For `credit`-type accounts, this represents the credit limit.

@@ -10,4 +10,6 @@ pub enum ConsentEventCode {
     DataScopes,
     #[serde(rename = "ACCOUNT_SCOPES")]
     AccountScopes,
+    #[serde(rename = "REVOCATION")]
+    Revocation,
 }

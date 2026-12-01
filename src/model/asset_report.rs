@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-use super::{AssetReportItem, AssetReportUser};
+use super::{AccountInsights, AssetReportItem, AssetReportUser};
 ///An object representing an Asset Report
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct AssetReport {
@@ -12,10 +12,12 @@ pub struct AssetReport {
     pub date_generated: chrono::DateTime<chrono::Utc>,
     ///The duration of transaction history you requested
     pub days_requested: f64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub insights: Option<AccountInsights>,
     ///Data returned by Plaid about each of the Items included in the Asset Report.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub items: Vec<AssetReportItem>,
-    ///The user object allows you to provide additional information about the user to be appended to the Asset Report. All fields are optional. The `first_name`, `last_name`, and `ssn` fields are required if you would like the Report to be eligible for Fannie Mae’s Day 1 Certainty™ program.
+    ///The user object allows you to provide additional information about the user to be appended to the Asset Report. All fields are optional. The `first_name`, `last_name`, and `ssn` fields are required if you would like the Report to be eligible for Fannie Mae's Day 1 Certainty™ program.
     pub user: AssetReportUser,
 }
 impl std::fmt::Display for AssetReport {

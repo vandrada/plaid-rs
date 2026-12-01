@@ -6,7 +6,7 @@ use httpclient::InMemoryResponseExt;
 On request success, this will return a [`TransactionsRulesListResponse`].*/
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TransactionsRulesListRequest {
-    pub access_token: String,
+    pub client_user_id: String,
 }
 impl FluentRequest<'_, TransactionsRulesListRequest> {}
 impl<'a> ::std::future::IntoFuture for FluentRequest<'a, TransactionsRulesListRequest> {
@@ -18,7 +18,10 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, TransactionsRulesListRe
         Box::pin(async move {
             let url = "/beta/transactions/rules/v1/list";
             let mut r = self.client.client.post(url);
-            r = r.json(serde_json::json!({ "access_token" : self.params.access_token }));
+            r = r
+                .json(
+                    serde_json::json!({ "client_user_id" : self.params.client_user_id }),
+                );
             r = self.client.authenticate(r);
             let res = r.await?;
             res.json().map_err(Into::into)
@@ -26,17 +29,17 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, TransactionsRulesListRe
     }
 }
 impl crate::PlaidClient {
-    /**Return a list of rules created for the Item associated with the access token.
+    /**Return a list of rules created for the end user.
 
-The `/transactions/rules/v1/list` returns a list of transaction rules created for the Item associated with the access token.*/
+The `/beta/transactions/rules/v1/list` returns a list of transaction rules created for the end user specified by `client_user_id`.*/
     pub fn transactions_rules_list(
         &self,
-        access_token: &str,
+        client_user_id: &str,
     ) -> FluentRequest<'_, TransactionsRulesListRequest> {
         FluentRequest {
             client: self,
             params: TransactionsRulesListRequest {
-                access_token: access_token.to_owned(),
+                client_user_id: client_user_id.to_owned(),
             },
         }
     }

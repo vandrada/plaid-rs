@@ -16,7 +16,8 @@ pub struct PrismFirstDetect {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub reason_codes: Option<Vec<String>>,
     ///The score returned by Prism Data. Ranges from 1-999, with higher score indicating lower risk.
-    pub score: i64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub score: Option<i64>,
     ///The version of Prism Data's FirstDetect model used. This field is deprecated in favor of `model_version`.
     pub version: i64,
 }

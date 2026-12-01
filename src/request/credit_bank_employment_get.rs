@@ -29,7 +29,7 @@ for FluentRequest<'a, CreditBankEmploymentGetRequest> {
 impl crate::PlaidClient {
     /**Retrieve information from the bank accounts used for employment verification
 
-`/credit/bank_employment/get` returns the employment report(s) derived from bank transaction data for a specified user.
+`/beta/credit/v1/bank_employment/get` returns the employment report(s) derived from bank transaction data for a specified user.
 
 See endpoint docs at <https://plaid.com/docs/api/products/income/#creditbank_employmentget>.*/
     pub fn credit_bank_employment_get(

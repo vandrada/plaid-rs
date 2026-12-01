@@ -8,6 +8,7 @@ async fn main() {
     let response = client
         .transfer_cancel(transfer_id)
         .originator_client_id("your originator client id")
+        .reason_code(ReasonCode::Ac03)
         .await
         .unwrap();
     println!("{:#?}", response);

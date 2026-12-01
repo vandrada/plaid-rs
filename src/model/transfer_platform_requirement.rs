@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-///A piece of information that is outstanding for the scaled platform onboarding process.
+///A piece of information that is required for originator onboarding.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct TransferPlatformRequirement {
     ///UUID of the person associated with the requirement. Only present for individual-scoped requirements.

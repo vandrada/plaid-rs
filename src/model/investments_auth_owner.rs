@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-///Information on the ownership of an investments account
+///Information on the ownership of an investment account
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct InvestmentsAuthOwner {
     ///The ID of the account that this identity information pertains to

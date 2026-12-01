@@ -3,6 +3,9 @@ use super::PaymentInitiationRecipient;
 ///PaymentInitiationRecipientListResponse defines the response schema for `/payment_initiation/recipient/list`
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct PaymentInitiationRecipientListResponse {
+    ///The value that, when used as the optional `cursor` parameter to `/payment_initiation/recipient/list`, will return the corresponding recipient as its first recipient.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub next_cursor: Option<String>,
     ///An array of payment recipients created for Payment Initiation
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub recipients: Vec<PaymentInitiationRecipient>,

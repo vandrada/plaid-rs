@@ -29,7 +29,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, BankTransferGetRequest>
     }
 }
 impl crate::PlaidClient {
-    /**Retrieve a bank transfer
+    /**(Deprecated) Retrieve a bank transfer
 
 The `/bank_transfer/get` fetches information about the bank transfer corresponding to the given `bank_transfer_id`.
 

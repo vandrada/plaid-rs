@@ -37,12 +37,12 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, AccountsGetRequest> {
 impl crate::PlaidClient {
     /**Retrieve accounts
 
-The `/accounts/get` endpoint can be used to retrieve a list of accounts associated with any linked Item. Plaid will only return active bank accounts — that is, accounts that are not closed and are capable of carrying a balance.
+The `/accounts/get` endpoint can be used to retrieve a list of accounts associated with any linked Item. Plaid will only return active bank accounts -- that is, accounts that are not closed and are capable of carrying a balance.
 To return new accounts that were created after the user linked their Item, you can listen for the [`NEW_ACCOUNTS_AVAILABLE`](https://plaid.com/docs/api/items/#new_accounts_available) webhook and then use Link's [update mode](https://plaid.com/docs/link/update-mode/) to request that the user share this new account with you.
 
 `/accounts/get` is free to use and retrieves cached information, rather than extracting fresh information from the institution. The balance returned will reflect the balance at the time of the last successful Item update. If the Item is enabled for a regularly updating product, such as Transactions, Investments, or Liabilities, the balance will typically update about once a day, as long as the Item is healthy. If the Item is enabled only for products that do not frequently update, such as Auth or Identity, balance data may be much older.
 
-For realtime balance information, use the paid endpoint `/accounts/balance/get` instead.
+For real-time balance information, use the paid endpoints `/accounts/balance/get` or `/signal/evaluate` instead.
 
 See endpoint docs at <https://plaid.com/docs/api/accounts/#accountsget>.*/
     pub fn accounts_get(

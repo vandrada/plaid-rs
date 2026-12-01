@@ -28,6 +28,7 @@ async fn main() {
             interval_execution_day: Some(1),
             start_date: Some(chrono::Utc::now().date_naive()),
         })
+        .user_id("your user id")
         .await
         .unwrap();
     println!("{:#?}", response);

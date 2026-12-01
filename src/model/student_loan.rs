@@ -45,7 +45,7 @@ Some institutions require a minimum payment across all loans associated with an 
 Firstmark (`ins_116295` ) and Navient (`ins_116248`) will display as $0 if there is an autopay program in effect.*/
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub minimum_payment_amount: Option<f64>,
-    ///The due date for the next payment. The due date is `null` if a payment is not expected. A payment is not expected if `loan_status.type` is `deferment`, `in_school`, `consolidated`, `paid in full`, or `transferred`. Dates are returned in an [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format (YYYY-MM-DD).
+    ///The due date for the next payment. The due date is `null` if a payment is not expected. A payment is not expected if `loan_status.type` is `deferment`, `in school`, `consolidated`, `paid in full`, or `transferred`. Dates are returned in an [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format (YYYY-MM-DD).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub next_payment_due_date: Option<chrono::NaiveDate>,
     ///The date on which the loan was initially lent. Dates are returned in an [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format (YYYY-MM-DD).
@@ -57,7 +57,7 @@ Firstmark (`ins_116295` ) and Navient (`ins_116248`) will display as $0 if there
     ///The total dollar amount of the accrued interest balance. For Sallie Mae ( `ins_116944`), this amount is included in the current balance of the loan, so this field will return as `null`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub outstanding_interest_amount: Option<f64>,
-    ///The relevant account number that should be used to reference this loan for payments. In the majority of cases, `payment_reference_number` will match `account_number,` but in some institutions, such as Great Lakes (`ins_116861`), it will be different.
+    ///The relevant account number that should be used to reference this loan for payments. In the majority of cases, `payment_reference_number` will match `account_number`, but in some institutions, such as Great Lakes (`ins_116861`), it will be different.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub payment_reference_number: Option<String>,
     ///Information about the student's eligibility in the Public Service Loan Forgiveness program. This is only returned if the institution is FedLoan (`ins_116527`). Since FedLoan no longer services student loans, this field is no longer returned.

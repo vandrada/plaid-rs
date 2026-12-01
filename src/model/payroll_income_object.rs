@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-use super::{Credit1099, CreditPayStub, CreditW2};
+use super::{Credit1099, CreditI20, CreditPayStub, CreditW2};
 ///An object representing payroll data.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct PayrollIncomeObject {
@@ -10,6 +10,10 @@ pub struct PayrollIncomeObject {
     #[serde(rename = "form1099s")]
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub form1099_s: Vec<Credit1099>,
+    ///Array of Form I-20 US immigration student documents.
+    #[serde(rename = "i20s")]
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub i20_s: Vec<CreditI20>,
     ///Array of pay stubs for the user.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub pay_stubs: Vec<CreditPayStub>,

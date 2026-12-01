@@ -1,10 +1,10 @@
 use serde::{Serialize, Deserialize};
-use super::ProfileNetworkStatusGetNetworkStatus;
+use super::NetworkStatusGetResponseNetworkStatus;
 ///ProfileNetworkStatusGetResponse defines the response schema for `/profile/network_status/get`
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ProfileNetworkStatusGetResponse {
-    ///Enum representing the overall network status of the user
-    pub network_status: ProfileNetworkStatusGetNetworkStatus,
+    ///Enum representing the overall network status of the user.
+    pub network_status: NetworkStatusGetResponseNetworkStatus,
     ///A unique identifier for the request, which can be used for troubleshooting. This identifier, like all Plaid identifiers, is case sensitive.
     pub request_id: String,
 }

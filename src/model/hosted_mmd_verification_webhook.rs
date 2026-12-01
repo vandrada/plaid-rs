@@ -1,6 +1,6 @@
 use serde::{Serialize, Deserialize};
 use super::WebhookEnvironmentValues;
-///Contains the state of a SMS same-day microdeposits verification session.
+///Contains the state of an SMS Same-Day Micro-deposits verification session.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct HostedMmdVerificationWebhook {
     ///The external account ID of the affected account
@@ -10,7 +10,7 @@ pub struct HostedMmdVerificationWebhook {
     pub environment: Option<WebhookEnvironmentValues>,
     ///The `item_id` of the Item associated with this webhook, warning, or error
     pub item_id: String,
-    ///The final status of the same-day microdeposits verification. Will always be `MANUALLY_VERIFIED` or `VERIFICATION_FAILED`.
+    ///The final status of the Same-Day Micro-deposits verification. Will always be `MANUALLY_VERIFIED` or `VERIFICATION_FAILED`.
     pub status: String,
     ///`SMS_MICRODEPOSITS_VERIFICATION`
     pub webhook_code: String,

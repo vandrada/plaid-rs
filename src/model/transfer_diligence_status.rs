@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-///Originator’s diligence status.
+///Originator's diligence status.
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub enum TransferDiligenceStatus {
     #[serde(rename = "not_submitted")]

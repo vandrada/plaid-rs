@@ -4,7 +4,7 @@ use plaid::PlaidClient;
 #[tokio::main]
 async fn main() {
     let client = PlaidClient::from_env();
-    let access_token = "your access token";
-    let response = client.transactions_rules_list(access_token).await.unwrap();
+    let client_user_id = "your client user id";
+    let response = client.transactions_rules_list(client_user_id).await.unwrap();
     println!("{:#?}", response);
 }

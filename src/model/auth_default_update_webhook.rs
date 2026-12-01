@@ -6,9 +6,9 @@ pub struct AuthDefaultUpdateWebhook {
     ///An array of `account_id`'s for accounts that contain new auth.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub account_ids_with_new_auth: Vec<String>,
-    /**An object with keys of `account_id`'s that are mapped to their respective auth attributes that changed. `ACCOUNT_NUMBER` and `ROUTING_NUMBER` are the two potential values that can be flagged as updated.
+    /**An object with keys of `account_id`'s that are mapped to their respective auth attributes that changed. Possible values are `account_number`, `routing_number`, and `account_number_mask`.
 
-Example: `{ "XMBvvyMGQ1UoLbKByoMqH3nXMj84ALSdE5B58": ["ACCOUNT_NUMBER"] }`*/
+Example: `{ "XMBvvyMGQ1UoLbKByoMqH3nXMj84ALSdE5B58": ["account_number"] }`*/
     pub account_ids_with_updated_auth: AccountIdsWithUpdatedAuth,
     ///The Plaid environment the webhook was sent from
     pub environment: WebhookEnvironmentValues,

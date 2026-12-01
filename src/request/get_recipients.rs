@@ -24,7 +24,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, GetRecipientsRequest> {
 impl crate::PlaidClient {
     /**Get Recipients
 
-Returns a list of Recipients*/
+Returns metadata for every recipient (application) your customers have connected to via Plaid's App Directory.*/
     pub fn get_recipients(&self) -> FluentRequest<'_, GetRecipientsRequest> {
         FluentRequest {
             client: self,

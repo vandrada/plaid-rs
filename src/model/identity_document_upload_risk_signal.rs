@@ -2,7 +2,7 @@ use serde::{Serialize, Deserialize};
 ///Risk signals tied to the document
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct IdentityDocumentUploadRiskSignal {
-    ///Indicates whether fraud risk was detected on the field.
+    ///Indicates whether fraud risk was detected for this risk signal.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub has_fraud_risk: Option<bool>,
     ///The relevant page associated with the risk signal. If the risk signal is not associated with a specific page, the value will be 0.

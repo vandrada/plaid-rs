@@ -6,7 +6,7 @@ use httpclient::InMemoryResponseExt;
 On request success, this will return a [`TransactionsRulesRemoveResponse`].*/
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TransactionsRulesRemoveRequest {
-    pub access_token: String,
+    pub client_user_id: String,
     pub rule_id: String,
 }
 impl FluentRequest<'_, TransactionsRulesRemoveRequest> {}
@@ -20,7 +20,10 @@ for FluentRequest<'a, TransactionsRulesRemoveRequest> {
         Box::pin(async move {
             let url = "/beta/transactions/rules/v1/remove";
             let mut r = self.client.client.post(url);
-            r = r.json(serde_json::json!({ "access_token" : self.params.access_token }));
+            r = r
+                .json(
+                    serde_json::json!({ "client_user_id" : self.params.client_user_id }),
+                );
             r = r.json(serde_json::json!({ "rule_id" : self.params.rule_id }));
             r = self.client.authenticate(r);
             let res = r.await?;
@@ -31,16 +34,16 @@ for FluentRequest<'a, TransactionsRulesRemoveRequest> {
 impl crate::PlaidClient {
     /**Remove transaction rule
 
-The `/transactions/rules/v1/remove` endpoint is used to remove a transaction rule.*/
+The `/beta/transactions/rules/v1/remove` endpoint is used to remove a transaction rule.*/
     pub fn transactions_rules_remove(
         &self,
-        access_token: &str,
+        client_user_id: &str,
         rule_id: &str,
     ) -> FluentRequest<'_, TransactionsRulesRemoveRequest> {
         FluentRequest {
             client: self,
             params: TransactionsRulesRemoveRequest {
-                access_token: access_token.to_owned(),
+                client_user_id: client_user_id.to_owned(),
                 rule_id: rule_id.to_owned(),
             },
         }

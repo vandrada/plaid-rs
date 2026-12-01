@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-///PaymentInitiationConsentRevokeResponse defines the response schema for `/payment_initation/consent/revoke`
+///PaymentInitiationConsentRevokeResponse defines the response schema for `/payment_initiation/consent/revoke`
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct PaymentInitiationConsentRevokeResponse {
     ///A unique identifier for the request, which can be used for troubleshooting. This identifier, like all Plaid identifiers, is case sensitive.

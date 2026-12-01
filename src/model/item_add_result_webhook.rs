@@ -7,9 +7,9 @@ pub struct ItemAddResultWebhook {
     pub environment: WebhookEnvironmentValues,
     ///The identifier for the Link session.
     pub link_session_id: String,
-    ///The link token used to create the Link session.
+    ///The `link_token` used to create the Link session.
     pub link_token: String,
-    ///The public token corresponding to the item that was added.
+    ///The `public_token` corresponding to the Item that was added.
     pub public_token: String,
     ///`ITEM_ADD_RESULT`
     pub webhook_code: String,

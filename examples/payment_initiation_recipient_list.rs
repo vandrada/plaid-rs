@@ -4,7 +4,11 @@ use plaid::PlaidClient;
 #[tokio::main]
 async fn main() {
     let client = PlaidClient::from_env();
-    let body = serde_json::json!({});
-    let response = client.payment_initiation_recipient_list(body).await.unwrap();
+    let response = client
+        .payment_initiation_recipient_list()
+        .count(1)
+        .cursor("your cursor")
+        .await
+        .unwrap();
     println!("{:#?}", response);
 }

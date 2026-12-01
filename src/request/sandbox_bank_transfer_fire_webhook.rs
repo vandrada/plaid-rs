@@ -27,7 +27,7 @@ for FluentRequest<'a, SandboxBankTransferFireWebhookRequest> {
     }
 }
 impl crate::PlaidClient {
-    /**Manually fire a Bank Transfer webhook
+    /**(Deprecated) Manually fire a Bank Transfer webhook
 
 Use the `/sandbox/bank_transfer/fire_webhook` endpoint to manually trigger a Bank Transfers webhook in the Sandbox environment.
 

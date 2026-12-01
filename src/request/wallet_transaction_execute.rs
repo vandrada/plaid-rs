@@ -1,7 +1,9 @@
 use crate::FluentRequest;
 use serde::{Serialize, Deserialize};
 use httpclient::InMemoryResponseExt;
-use crate::model::{WalletTransactionAmount, WalletTransactionCounterparty};
+use crate::model::{
+    WalletTransactionAmount, WalletTransactionCounterparty, OriginatingFundSource,
+};
 /**You should use this struct via [`PlaidClient::wallet_transaction_execute`].
 
 On request success, this will return a [`WalletTransactionExecuteResponse`].*/
@@ -10,7 +12,9 @@ pub struct WalletTransactionExecuteRequest {
     pub amount: WalletTransactionAmount,
     pub counterparty: WalletTransactionCounterparty,
     pub idempotency_key: String,
+    pub originating_fund_source: Option<OriginatingFundSource>,
     pub reference: String,
+    pub user_id: Option<String>,
     pub wallet_id: String,
 }
 pub struct WalletTransactionExecuteRequired<'a> {
@@ -20,7 +24,21 @@ pub struct WalletTransactionExecuteRequired<'a> {
     pub reference: &'a str,
     pub wallet_id: &'a str,
 }
-impl FluentRequest<'_, WalletTransactionExecuteRequest> {}
+impl FluentRequest<'_, WalletTransactionExecuteRequest> {
+    ///Set the value of the originating_fund_source field.
+    pub fn originating_fund_source(
+        mut self,
+        originating_fund_source: OriginatingFundSource,
+    ) -> Self {
+        self.params.originating_fund_source = Some(originating_fund_source);
+        self
+    }
+    ///Set the value of the user_id field.
+    pub fn user_id(mut self, user_id: &str) -> Self {
+        self.params.user_id = Some(user_id.to_owned());
+        self
+    }
+}
 impl<'a> ::std::future::IntoFuture
 for FluentRequest<'a, WalletTransactionExecuteRequest> {
     type Output = httpclient::InMemoryResult<
@@ -39,7 +57,13 @@ for FluentRequest<'a, WalletTransactionExecuteRequest> {
                         { "idempotency_key" : self.params.idempotency_key }
                     ),
                 );
+            if let Some(ref unwrapped) = self.params.originating_fund_source {
+                r = r.json(serde_json::json!({ "originating_fund_source" : unwrapped }));
+            }
             r = r.json(serde_json::json!({ "reference" : self.params.reference }));
+            if let Some(ref unwrapped) = self.params.user_id {
+                r = r.json(serde_json::json!({ "user_id" : unwrapped }));
+            }
             r = r.json(serde_json::json!({ "wallet_id" : self.params.wallet_id }));
             r = self.client.authenticate(r);
             let res = r.await?;
@@ -65,7 +89,9 @@ See endpoint docs at <https://plaid.com/docs/api/products/virtual-accounts/#wall
                 amount: args.amount,
                 counterparty: args.counterparty,
                 idempotency_key: args.idempotency_key.to_owned(),
+                originating_fund_source: None,
                 reference: args.reference.to_owned(),
+                user_id: None,
                 wallet_id: args.wallet_id.to_owned(),
             },
         }

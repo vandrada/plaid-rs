@@ -1,6 +1,6 @@
 use serde::{Serialize, Deserialize};
 use super::{AssetReportType, WebhookEnvironmentValues};
-///Fired when the Asset Report has been generated and `/asset_report/get` is ready to be called.  If you attempt to retrieve an Asset Report before this webhook has fired, you’ll receive a response with the HTTP status code 400 and a Plaid error code of `PRODUCT_NOT_READY`.
+///Fired when the Asset Report has been generated and `/asset_report/get` is ready to be called.  If you attempt to retrieve an Asset Report before this webhook has fired, you'll receive a response with the HTTP status code 400 and a Plaid error code of `PRODUCT_NOT_READY`.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct AssetsProductReadyWebhook {
     ///The `asset_report_id` corresponding to the Asset Report the webhook has fired for.

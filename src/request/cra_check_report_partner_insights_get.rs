@@ -1,14 +1,20 @@
 use crate::FluentRequest;
 use serde::{Serialize, Deserialize};
 use httpclient::InMemoryResponseExt;
-use crate::model::CraCheckReportPartnerInsightsGetOptions;
+use crate::model::{
+    CraCheckReportPartnerInsightsGetOptions,
+    CraCheckReportPartnerInsightsGetPartnerInsights, CraUserTier,
+};
 /**You should use this struct via [`PlaidClient::cra_check_report_partner_insights_get`].
 
 On request success, this will return a [`CraCheckReportPartnerInsightsGetResponse`].*/
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CraCheckReportPartnerInsightsGetRequest {
     pub options: Option<CraCheckReportPartnerInsightsGetOptions>,
+    pub partner_insights: Option<CraCheckReportPartnerInsightsGetPartnerInsights>,
     pub third_party_user_token: Option<String>,
+    pub user_id: Option<String>,
+    pub user_tier: Option<CraUserTier>,
     pub user_token: Option<String>,
 }
 impl FluentRequest<'_, CraCheckReportPartnerInsightsGetRequest> {
@@ -17,9 +23,27 @@ impl FluentRequest<'_, CraCheckReportPartnerInsightsGetRequest> {
         self.params.options = Some(options);
         self
     }
+    ///Set the value of the partner_insights field.
+    pub fn partner_insights(
+        mut self,
+        partner_insights: CraCheckReportPartnerInsightsGetPartnerInsights,
+    ) -> Self {
+        self.params.partner_insights = Some(partner_insights);
+        self
+    }
     ///Set the value of the third_party_user_token field.
     pub fn third_party_user_token(mut self, third_party_user_token: &str) -> Self {
         self.params.third_party_user_token = Some(third_party_user_token.to_owned());
+        self
+    }
+    ///Set the value of the user_id field.
+    pub fn user_id(mut self, user_id: &str) -> Self {
+        self.params.user_id = Some(user_id.to_owned());
+        self
+    }
+    ///Set the value of the user_tier field.
+    pub fn user_tier(mut self, user_tier: CraUserTier) -> Self {
+        self.params.user_tier = Some(user_tier);
         self
     }
     ///Set the value of the user_token field.
@@ -41,8 +65,17 @@ for FluentRequest<'a, CraCheckReportPartnerInsightsGetRequest> {
             if let Some(ref unwrapped) = self.params.options {
                 r = r.json(serde_json::json!({ "options" : unwrapped }));
             }
+            if let Some(ref unwrapped) = self.params.partner_insights {
+                r = r.json(serde_json::json!({ "partner_insights" : unwrapped }));
+            }
             if let Some(ref unwrapped) = self.params.third_party_user_token {
                 r = r.json(serde_json::json!({ "third_party_user_token" : unwrapped }));
+            }
+            if let Some(ref unwrapped) = self.params.user_id {
+                r = r.json(serde_json::json!({ "user_id" : unwrapped }));
+            }
+            if let Some(ref unwrapped) = self.params.user_tier {
+                r = r.json(serde_json::json!({ "user_tier" : unwrapped }));
             }
             if let Some(ref unwrapped) = self.params.user_token {
                 r = r.json(serde_json::json!({ "user_token" : unwrapped }));
@@ -56,11 +89,9 @@ for FluentRequest<'a, CraCheckReportPartnerInsightsGetRequest> {
 impl crate::PlaidClient {
     /**Retrieve cash flow insights from partners
 
-This endpoint allows you to retrieve the Partner Insights report for your user. You should call this endpoint after you've received the `CHECK_REPORT_READY` webhook, either after the Link session for the user or after calling `/cra/check_report/create`. If the most recent consumer report for the user doesn’t have sufficient data to generate the base report, or the consumer report has expired, you will receive an error indicating that you should create a new consumer report by calling `/cra/check_report/create`.
+This endpoint allows you to retrieve the Partner Insights report for your user. You should call this endpoint after you've received a `CHECK_REPORT_READY` or a `USER_CHECK_REPORT_READY` webhook, either after the Link session for the user or after calling `/cra/check_report/create`. If the most recent consumer report for the user doesn't have sufficient data to generate the report, or the consumer report has expired, you will receive an error indicating that you should create a new consumer report by calling `/cra/check_report/create`.
 
-If you did not initialize Link with the `credit_partner_insights` product or have generated a report using `/cra/check_report/create`, we will call our partners to generate the insights when you call this endpoint. In this case, you may optionally provide parameters under `options` to configure which insights you want to receive.
-
-See endpoint docs at <https://plaid.com/docs/check/api/#cracheck_reportpartner_insightsget>.*/
+See endpoint docs at <https://plaid.com/docs/api/products/check-legacy/#cracheck_reportpartner_insightsget>.*/
     pub fn cra_check_report_partner_insights_get(
         &self,
     ) -> FluentRequest<'_, CraCheckReportPartnerInsightsGetRequest> {
@@ -68,7 +99,10 @@ See endpoint docs at <https://plaid.com/docs/check/api/#cracheck_reportpartner_i
             client: self,
             params: CraCheckReportPartnerInsightsGetRequest {
                 options: None,
+                partner_insights: None,
                 third_party_user_token: None,
+                user_id: None,
+                user_tier: None,
                 user_token: None,
             },
         }

@@ -25,8 +25,10 @@ async fn main() {
             family_name: "your family name".to_owned(),
             given_name: "your given name".to_owned(),
         })
+        .ownership_percentage(1)
         .phone_number("your phone number")
         .relationship_to_originator("your relationship to originator")
+        .title("your title")
         .await
         .unwrap();
     println!("{:#?}", response);

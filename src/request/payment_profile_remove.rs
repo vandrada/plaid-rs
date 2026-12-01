@@ -31,7 +31,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, PaymentProfileRemoveReq
 impl crate::PlaidClient {
     /**Remove payment profile
 
-Use the `/payment_profile/remove` endpoint to remove a given Payment Profile. Once it’s removed, it can no longer be used to create transfers.
+Use the `/payment_profile/remove` endpoint to remove a given Payment Profile. Once it's removed, it can no longer be used to create transfers.
 
 See endpoint docs at <https://plaid.com/docs/api/products/transfer/#payment_profileremove>.*/
     pub fn payment_profile_remove(

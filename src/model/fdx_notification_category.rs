@@ -12,4 +12,6 @@ pub enum FdxNotificationCategory {
     Consent,
     #[serde(rename = "NEW_DATA")]
     NewData,
+    #[serde(rename = "TOKENIZED_ACCOUNT_NUMBER")]
+    TokenizedAccountNumber,
 }

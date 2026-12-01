@@ -7,13 +7,13 @@ use super::IdentityVerificationStepStatus;
 
 `success` - The Identity Verification attempt has completed this step.
 
-`failed` - The user failed this step. This can either call the user to fail the session as a whole, or cause them to fallback to another step depending on how the Identity Verification template is configured. A failed step does not imply a failed session.
+`failed` - The user failed this step. This can either cause the user to fail the session as a whole, or cause them to fall back to another step depending on how the Identity Verification template is configured. A failed step does not imply a failed session.
 
 `waiting_for_prerequisite` - The user needs to complete another step first, before they progress to this step. This step may never run, depending on if the user fails an earlier step or if the step is only run as a fallback.
 
 `not_applicable` - This step will not be run for this session.
 
-`skipped` - The retry instructions that created this Identity Verification attempt specified that this step should be skipped.
+`skipped` - This step was skipped, for example because the retry instructions that created this Identity Verification attempt specified that it should be skipped, because your template configuration skips it, or, for `accept_tos`, because `gave_consent` was `true`.
 
 `expired` - This step had not yet been completed when the Identity Verification attempt as a whole expired.
 

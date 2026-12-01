@@ -8,7 +8,9 @@ Positive values when money moves out of the account; negative values when money 
 For example, credit card purchases are positive; credit card payment, direct deposits, and refunds are negative.*/
     pub amount: f64,
     /**The type of bonus that this transaction represents, if it is a bonus.
+
 `BONUS_INCLUDED`: Bonus is included in this transaction along with the normal pay
+
 `BONUS_ONLY`: This transaction is a standalone bonus*/
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub bonus_type: Option<CraBankIncomeBonusType>,
@@ -21,7 +23,7 @@ Both dates are returned in an ISO 8601 format (YYYY-MM-DD).*/
     ///The ISO 4217 currency code of the amount or balance.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub iso_currency_code: Option<String>,
-    ///The merchant name or transaction description.
+    ///The merchant name or transaction description. This is a legacy field that is no longer maintained. For merchant name, use the `merchant_name` field; for description, use the `original_description` field.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     ///The string returned by the financial institution to describe the transaction.

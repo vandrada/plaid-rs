@@ -1,6 +1,6 @@
 use serde::{Serialize, Deserialize};
 use super::WalletTransactionStatus;
-///PaymentInitiationPaymentReverseResponse defines the response schema for `/payment_initation/payment/reverse`
+///PaymentInitiationPaymentReverseResponse defines the response schema for `/payment_initiation/payment/reverse`
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PaymentInitiationPaymentReverseResponse {
     ///A unique ID identifying the refund

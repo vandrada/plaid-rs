@@ -32,7 +32,7 @@ for FluentRequest<'a, BeaconUserAccountInsightsGetRequest> {
     }
 }
 impl crate::PlaidClient {
-    /**Get Account Insights for a Beacon User
+    /**(Deprecated) Get Account Insights for a Beacon User
 
 Get Account Insights for all Accounts linked to this Beacon User. The insights for each account are computed based on the information that was last retrieved from the financial institution.
 

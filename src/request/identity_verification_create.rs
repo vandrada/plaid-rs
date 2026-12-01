@@ -1,7 +1,7 @@
 use crate::FluentRequest;
 use serde::{Serialize, Deserialize};
 use httpclient::InMemoryResponseExt;
-use crate::model::IdentityVerificationCreateRequestUser;
+use crate::model::{IdentityVerificationLanguage, IdentityVerificationCreateRequestUser};
 /**You should use this struct via [`PlaidClient::identity_verification_create`].
 
 On request success, this will return a [`IdentityVerificationCreateResponse`].*/
@@ -11,8 +11,10 @@ pub struct IdentityVerificationCreateRequest {
     pub gave_consent: bool,
     pub is_idempotent: Option<bool>,
     pub is_shareable: bool,
+    pub language: Option<IdentityVerificationLanguage>,
     pub template_id: String,
     pub user: Option<IdentityVerificationCreateRequestUser>,
+    pub user_id: Option<String>,
 }
 impl FluentRequest<'_, IdentityVerificationCreateRequest> {
     ///Set the value of the client_user_id field.
@@ -25,9 +27,19 @@ impl FluentRequest<'_, IdentityVerificationCreateRequest> {
         self.params.is_idempotent = Some(is_idempotent);
         self
     }
+    ///Set the value of the language field.
+    pub fn language(mut self, language: IdentityVerificationLanguage) -> Self {
+        self.params.language = Some(language);
+        self
+    }
     ///Set the value of the user field.
     pub fn user(mut self, user: IdentityVerificationCreateRequestUser) -> Self {
         self.params.user = Some(user);
+        self
+    }
+    ///Set the value of the user_id field.
+    pub fn user_id(mut self, user_id: &str) -> Self {
+        self.params.user_id = Some(user_id.to_owned());
         self
     }
 }
@@ -49,9 +61,15 @@ for FluentRequest<'a, IdentityVerificationCreateRequest> {
                 r = r.json(serde_json::json!({ "is_idempotent" : unwrapped }));
             }
             r = r.json(serde_json::json!({ "is_shareable" : self.params.is_shareable }));
+            if let Some(ref unwrapped) = self.params.language {
+                r = r.json(serde_json::json!({ "language" : unwrapped }));
+            }
             r = r.json(serde_json::json!({ "template_id" : self.params.template_id }));
             if let Some(ref unwrapped) = self.params.user {
                 r = r.json(serde_json::json!({ "user" : unwrapped }));
+            }
+            if let Some(ref unwrapped) = self.params.user_id {
+                r = r.json(serde_json::json!({ "user_id" : unwrapped }));
             }
             r = self.client.authenticate(r);
             let res = r.await?;
@@ -62,10 +80,13 @@ for FluentRequest<'a, IdentityVerificationCreateRequest> {
 impl crate::PlaidClient {
     /**Create a new Identity Verification
 
-Create a new Identity Verification for the user specified by the `client_user_id` field. The requirements and behavior of the verification are determined by the `template_id` provided.
-If you don't know whether the associated user already has an active Identity Verification, you can specify `"is_idempotent": true` in the request body. With idempotency enabled, a new Identity Verification will only be created if one does not already exist for the associated `client_user_id` and `template_id`. If an Identity Verification is found, it will be returned unmodified with an `200 OK` HTTP status code.
+Create a new Identity Verification for the user specified by the `client_user_id` and/or `user_id` field. At least one of these two fields must be provided. The requirements and behavior of the verification are determined by the `template_id` provided. If `user_id` is provided, there must be an associated user; otherwise, an error will be returned.
 
-You can also use this endpoint to supply information you already have collected about the user; if any of these fields are specified, the screens prompting the user to enter them will be skipped during the Link flow.
+
+If you don't know whether an active Identity Verification exists for a given `client_user_id` and/or `user_id`, you can specify `"is_idempotent": true` in the request body. With idempotency enabled, a new Identity Verification will only be created if one does not already exist for the associated `client_user_id` and/or `user_id`, and `template_id`. If an Identity Verification is found, it will be returned unmodified with a `200 OK` HTTP status code.
+
+
+If `user_id` is not provided, you can also use this endpoint to supply information you already have collected about the user; if any of these fields are specified, the screens prompting the user to enter them will be skipped during the Link flow. If `user_id` is provided, user information can not be included in the request body. Please use the `/user/update` endpoint to update user data instead.
 
 
 See endpoint docs at <https://plaid.com/docs/api/products/identity-verification/#identity_verificationcreate>.*/
@@ -82,8 +103,10 @@ See endpoint docs at <https://plaid.com/docs/api/products/identity-verification/
                 gave_consent,
                 is_idempotent: None,
                 is_shareable,
+                language: None,
                 template_id: template_id.to_owned(),
                 user: None,
+                user_id: None,
             },
         }
     }

@@ -1,6 +1,6 @@
 use serde::{Serialize, Deserialize};
 use super::{PlaidError, WebhookEnvironmentValues};
-///Fired when an error is encountered with an Item. The error can be resolved by having the user go through Link’s update mode.
+///Fired when an error is encountered with an Item. The error can be resolved by having the user go through Link's update mode.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ItemErrorWebhook {
     ///The Plaid environment the webhook was sent from
@@ -10,6 +10,9 @@ pub struct ItemErrorWebhook {
     pub error: Option<PlaidError>,
     ///The `item_id` of the Item associated with this webhook, warning, or error
     pub item_id: String,
+    ///The Plaid `user_id` of the User associated with this webhook, warning, or error.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_id: Option<String>,
     ///`ERROR`
     pub webhook_code: String,
     ///`ITEM`

@@ -43,7 +43,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, SignalReturnReportReque
 impl crate::PlaidClient {
     /**Report a return for an ACH transaction
 
-Call the `/signal/return/report` endpoint to report a returned transaction that was previously sent to the `/signal/evaluate` endpoint. Your feedback will be used by the model to incorporate the latest risk trend in your portfolio.
+Call the `/signal/return/report` endpoint to report a returned transaction that was previously sent to the `/signal/evaluate` endpoint. Your feedback will be used by the model to incorporate the latest risk trends into your scores and tune rule logic. If using a Balance-only ruleset, this endpoint will not impact scores (as Balance does not use scores), but is necessary to view accurate transaction outcomes and tune rule logic in the Dashboard.
 
 See endpoint docs at <https://plaid.com/docs/api/products/signal#signalreturnreport>.*/
     pub fn signal_return_report(

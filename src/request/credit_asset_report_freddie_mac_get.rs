@@ -34,7 +34,7 @@ for FluentRequest<'a, CreditAssetReportFreddieMacGetRequest> {
 impl crate::PlaidClient {
     /**Retrieve an Asset Report with Freddie Mac format. Only Freddie Mac can use this endpoint.
 
-The `credit/asset_report/freddie_mac/get` endpoint retrieves the Asset Report in Freddie Mac's JSON format.
+The `/credit/asset_report/freddie_mac/get` endpoint retrieves the Asset Report in Freddie Mac's JSON format.
 
 See endpoint docs at <https://plaid.com/docs/none/>.*/
     pub fn credit_asset_report_freddie_mac_get(

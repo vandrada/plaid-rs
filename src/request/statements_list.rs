@@ -24,9 +24,9 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, StatementsListRequest> 
     }
 }
 impl crate::PlaidClient {
-    /**Retrieve a list of all statements associated with an item.
+    /**Retrieve a list of all statements associated with an Item.
 
-The `/statements/list` endpoint retrieves a list of all statements associated with an item.
+The `/statements/list` endpoint retrieves a list of all statements associated with an Item.
 
 See endpoint docs at <https://plaid.com/docs/api/products/statements#statementslist>.*/
     pub fn statements_list(

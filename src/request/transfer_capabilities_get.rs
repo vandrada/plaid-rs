@@ -41,7 +41,7 @@ for FluentRequest<'a, TransferCapabilitiesGetRequest> {
 impl crate::PlaidClient {
     /**Get RTP eligibility information of a transfer
 
-Use the `/transfer/capabilities/get` endpoint to determine the RTP eligibility information of an account to be used with Transfer. This endpoint works on all Transfer-capable Items, including those created by `/transfer/migrate_account`. To simulate RTP eligibility in Sandbox, log in using the username `user_good` and password `pass_good` and use the first two checking and savings accounts in the "First Platypus Bank" institution (ending in 0000 or 1111), which will return `true`. Any other account will return `false`.
+Use the `/transfer/capabilities/get` endpoint to determine the RTP eligibility information of an account to be used with Transfer. This endpoint works on all Transfer-capable Items, including those created by `/transfer/migrate_account`.
 
 See endpoint docs at <https://plaid.com/docs/api/products/transfer/account-linking/#transfercapabilitiesget>.*/
     pub fn transfer_capabilities_get(

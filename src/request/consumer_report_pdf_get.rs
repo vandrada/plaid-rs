@@ -24,7 +24,7 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, ConsumerReportPdfGetReq
     }
 }
 impl crate::PlaidClient {
-    /**Retrieve a PDF Reports
+    /**Retrieve PDF Reports
 
 Retrieves all existing CRB Bank Income and Base reports for the consumer in PDF format.
 

@@ -16,8 +16,10 @@ pub struct TransferPlatformPersonCreateRequest {
     pub id_number: Option<TransferPlatformPersonIdNumber>,
     pub name: Option<TransferPlatformPersonName>,
     pub originator_client_id: String,
+    pub ownership_percentage: Option<i64>,
     pub phone_number: Option<String>,
     pub relationship_to_originator: Option<String>,
+    pub title: Option<String>,
 }
 impl FluentRequest<'_, TransferPlatformPersonCreateRequest> {
     ///Set the value of the address field.
@@ -45,6 +47,11 @@ impl FluentRequest<'_, TransferPlatformPersonCreateRequest> {
         self.params.name = Some(name);
         self
     }
+    ///Set the value of the ownership_percentage field.
+    pub fn ownership_percentage(mut self, ownership_percentage: i64) -> Self {
+        self.params.ownership_percentage = Some(ownership_percentage);
+        self
+    }
     ///Set the value of the phone_number field.
     pub fn phone_number(mut self, phone_number: &str) -> Self {
         self.params.phone_number = Some(phone_number.to_owned());
@@ -55,9 +62,14 @@ impl FluentRequest<'_, TransferPlatformPersonCreateRequest> {
         mut self,
         relationship_to_originator: &str,
     ) -> Self {
+        self.params.relationship_to_originator = Some(
+            relationship_to_originator.to_owned(),
+        );
         self
-            .params
-            .relationship_to_originator = Some(relationship_to_originator.to_owned());
+    }
+    ///Set the value of the title field.
+    pub fn title(mut self, title: &str) -> Self {
+        self.params.title = Some(title.to_owned());
         self
     }
 }
@@ -92,6 +104,9 @@ for FluentRequest<'a, TransferPlatformPersonCreateRequest> {
                         { "originator_client_id" : self.params.originator_client_id }
                     ),
                 );
+            if let Some(ref unwrapped) = self.params.ownership_percentage {
+                r = r.json(serde_json::json!({ "ownership_percentage" : unwrapped }));
+            }
             if let Some(ref unwrapped) = self.params.phone_number {
                 r = r.json(serde_json::json!({ "phone_number" : unwrapped }));
             }
@@ -100,6 +115,9 @@ for FluentRequest<'a, TransferPlatformPersonCreateRequest> {
                     .json(
                         serde_json::json!({ "relationship_to_originator" : unwrapped }),
                     );
+            }
+            if let Some(ref unwrapped) = self.params.title {
+                r = r.json(serde_json::json!({ "title" : unwrapped }));
             }
             r = self.client.authenticate(r);
             let res = r.await?;
@@ -110,9 +128,9 @@ for FluentRequest<'a, TransferPlatformPersonCreateRequest> {
 impl crate::PlaidClient {
     /**Create a person associated with an originator
 
-Use the `/transfer/platform/person/create` endpoint to create a person record associated with an originator and optionally submit person-specific requirements.
+Use the `/transfer/platform/person/create` endpoint to create a person associated with an originator (e.g. beneficial owner or control person) and optionally submit personal identification information for them.
 
-See endpoint docs at <https://plaid.com/docs/api/products/transfer/platform/#transferplatformpersoncreate>.*/
+See endpoint docs at <https://plaid.com/docs/api/products/transfer/platform-payments/#transferplatformpersoncreate>.*/
     pub fn transfer_platform_person_create(
         &self,
         originator_client_id: &str,
@@ -126,8 +144,10 @@ See endpoint docs at <https://plaid.com/docs/api/products/transfer/platform/#tra
                 id_number: None,
                 name: None,
                 originator_client_id: originator_client_id.to_owned(),
+                ownership_percentage: None,
                 phone_number: None,
                 relationship_to_originator: None,
+                title: None,
             },
         }
     }

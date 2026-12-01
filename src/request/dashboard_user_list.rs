@@ -32,9 +32,9 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, DashboardUserListReques
     }
 }
 impl crate::PlaidClient {
-    /**List dashboard users
+    /**List Dashboard users
 
-The `/dashboard_user/list` endpoint provides details (such as email address) all Dashboard users associated with your account. This can use used to audit or track the list of reviewers for Monitor, Beacon, and Identity Verification products.
+The `/dashboard_user/list` endpoint provides details (such as email address) about all Dashboard users associated with your account. This can be used to audit or track the list of reviewers for Monitor, Beacon, and Identity Verification products.
 
 See endpoint docs at <https://plaid.com/docs/api/kyc-aml-users/#dashboard_userlist>.*/
     pub fn dashboard_user_list(&self) -> FluentRequest<'_, DashboardUserListRequest> {

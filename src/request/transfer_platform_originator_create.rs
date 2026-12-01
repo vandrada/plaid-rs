@@ -10,8 +10,15 @@ pub struct TransferPlatformOriginatorCreateRequest {
     pub originator_client_id: String,
     pub originator_reviewed_at: chrono::DateTime<chrono::Utc>,
     pub tos_acceptance_metadata: TransferPlatformTosAcceptanceMetadata,
+    pub webhook: Option<String>,
 }
-impl FluentRequest<'_, TransferPlatformOriginatorCreateRequest> {}
+impl FluentRequest<'_, TransferPlatformOriginatorCreateRequest> {
+    ///Set the value of the webhook field.
+    pub fn webhook(mut self, webhook: &str) -> Self {
+        self.params.webhook = Some(webhook.to_owned());
+        self
+    }
+}
 impl<'a> ::std::future::IntoFuture
 for FluentRequest<'a, TransferPlatformOriginatorCreateRequest> {
     type Output = httpclient::InMemoryResult<
@@ -41,6 +48,9 @@ for FluentRequest<'a, TransferPlatformOriginatorCreateRequest> {
                         }
                     ),
                 );
+            if let Some(ref unwrapped) = self.params.webhook {
+                r = r.json(serde_json::json!({ "webhook" : unwrapped }));
+            }
             r = self.client.authenticate(r);
             let res = r.await?;
             res.json().map_err(Into::into)
@@ -48,11 +58,11 @@ for FluentRequest<'a, TransferPlatformOriginatorCreateRequest> {
     }
 }
 impl crate::PlaidClient {
-    /**Create an originator for scaled platform customers
+    /**Create an originator for Transfer for Platforms customers
 
-The `/transfer/platform/originator/create` endpoint allows gathering information about the originator specific to the Scaled Platform Transfer offering, including the originator's agreement to legal terms required before accepting any further information related to the originator.
+Use the `/transfer/platform/originator/create` endpoint to submit information about the originator you are onboarding, including the originator's agreement to the required legal terms.
 
-See endpoint docs at <https://plaid.com/docs/api/products/transfer/platform/originator/#transferplatformoriginatorcreate>.*/
+See endpoint docs at <https://plaid.com/docs/api/products/transfer/platform-payments/#transferplatformoriginatorcreate>.*/
     pub fn transfer_platform_originator_create(
         &self,
         originator_client_id: &str,
@@ -65,6 +75,7 @@ See endpoint docs at <https://plaid.com/docs/api/products/transfer/platform/orig
                 originator_client_id: originator_client_id.to_owned(),
                 originator_reviewed_at,
                 tos_acceptance_metadata,
+                webhook: None,
             },
         }
     }

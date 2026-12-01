@@ -17,7 +17,8 @@ Example: `"NC"`*/
     pub region: Option<String>,
     /**The full street address
 Example: `"564 Main Street, APT 15"`*/
-    pub street: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub street: Option<String>,
 }
 impl std::fmt::Display for AddressData {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> Result<(), std::fmt::Error> {

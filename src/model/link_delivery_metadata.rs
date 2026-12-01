@@ -1,6 +1,6 @@
 use serde::{Serialize, Deserialize};
 use super::{LinkDeliveryWebhookCommunicationMethod, LinkDeliveryWebhookDeliveryStatus};
-///Information related to the related to the delivery of the link session to users
+///Information related to the delivery of the link session to users
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct LinkDeliveryMetadata {
     ///The communication method used to deliver the Hosted Link session

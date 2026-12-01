@@ -18,6 +18,7 @@ pub struct FdxNotificationsRequest {
     pub sent_on: chrono::DateTime<chrono::Utc>,
     pub severity: Option<FdxNotificationSeverity>,
     pub subscriber: Option<FdxParty>,
+    pub subtype: Option<String>,
     pub type_: FdxNotificationType,
     pub url: Option<FdxHateoasLink>,
 }
@@ -47,6 +48,11 @@ impl FluentRequest<'_, FdxNotificationsRequest> {
     ///Set the value of the subscriber field.
     pub fn subscriber(mut self, subscriber: FdxParty) -> Self {
         self.params.subscriber = Some(subscriber);
+        self
+    }
+    ///Set the value of the subtype field.
+    pub fn subtype(mut self, subtype: &str) -> Self {
+        self.params.subtype = Some(subtype.to_owned());
         self
     }
     ///Set the value of the url field.
@@ -86,6 +92,9 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, FdxNotificationsRequest
             if let Some(ref unwrapped) = self.params.subscriber {
                 r = r.json(serde_json::json!({ "subscriber" : unwrapped }));
             }
+            if let Some(ref unwrapped) = self.params.subtype {
+                r = r.json(serde_json::json!({ "subtype" : unwrapped }));
+            }
             r = r.json(serde_json::json!({ "type" : self.params.type_ }));
             if let Some(ref unwrapped) = self.params.url {
                 r = r.json(serde_json::json!({ "url" : unwrapped }));
@@ -117,6 +126,7 @@ See endpoint docs at <https://plaid.com/docs/api/fdx/notifications/#post>.*/
                 sent_on: args.sent_on,
                 severity: None,
                 subscriber: None,
+                subtype: None,
                 type_: args.type_,
                 url: None,
             },

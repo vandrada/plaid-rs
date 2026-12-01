@@ -7,8 +7,8 @@ pub struct HealthIncident {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub end_date: Option<chrono::DateTime<chrono::Utc>>,
     ///Updates on the health incident.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub incident_updates: Vec<IncidentUpdate>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub incident_updates: Option<Vec<IncidentUpdate>>,
     ///The start date of the incident, in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format, e.g. `"2020-10-30T15:26:48Z"`.
     pub start_date: chrono::DateTime<chrono::Utc>,
     ///The title of the incident

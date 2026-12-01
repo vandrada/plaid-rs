@@ -21,6 +21,7 @@ async fn main() {
             branch: Some("your branch".to_owned()),
             is_active_duty: Some(true),
         })
+        .user_id("your user id")
         .user_token("your user token")
         .await
         .unwrap();

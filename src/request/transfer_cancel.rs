@@ -1,18 +1,25 @@
 use crate::FluentRequest;
 use serde::{Serialize, Deserialize};
 use httpclient::InMemoryResponseExt;
+use crate::model::ReasonCode;
 /**You should use this struct via [`PlaidClient::transfer_cancel`].
 
 On request success, this will return a [`TransferCancelResponse`].*/
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TransferCancelRequest {
     pub originator_client_id: Option<String>,
+    pub reason_code: Option<ReasonCode>,
     pub transfer_id: String,
 }
 impl FluentRequest<'_, TransferCancelRequest> {
     ///Set the value of the originator_client_id field.
     pub fn originator_client_id(mut self, originator_client_id: &str) -> Self {
         self.params.originator_client_id = Some(originator_client_id.to_owned());
+        self
+    }
+    ///Set the value of the reason_code field.
+    pub fn reason_code(mut self, reason_code: ReasonCode) -> Self {
+        self.params.reason_code = Some(reason_code);
         self
     }
 }
@@ -25,6 +32,9 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, TransferCancelRequest> 
             let mut r = self.client.client.post(url);
             if let Some(ref unwrapped) = self.params.originator_client_id {
                 r = r.json(serde_json::json!({ "originator_client_id" : unwrapped }));
+            }
+            if let Some(ref unwrapped) = self.params.reason_code {
+                r = r.json(serde_json::json!({ "reason_code" : unwrapped }));
             }
             r = r.json(serde_json::json!({ "transfer_id" : self.params.transfer_id }));
             r = self.client.authenticate(r);
@@ -47,6 +57,7 @@ See endpoint docs at <https://plaid.com/docs/api/products/transfer/initiating-tr
             client: self,
             params: TransferCancelRequest {
                 originator_client_id: None,
+                reason_code: None,
                 transfer_id: transfer_id.to_owned(),
             },
         }

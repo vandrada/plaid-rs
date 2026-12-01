@@ -38,7 +38,7 @@ for FluentRequest<'a, SandboxItemSetVerificationStatusRequest> {
 impl crate::PlaidClient {
     /**Set verification status for Sandbox account
 
-The `/sandbox/item/set_verification_status` endpoint can be used to change the verification status of an Item in in the Sandbox in order to simulate the Automated Micro-deposit flow.
+The `/sandbox/item/set_verification_status` endpoint can be used to change the verification status of an Item in the Sandbox in order to simulate the Automated Micro-deposit flow.
 
 For more information on testing Automated Micro-deposits in Sandbox, see [Auth full coverage testing](https://plaid.com/docs/auth/coverage/testing#).
 

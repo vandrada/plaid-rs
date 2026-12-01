@@ -4,6 +4,6 @@ use serde::{Serialize, Deserialize};
 pub enum TransactionsRuleField {
     #[serde(rename = "TRANSACTION_ID")]
     TransactionId,
-    #[serde(rename = "NAME")]
-    Name,
+    #[serde(rename = "MERCHANT_NAME")]
+    MerchantName,
 }

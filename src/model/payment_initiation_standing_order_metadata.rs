@@ -8,8 +8,8 @@ pub struct PaymentInitiationStandingOrderMetadata {
     ///This is only applicable to `MONTHLY` standing orders. Indicates whether the institution supports negative integers (-1 to -5) for setting up a `MONTHLY` standing order relative to the end of the month.
     pub supports_standing_order_negative_execution_days: bool,
     ///A list of the valid standing order intervals supported by the institution.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub valid_standing_order_intervals: Vec<PaymentScheduleInterval>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub valid_standing_order_intervals: Option<Vec<PaymentScheduleInterval>>,
 }
 impl std::fmt::Display for PaymentInitiationStandingOrderMetadata {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> Result<(), std::fmt::Error> {

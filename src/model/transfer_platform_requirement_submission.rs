@@ -5,9 +5,9 @@ pub struct TransferPlatformRequirementSubmission {
     ///The `person_id` of the person the requirement submission is related to. A `person_id` is returned by `/transfer/platform/person/create`. This field should not be included for requirements that are not related to a person.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub person_id: Option<String>,
-    ///The type of requirement being submitted
+    ///The type of requirement being submitted. See [Requirement type schema documentation](https://docs.google.com/document/d/1NEQkTD0sVK50iAQi6xHigrexDUxZ4QxXqSEfV_FFTiU/) for a list of requirement types and possible values.
     pub requirement_type: String,
-    ///The value of the requirement, which can be a string or an object depending on the `requirement_type`. If it is an object, the object should be JSON marshaled into a string. See the documentation on this endpoint for more information and examples.
+    ///The value of the requirement, which can be a string or an object depending on the `requirement_type`. If it is an object, the object should be JSON marshaled into a string. See [Requirement type schema documentation](https://docs.google.com/document/d/1NEQkTD0sVK50iAQi6xHigrexDUxZ4QxXqSEfV_FFTiU/) for a list of requirement types and possible values.
     pub value: String,
 }
 impl std::fmt::Display for TransferPlatformRequirementSubmission {

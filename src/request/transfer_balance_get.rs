@@ -44,9 +44,9 @@ impl<'a> ::std::future::IntoFuture for FluentRequest<'a, TransferBalanceGetReque
 impl crate::PlaidClient {
     /**(Deprecated) Retrieve a balance held with Plaid
 
-(Deprecated) Use the `/transfer/balance/get` endpoint to view a balance held with Plaid.
+(Deprecated) Use the `/transfer/ledger/get` endpoint to view a balance held with Plaid.
 
-See endpoint docs at <https://plaid.com/docs/api/products/transfer/balance/#transferbalanceget>.*/
+See endpoint docs at <https://plaid.com/docs/none/>.*/
     pub fn transfer_balance_get(&self) -> FluentRequest<'_, TransferBalanceGetRequest> {
         FluentRequest {
             client: self,

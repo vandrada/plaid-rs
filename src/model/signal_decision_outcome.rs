@@ -9,9 +9,7 @@ use serde::{Serialize, Deserialize};
 
 `TAKE_OTHER_RISK_MEASURES`: for example, placing a longer hold on funds than those approved transactions or introducing customer frictions such as step-up verification/authentication
 
-`NOT_EVALUATED`: if only logging the Signal results without using them
-
-Possible values:  `APPROVE`, `REVIEW`, `REJECT`, `TAKE_OTHER_RISK_MEASURES`, `NOT_EVALUATED`*/
+`NOT_EVALUATED`: if only logging the results without using them*/
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub enum SignalDecisionOutcome {
     #[serde(rename = "APPROVE")]

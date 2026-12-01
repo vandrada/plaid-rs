@@ -1,6 +1,6 @@
 use serde::{Serialize, Deserialize};
 use super::TaxpayerIdentifierType;
-///Information about the Taxpayer identification values assigned to the individual or legal entity.Information about the Taxpayer identification values assigned to the individual or legal entity.
+///Information about the Taxpayer identification values assigned to the individual or legal entity.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TaxpayerIdentifier {
     ///A value from a MISMO prescribed list that classifies identification numbers used by the Internal Revenue Service (IRS) in the administration of tax laws. A Social Security number (SSN) is issued by the SSA; all other taxpayer identification numbers are issued by the IRS.

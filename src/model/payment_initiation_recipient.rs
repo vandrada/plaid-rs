@@ -1,14 +1,14 @@
 use serde::{Serialize, Deserialize};
-use super::{PaymentInitiationAddress, RecipientBacs};
+use super::{PaymentInitiationAddress, RecipientBacsInResponse};
 ///PaymentInitiationRecipient defines a payment initiation recipient
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct PaymentInitiationRecipient {
     ///The optional address of the payment recipient's bank account. Required by most institutions outside of the UK.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub address: Option<PaymentInitiationAddress>,
-    ///An object containing a BACS account number and sort code. If an IBAN is not provided or if this recipient needs to accept domestic GBP-denominated payments, BACS data is required.
+    ///An object containing a Bacs account number and sort code. If either value isn't available, it's returned as an empty string.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub bacs: Option<RecipientBacs>,
+    pub bacs: Option<RecipientBacsInResponse>,
     ///The International Bank Account Number (IBAN) for the recipient.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub iban: Option<String>,

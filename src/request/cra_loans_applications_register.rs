@@ -28,7 +28,7 @@ for FluentRequest<'a, CraLoansApplicationsRegisterRequest> {
     }
 }
 impl crate::PlaidClient {
-    /**Register loan applications and decisions.
+    /**Register loan applications and decisions
 
 `/cra/loans/applications/register` registers loan applications and decisions.
 

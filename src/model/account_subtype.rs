@@ -12,6 +12,8 @@ pub enum AccountSubtype {
     AccountSubtype457B,
     #[serde(rename = "529")]
     AccountSubtype529,
+    #[serde(rename = "530a")]
+    AccountSubtype530A,
     #[serde(rename = "auto")]
     Auto,
     #[serde(rename = "brokerage")]
@@ -28,6 +30,8 @@ pub enum AccountSubtype {
     Checking,
     #[serde(rename = "commercial")]
     Commercial,
+    #[serde(rename = "commercial line of credit")]
+    CommercialLineOfCredit,
     #[serde(rename = "construction")]
     Construction,
     #[serde(rename = "consumer")]
@@ -40,6 +44,8 @@ pub enum AccountSubtype {
     Ebt,
     #[serde(rename = "education savings account")]
     EducationSavingsAccount,
+    #[serde(rename = "fhsa")]
+    Fhsa,
     #[serde(rename = "fixed annuity")]
     FixedAnnuity,
     #[serde(rename = "gic")]
@@ -48,6 +54,8 @@ pub enum AccountSubtype {
     HealthReimbursementArrangement,
     #[serde(rename = "home equity")]
     HomeEquity,
+    #[serde(rename = "home equity loan")]
+    HomeEquityLoan,
     #[serde(rename = "hsa")]
     Hsa,
     #[serde(rename = "isa")]
@@ -60,6 +68,8 @@ pub enum AccountSubtype {
     Lif,
     #[serde(rename = "life insurance")]
     LifeInsurance,
+    #[serde(rename = "limited purpose checking")]
+    LimitedPurposeChecking,
     #[serde(rename = "line of credit")]
     LineOfCredit,
     #[serde(rename = "lira")]
@@ -94,12 +104,16 @@ pub enum AccountSubtype {
     Payroll,
     #[serde(rename = "pension")]
     Pension,
+    #[serde(rename = "prediction market")]
+    PredictionMarket,
     #[serde(rename = "prepaid")]
     Prepaid,
     #[serde(rename = "prif")]
     Prif,
     #[serde(rename = "profit sharing plan")]
     ProfitSharingPlan,
+    #[serde(rename = "qshr")]
+    Qshr,
     #[serde(rename = "rdsp")]
     Rdsp,
     #[serde(rename = "resp")]
@@ -112,6 +126,16 @@ pub enum AccountSubtype {
     Roth,
     #[serde(rename = "roth 401k")]
     Roth401K,
+    #[serde(rename = "roth 403B")]
+    Roth403B,
+    #[serde(rename = "roth 457b")]
+    Roth457B,
+    #[serde(rename = "roth pension")]
+    RothPension,
+    #[serde(rename = "roth profit sharing plan")]
+    RothProfitSharingPlan,
+    #[serde(rename = "roth thrift savings plan")]
+    RothThriftSavingsPlan,
     #[serde(rename = "rrif")]
     Rrif,
     #[serde(rename = "rrsp")]

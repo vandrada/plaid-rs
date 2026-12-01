@@ -1,12 +1,12 @@
 use serde::{Serialize, Deserialize};
-///Identifying information for transferring holdings to an investments account via ACATS.
+///Identifying information for transferring holdings to an investment account via ACATS.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct NumbersAcats {
     ///The full account number for the account
     pub account: String,
     ///The Plaid account ID associated with the account numbers
     pub account_id: String,
-    ///Identifiers for the clearinghouses that are associated with the account in order of relevance. This array will be empty if we can't provide any account level data. Institution level data can be retrieved from the institutions/get endpoints.
+    ///Identifiers for the clearinghouses that are associated with the account in order of relevance. If this array is empty, call `/institutions/get_by_id` with the `item.institution_id` to get the DTC number.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub dtc_numbers: Vec<String>,
 }

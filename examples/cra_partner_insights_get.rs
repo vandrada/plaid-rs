@@ -5,6 +5,10 @@ use plaid::PlaidClient;
 async fn main() {
     let client = PlaidClient::from_env();
     let user_token = "your user token";
-    let response = client.cra_partner_insights_get(user_token).await.unwrap();
+    let response = client
+        .cra_partner_insights_get(user_token)
+        .user_tier(CraUserTier(serde_json::json!({})))
+        .await
+        .unwrap();
     println!("{:#?}", response);
 }

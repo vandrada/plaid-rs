@@ -9,6 +9,7 @@ async fn main() {
         .options(CreditPayrollIncomeGetRequestOptions {
             item_ids: Some(vec!["your item ids".to_owned()]),
         })
+        .user_id("your user id")
         .user_token("your user token")
         .await
         .unwrap();

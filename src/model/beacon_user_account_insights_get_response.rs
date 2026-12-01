@@ -1,6 +1,6 @@
 use serde::{Serialize, Deserialize};
 use super::BeaconBankAccounts;
-///The response schema for `/beacon/user/account/insights/get`
+///The response schema for `/beacon/user/account_insights/get`
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct BeaconUserAccountInsightsGetResponse {
     ///A collection of Bank Accounts linked to an Item that is associated with this Beacon User.

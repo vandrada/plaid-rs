@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-///An optional object to filter /identity/match results
+///An optional object to filter `/identity/match` results
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct IdentityMatchRequestOptions {
     ///An array of `account_ids` to perform fuzzy match

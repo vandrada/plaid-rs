@@ -2,7 +2,7 @@ use serde::{Serialize, Deserialize};
 ///IssuesSubscribeResponse defines the response schema for `/issues/subscribe`.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct IssuesSubscribeResponse {
-    ///A unique identifier for the API request.
+    ///A unique identifier for the request, which can be used for troubleshooting. This identifier, like all Plaid identifiers, is case sensitive.
     pub request_id: String,
 }
 impl std::fmt::Display for IssuesSubscribeResponse {

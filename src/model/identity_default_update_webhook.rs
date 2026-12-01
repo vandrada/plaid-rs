@@ -5,7 +5,7 @@ use super::{AccountIdsWithUpdatedIdentity, PlaidError, WebhookEnvironmentValues}
 pub struct IdentityDefaultUpdateWebhook {
     /**An object with keys of `account_id`'s that are mapped to their respective identity attributes that changed.
 
-Example: `{ "XMBvvyMGQ1UoLbKByoMqH3nXMj84ALSdE5B58": ["PHONES"] }`*/
+Example: `{ "XMBvvyMGQ1UoLbKByoMqH3nXMj84ALSdE5B58": ["phone_numbers"] }`*/
     pub account_ids_with_updated_identity: AccountIdsWithUpdatedIdentity,
     ///The Plaid environment the webhook was sent from
     pub environment: WebhookEnvironmentValues,

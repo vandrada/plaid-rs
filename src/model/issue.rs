@@ -1,6 +1,6 @@
 use serde::{Serialize, Deserialize};
 use super::IssuesStatus;
-///Information on an issue encountered with financial institutions interactions with financial institutions during Linking.
+///Information on an issue encountered with financial institution interactions during Linking.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Issue {
     ///The creation time of the record tracking this issue.

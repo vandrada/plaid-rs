@@ -34,6 +34,7 @@ async fn main() {
         .ach_class(AchClass::Ccd)
         .beacon_session_id("your beacon session id")
         .credit_funds_source(TransferCreditFundsSource(serde_json::json!({})))
+        .custom_attributes(std::collections::HashMap::new())
         .device(TransferAuthorizationDevice {
             ip_address: Some("your ip address".to_owned()),
             user_agent: Some("your user agent".to_owned()),
@@ -45,10 +46,18 @@ async fn main() {
         .origination_account_id("your origination account id")
         .originator_client_id("your originator client id")
         .payment_profile_token("your payment profile token")
+        .request_guarantee(true)
+        .ruleset_key("your ruleset key")
         .test_clock_id("your test clock id")
+        .user_attributes(TransferAuthorizationUserAttributes {
+            account_created_time: Some(chrono::Utc::now()),
+            successful_payment_count: Some(1),
+        })
+        .user_id("your user id")
         .user_present(true)
         .wire_details(TransferWireDetails {
             message_to_beneficiary: Some("your message to beneficiary".to_owned()),
+            wire_return_fee: Some("your wire return fee".to_owned()),
         })
         .with_guarantee(true)
         .await

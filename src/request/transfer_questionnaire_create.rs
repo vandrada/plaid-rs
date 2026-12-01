@@ -36,7 +36,7 @@ for FluentRequest<'a, TransferQuestionnaireCreateRequest> {
 impl crate::PlaidClient {
     /**Generate a Plaid-hosted onboarding UI URL.
 
-The `/transfer/questionnaire/create` endpoint generates a Plaid-hosted onboarding UI URL. Redirect the originator to this URL to provide their due diligence information and agree to Plaid’s terms for ACH money movement.
+The `/transfer/questionnaire/create` endpoint generates a Plaid-hosted onboarding UI URL. Redirect the originator to this URL to provide their due diligence information and agree to Plaid's terms for ACH money movement.
 
 See endpoint docs at <https://plaid.com/docs/api/products/transfer/platform-payments/#transferquestionnairecreate>.*/
     pub fn transfer_questionnaire_create(

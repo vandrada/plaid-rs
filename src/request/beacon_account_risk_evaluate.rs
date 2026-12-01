@@ -96,7 +96,7 @@ for FluentRequest<'a, BeaconAccountRiskEvaluateRequest> {
     }
 }
 impl crate::PlaidClient {
-    /**Evaluate risk of a bank account
+    /**(Deprecated) Evaluate risk of a bank account
 
 Use `/beacon/account_risk/v1/evaluate` to get risk insights for a linked account.
 

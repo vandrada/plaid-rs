@@ -9,7 +9,7 @@ pub struct LinkTokenGetSessionsResponse {
     ///List of customer-related Link events
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub events: Option<Vec<LinkEvent>>,
-    ///An object representing an [onExit](https://plaid.com/docs/link/web/#onexit) callback from Link.
+    ///An object representing an [onExit](https://plaid.com/docs/link/web/#onexit) callback from Link. If you are not receiving this field and are instead receiving the deprecated `on_exit` field, contact your account manager to update your integration.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub exit: Option<LinkSessionExit>,
     ///The timestamp at which the link session was finished, if available, in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format.
@@ -17,10 +17,10 @@ pub struct LinkTokenGetSessionsResponse {
     pub finished_at: Option<chrono::DateTime<chrono::Utc>>,
     ///The unique ID for the link session.
     pub link_session_id: String,
-    ///An object representing an [onExit](https://plaid.com/docs/link/web/#onexit) callback from Link. This field has been deprecated in favor of [`exit`](https://plaid.com/docs/api/link/#link-token-get-response-link-sessions-exit), for improved naming consistency.
+    ///An object representing an [onExit](https://plaid.com/docs/link/web/#onexit) callback from Link. This field is returned only for legacy implementations and has been deprecated in favor of [`exit`](https://plaid.com/docs/api/link/#link-token-get-response-link-sessions-exit), for improved naming consistency. If you are receiving this field, contact your account manager to migrate to the newer `exit` field.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub on_exit: Option<LinkSessionExitDeprecated>,
-    ///An object representing an [onSuccess](https://plaid.com/docs/link/web/#onsuccess) callback from Link. This object has been deprecated in favor of the newer [`results.item_add_result`](https://plaid.com/docs/api/link/#link-token-get-response-link-sessions-results-item-add-results), which can support multiple public tokens in a single Link session.
+    ///An object representing an [onSuccess](https://plaid.com/docs/link/web/#onsuccess) callback from Link. This field is returned only for legacy integrations and is deprecated in favor of [`results.item_add_results`](https://plaid.com/docs/api/link/#link-token-get-response-link-sessions-results-item-add-results) which can support multiple public tokens in a single Link session, for flows such as multi-Item Link. If you are receiving `on_success`, contact your account manager to migrate to `results.item_add_results` instead.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub on_success: Option<LinkSessionSuccess>,
     ///The set of results for a Link session.

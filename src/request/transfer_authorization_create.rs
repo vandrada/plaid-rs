@@ -2,8 +2,10 @@ use crate::FluentRequest;
 use serde::{Serialize, Deserialize};
 use httpclient::InMemoryResponseExt;
 use crate::model::{
-    AchClass, TransferCreditFundsSource, TransferAuthorizationDevice, TransferNetwork,
-    TransferType, TransferAuthorizationUserInRequest, TransferWireDetails,
+    AchClass, TransferCreditFundsSource, TransferAuthorizationCustomAttributes,
+    TransferAuthorizationDevice, TransferNetwork, TransferType,
+    TransferAuthorizationUserInRequest, TransferAuthorizationUserAttributes,
+    TransferWireDetails,
 };
 /**You should use this struct via [`PlaidClient::transfer_authorization_create`].
 
@@ -16,6 +18,7 @@ pub struct TransferAuthorizationCreateRequest {
     pub amount: String,
     pub beacon_session_id: Option<String>,
     pub credit_funds_source: Option<TransferCreditFundsSource>,
+    pub custom_attributes: Option<TransferAuthorizationCustomAttributes>,
     pub device: Option<TransferAuthorizationDevice>,
     pub funding_account_id: Option<String>,
     pub idempotency_key: Option<String>,
@@ -25,9 +28,13 @@ pub struct TransferAuthorizationCreateRequest {
     pub origination_account_id: Option<String>,
     pub originator_client_id: Option<String>,
     pub payment_profile_token: Option<String>,
+    pub request_guarantee: Option<bool>,
+    pub ruleset_key: Option<String>,
     pub test_clock_id: Option<String>,
     pub type_: TransferType,
     pub user: TransferAuthorizationUserInRequest,
+    pub user_attributes: Option<TransferAuthorizationUserAttributes>,
+    pub user_id: Option<String>,
     pub user_present: Option<bool>,
     pub wire_details: Option<TransferWireDetails>,
     pub with_guarantee: Option<bool>,
@@ -57,6 +64,14 @@ impl FluentRequest<'_, TransferAuthorizationCreateRequest> {
         credit_funds_source: TransferCreditFundsSource,
     ) -> Self {
         self.params.credit_funds_source = Some(credit_funds_source);
+        self
+    }
+    ///Set the value of the custom_attributes field.
+    pub fn custom_attributes(
+        mut self,
+        custom_attributes: TransferAuthorizationCustomAttributes,
+    ) -> Self {
+        self.params.custom_attributes = Some(custom_attributes);
         self
     }
     ///Set the value of the device field.
@@ -99,9 +114,32 @@ impl FluentRequest<'_, TransferAuthorizationCreateRequest> {
         self.params.payment_profile_token = Some(payment_profile_token.to_owned());
         self
     }
+    ///Set the value of the request_guarantee field.
+    pub fn request_guarantee(mut self, request_guarantee: bool) -> Self {
+        self.params.request_guarantee = Some(request_guarantee);
+        self
+    }
+    ///Set the value of the ruleset_key field.
+    pub fn ruleset_key(mut self, ruleset_key: &str) -> Self {
+        self.params.ruleset_key = Some(ruleset_key.to_owned());
+        self
+    }
     ///Set the value of the test_clock_id field.
     pub fn test_clock_id(mut self, test_clock_id: &str) -> Self {
         self.params.test_clock_id = Some(test_clock_id.to_owned());
+        self
+    }
+    ///Set the value of the user_attributes field.
+    pub fn user_attributes(
+        mut self,
+        user_attributes: TransferAuthorizationUserAttributes,
+    ) -> Self {
+        self.params.user_attributes = Some(user_attributes);
+        self
+    }
+    ///Set the value of the user_id field.
+    pub fn user_id(mut self, user_id: &str) -> Self {
+        self.params.user_id = Some(user_id.to_owned());
         self
     }
     ///Set the value of the user_present field.
@@ -142,6 +180,9 @@ for FluentRequest<'a, TransferAuthorizationCreateRequest> {
             if let Some(ref unwrapped) = self.params.credit_funds_source {
                 r = r.json(serde_json::json!({ "credit_funds_source" : unwrapped }));
             }
+            if let Some(ref unwrapped) = self.params.custom_attributes {
+                r = r.json(serde_json::json!({ "custom_attributes" : unwrapped }));
+            }
             if let Some(ref unwrapped) = self.params.device {
                 r = r.json(serde_json::json!({ "device" : unwrapped }));
             }
@@ -167,11 +208,23 @@ for FluentRequest<'a, TransferAuthorizationCreateRequest> {
             if let Some(ref unwrapped) = self.params.payment_profile_token {
                 r = r.json(serde_json::json!({ "payment_profile_token" : unwrapped }));
             }
+            if let Some(ref unwrapped) = self.params.request_guarantee {
+                r = r.json(serde_json::json!({ "request_guarantee" : unwrapped }));
+            }
+            if let Some(ref unwrapped) = self.params.ruleset_key {
+                r = r.json(serde_json::json!({ "ruleset_key" : unwrapped }));
+            }
             if let Some(ref unwrapped) = self.params.test_clock_id {
                 r = r.json(serde_json::json!({ "test_clock_id" : unwrapped }));
             }
             r = r.json(serde_json::json!({ "type" : self.params.type_ }));
             r = r.json(serde_json::json!({ "user" : self.params.user }));
+            if let Some(ref unwrapped) = self.params.user_attributes {
+                r = r.json(serde_json::json!({ "user_attributes" : unwrapped }));
+            }
+            if let Some(ref unwrapped) = self.params.user_id {
+                r = r.json(serde_json::json!({ "user_id" : unwrapped }));
+            }
             if let Some(ref unwrapped) = self.params.user_present {
                 r = r.json(serde_json::json!({ "user_present" : unwrapped }));
             }
@@ -198,15 +251,15 @@ There are four possible outcomes to calling this endpoint:
 
   - If the `authorization.decision` is `user_action_required`, additional user input is needed, usually to fix a broken bank connection, before Plaid can properly assess the risk. You need to launch Link in update mode to complete the required user action. When calling `/link/token/create` to get a new Link token, instead of providing `access_token` in the request, you should set [`transfer.authorization_id`](https://plaid.com/docs/api/link/#link-token-create-request-transfer-authorization-id) as the `authorization.id`. After the Link flow is completed, you may re-attempt the authorization.
 
-  - If the `authorization.decision` is `approved`, and the `authorization.rationale_code` is `null`, the transfer has passed the risk check and you can proceed to call `/transfer/create`.
+  - If the `authorization.decision` is `approved`, and the `authorization.decision_rationale.code` is `null`, the transfer has passed the risk check and you can proceed to call `/transfer/create`.
 
-  - If the `authorization.decision` is `approved` and the `authorization.rationale_code` is non-`null`, the risk check could not be run: you may proceed with the transfer, but should perform your own risk evaluation. For more details, see the response schema.
+  - If the `authorization.decision` is `approved` and the `authorization.decision_rationale.code` is non-`null`, the risk check could not be run: you may proceed with the transfer, but should perform your own risk evaluation. For more details, see the response schema.
 
 In Plaid's Sandbox environment the decisions will be returned as follows:
 
   - To approve a transfer with `null` rationale code, make an authorization request with an `amount` less than the available balance in the account.
 
-  - To approve a transfer with the rationale code `MANUALLY_VERIFIED_ITEM`, create an Item in Link through the [Same Day Micro-deposits flow](https://plaid.com/docs/auth/coverage/testing/#testing-same-day-micro-deposits).
+  - To approve a transfer with the rationale code `MANUALLY_VERIFIED_ITEM`, create an Item in Link through the [Same-Day Micro-deposits flow](https://plaid.com/docs/auth/coverage/testing/#testing-same-day-micro-deposits).
 
   - To get an authorization decision of `user_action_required`, [reset the login for an Item](https://plaid.com/docs/sandbox/#item_login_required).
 
@@ -228,6 +281,7 @@ See endpoint docs at <https://plaid.com/docs/api/products/transfer/initiating-tr
                 amount: args.amount.to_owned(),
                 beacon_session_id: None,
                 credit_funds_source: None,
+                custom_attributes: None,
                 device: None,
                 funding_account_id: None,
                 idempotency_key: None,
@@ -237,9 +291,13 @@ See endpoint docs at <https://plaid.com/docs/api/products/transfer/initiating-tr
                 origination_account_id: None,
                 originator_client_id: None,
                 payment_profile_token: None,
+                request_guarantee: None,
+                ruleset_key: None,
                 test_clock_id: None,
                 type_: args.type_,
                 user: args.user,
+                user_attributes: None,
+                user_id: None,
                 user_present: None,
                 wire_details: None,
                 with_guarantee: None,
